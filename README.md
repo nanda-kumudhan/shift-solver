@@ -5,6 +5,7 @@ after worker absences or availability reductions (SS-002). Google OR-Tools CP-SA
 maximises staffing coverage; recovery then minimises assignment changes. Shortages
 are allowed and reported. PostgreSQL stores planning inputs, immutable schedule
 versions and explicitly approved proposals (SS-003). All example workers are fictional.
+SS-004 exposes these workflows through a local FastAPI backend.
 
 ## Setup
 
@@ -66,8 +67,8 @@ initial scheduling problems and thirty recovery problems are checked against
 independent exhaustive enumeration, including both recovery objective values.
 The GitHub Actions workflow runs the locked suite; remote execution is unverified.
 No formatter, linter or separate type checker is configured.
-SS-001/002 contribute 242 regression tests. Full SS-003 verification passed 277
-tests, including 31 real PostgreSQL integration tests. Integration tests explicitly
+SS-001/002 contribute 242 regression tests. Full SS-004 verification passed 323
+tests, including 61 PostgreSQL/API integration tests. Integration tests explicitly
 skip without their database configuration; solver and file-based CLI tests run normally.
 
 ## Scheduling rules
@@ -205,9 +206,24 @@ podman run -d --name shift-solver-postgres --env-file .env \
 Wait for `podman exec shift-solver-postgres pg_isready -U "$POSTGRES_USER" -d
 "$POSTGRES_DB"` to succeed before migrating. The named volume preserves local data.
 Never remove that volume or downgrade an existing development database to run tests.
-`compose.yaml` is also provided (`podman compose up -d`), but requires a working
-Podman API socket. The inspected Docker Compose 5.8.0 provider had no rootless
-socket available, so the verified setup uses rootless `podman run` with no service changes.
+`compose.yaml` is also provided. The Docker Compose 5.8.0 provider requires a Podman
+API socket, which was initially absent. A private, foreground user process resolves
+this without system services or sudo. This path was verified with Podman 6.2.1:
+
+```bash
+# Terminal 1, from the repository root; stop this process with Ctrl-C after use.
+mkdir -p .cache
+(umask 077; podman system service --time=0 "unix://$PWD/.cache/podman.sock")
+```
+
+```bash
+# Terminal 2, with .env configured:
+DOCKER_HOST="unix://$PWD/.cache/podman.sock" podman compose up -d --wait
+# Stop the local database without removing its persistent volume:
+DOCKER_HOST="unix://$PWD/.cache/podman.sock" podman compose stop
+```
+
+The socket is private to the current user and must not be exposed over TCP.
 Verified versions: PostgreSQL 18.7, SQLAlchemy 2.0.58, Alembic 1.20.1 and Psycopg 3.3.9.
 
 The seven tables hold planning periods, period-scoped workers, availability,
@@ -241,7 +257,8 @@ before requesting recovery from the active snapshot.
 Current worker/shift information can be updated independently. Historical reads
 use the version's complete input snapshot and independently validate its stored
 results and assignment rows. Approval changes the active pointer, not editable
-planning inputs. IDs remain period-scoped and there is no deletion API. Results
+planning inputs. IDs remain period-scoped; omitted input IDs are excluded rather
+than physically deleted. Results
 without a feasible schedule are stored accurately but cannot be approved.
 Stored staffing counts must fit PostgreSQL `bigint`. Skills use text arrays rather
 than a separate skill catalogue; all validation continues to use the domain models.
@@ -345,6 +362,27 @@ than total HTTP latency. Disconnection does not cancel an in-flight solve; retri
 can create another complete proposal. There are no background jobs or idempotency
 keys. Use one Uvicorn worker for the documented process-wide capacity limits.
 
+With the API running, execute the complete HTTP example:
+
+```bash
+.venv/bin/python examples/http_workflow.py --base-url http://127.0.0.1:8000 --output .cache/http-demo.json
+# Automated real Uvicorn + disposable PostgreSQL verification, including restart:
+.venv/bin/python scripts/test_postgres.py tests/integration/test_http_server.py
+```
+
+The example creates a period, generates/inspects/approves an initial schedule,
+submits an absence, generates recovery proposals, explicitly approves one, checks
+history and rejects the other as stale. [`docs/ss-004-results.json`](docs/ss-004-results.json)
+records actual HTTP statuses, schedules, changes, database rows and application
+restart verification. Both schedules covered 2/2 positions; recovery retained one
+assignment, removed one and added one. The original remained active until explicit
+approval; the later stale approval returned 409. Documentation endpoints returned
+200, and the approved version remained accessible after Uvicorn restarted.
+
+Verified dependencies: FastAPI 0.165.0, Uvicorn 0.55.0, HTTPX 0.29.0 and Starlette
+1.10.0. API tests use HTTPX ASGI transport with explicit lifespan handling and
+real PostgreSQL; the HTTP workflow additionally uses actual network requests.
+
 ## Code to review
 
 - `src/shift_solver/models.py`: immutable Pydantic input and output models,
@@ -381,7 +419,7 @@ keys. Use one Uvicorn worker for the documented process-wide capacity limits.
 
 The computational engine only proposes schedules; persistence requires explicit
 save and approval operations. There is no fairness or preference objective,
-legal-compliance automation or web application. Pairwise overlap
+legal-compliance automation or React frontend. Pairwise overlap
 constraints and the deliberately simple greedy baseline suit small problems;
 larger workloads and database throughput have not been benchmarked. Reads and writes
 within a planning period are serialised for consistency. The persistence API and

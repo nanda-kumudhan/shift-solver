@@ -1,0 +1,487 @@
+{
+  "generated_at_utc": "2026-12-01T16:45:07.954154+00:00",
+  "period_id": "bcc614b8-2977-4083-8539-291da2d6a171",
+  "initial_proposal": {
+    "id": "c7bde35f-ad1d-492d-a38b-bdb198f84f66",
+    "period_id": "bcc614b8-2977-4083-8539-291da2d6a171",
+    "number": 1,
+    "source_version_id": null,
+    "disruption_id": null,
+    "input_revision": 0,
+    "base_approval_revision": 0,
+    "approval_status": "proposal",
+    "approved_at": null,
+    "active": false,
+    "problem": {
+      "workers": [
+        {
+          "id": "worker-a",
+          "skills": [
+            "service"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-01T09:00:00Z",
+              "end": "2026-12-01T13:00:00Z"
+            }
+          ],
+          "max_working_minutes": 480
+        },
+        {
+          "id": "worker-b",
+          "skills": [
+            "service"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-01T09:00:00Z",
+              "end": "2026-12-01T13:00:00Z"
+            }
+          ],
+          "max_working_minutes": 480
+        },
+        {
+          "id": "worker-c",
+          "skills": [
+            "service"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-01T13:00:00Z",
+              "end": "2026-12-01T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 480
+        }
+      ],
+      "shifts": [
+        {
+          "start": "2026-12-01T09:00:00Z",
+          "end": "2026-12-01T13:00:00Z",
+          "id": "morning",
+          "required_skills": [
+            "service"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-01T13:00:00Z",
+          "end": "2026-12-01T17:00:00Z",
+          "id": "afternoon",
+          "required_skills": [
+            "service"
+          ],
+          "required_workers": 1
+        }
+      ]
+    },
+    "kind": "initial",
+    "result": {
+      "status": "optimal",
+      "time_limit_seconds": 10.0,
+      "solve_duration_seconds": 0.008930314001190709,
+      "assignments": [
+        {
+          "worker_id": "worker-b",
+          "shift_id": "morning"
+        },
+        {
+          "worker_id": "worker-c",
+          "shift_id": "afternoon"
+        }
+      ],
+      "coverage": {
+        "required_positions": 2,
+        "filled_positions": 2,
+        "uncovered_positions": 0
+      },
+      "shortages": [],
+      "status_detail": "main"
+    }
+  },
+  "disruption": {
+    "id": "68d3d87a-59c9-4fc1-9ae6-5cdd8dd7a701",
+    "period_id": "bcc614b8-2977-4083-8539-291da2d6a171",
+    "source_version_id": "c7bde35f-ad1d-492d-a38b-bdb198f84f66",
+    "disruption": {
+      "absences": [
+        {
+          "start": "2026-12-01T09:00:00Z",
+          "end": "2026-12-01T13:00:00Z",
+          "worker_id": "worker-b"
+        }
+      ],
+      "availability_reductions": []
+    }
+  },
+  "recovery_proposal": {
+    "id": "739696f7-ddb7-4fe3-a32a-719b5993bb5d",
+    "period_id": "bcc614b8-2977-4083-8539-291da2d6a171",
+    "number": 2,
+    "source_version_id": "c7bde35f-ad1d-492d-a38b-bdb198f84f66",
+    "disruption_id": "68d3d87a-59c9-4fc1-9ae6-5cdd8dd7a701",
+    "input_revision": 0,
+    "base_approval_revision": 1,
+    "approval_status": "proposal",
+    "approved_at": null,
+    "active": false,
+    "problem": {
+      "workers": [
+        {
+          "id": "worker-a",
+          "skills": [
+            "service"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-01T09:00:00Z",
+              "end": "2026-12-01T13:00:00Z"
+            }
+          ],
+          "max_working_minutes": 480
+        },
+        {
+          "id": "worker-b",
+          "skills": [
+            "service"
+          ],
+          "availability": [],
+          "max_working_minutes": 480
+        },
+        {
+          "id": "worker-c",
+          "skills": [
+            "service"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-01T13:00:00Z",
+              "end": "2026-12-01T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 480
+        }
+      ],
+      "shifts": [
+        {
+          "start": "2026-12-01T09:00:00Z",
+          "end": "2026-12-01T13:00:00Z",
+          "id": "morning",
+          "required_skills": [
+            "service"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-01T13:00:00Z",
+          "end": "2026-12-01T17:00:00Z",
+          "id": "afternoon",
+          "required_skills": [
+            "service"
+          ],
+          "required_workers": 1
+        }
+      ]
+    },
+    "kind": "recovery",
+    "result": {
+      "status": "optimal",
+      "disrupted_problem": {
+        "workers": [
+          {
+            "id": "worker-a",
+            "skills": [
+              "service"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-01T09:00:00Z",
+                "end": "2026-12-01T13:00:00Z"
+              }
+            ],
+            "max_working_minutes": 480
+          },
+          {
+            "id": "worker-b",
+            "skills": [
+              "service"
+            ],
+            "availability": [],
+            "max_working_minutes": 480
+          },
+          {
+            "id": "worker-c",
+            "skills": [
+              "service"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-01T13:00:00Z",
+                "end": "2026-12-01T17:00:00Z"
+              }
+            ],
+            "max_working_minutes": 480
+          }
+        ],
+        "shifts": [
+          {
+            "start": "2026-12-01T09:00:00Z",
+            "end": "2026-12-01T13:00:00Z",
+            "id": "morning",
+            "required_skills": [
+              "service"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-01T13:00:00Z",
+            "end": "2026-12-01T17:00:00Z",
+            "id": "afternoon",
+            "required_skills": [
+              "service"
+            ],
+            "required_workers": 1
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "worker_id": "worker-a",
+          "shift_id": "morning"
+        },
+        {
+          "worker_id": "worker-c",
+          "shift_id": "afternoon"
+        }
+      ],
+      "original_coverage": {
+        "required_positions": 2,
+        "filled_positions": 2,
+        "uncovered_positions": 0
+      },
+      "coverage": {
+        "required_positions": 2,
+        "filled_positions": 2,
+        "uncovered_positions": 0
+      },
+      "shortages": [],
+      "changes": {
+        "retained": [
+          {
+            "worker_id": "worker-c",
+            "shift_id": "afternoon"
+          }
+        ],
+        "removed": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "morning"
+          }
+        ],
+        "added": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "morning"
+          }
+        ],
+        "directly_lost": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "morning"
+          }
+        ],
+        "displaced": [],
+        "affected_workers": [
+          "worker-a",
+          "worker-b"
+        ],
+        "retention_fraction": 0.5
+      },
+      "coverage_stage": {
+        "status": "optimal",
+        "time_limit_seconds": 4.999071568499858,
+        "solve_duration_seconds": 0.0006788779974158388,
+        "solution_valid": true,
+        "filled_positions": 2,
+        "retained_assignments": 1,
+        "detail": "main"
+      },
+      "retention_stage": {
+        "status": "optimal",
+        "time_limit_seconds": 9.997004697001103,
+        "solve_duration_seconds": 0.0006965810025576502,
+        "solution_valid": true,
+        "filled_positions": 2,
+        "retained_assignments": 1,
+        "detail": "main [hint]"
+      },
+      "coverage_proven_optimal": true,
+      "retention_proven_optimal": true,
+      "selected_source": "retention",
+      "time_limit_seconds": 10.0,
+      "duration_seconds": 0.004501110001001507
+    }
+  },
+  "active_before_recovery_approval": "c7bde35f-ad1d-492d-a38b-bdb198f84f66",
+  "active_after_recovery_approval": "739696f7-ddb7-4fe3-a32a-719b5993bb5d",
+  "historical_content_unchanged": true,
+  "stale_approval": {
+    "error": {
+      "code": "stale_proposal",
+      "message": "The proposal or recovery source is stale; generate a new proposal.",
+      "details": []
+    }
+  },
+  "history": [
+    {
+      "id": "c7bde35f-ad1d-492d-a38b-bdb198f84f66",
+      "number": 1,
+      "kind": "initial",
+      "source_version_id": null,
+      "approval_status": "historical",
+      "active": false
+    },
+    {
+      "id": "739696f7-ddb7-4fe3-a32a-719b5993bb5d",
+      "number": 2,
+      "kind": "recovery",
+      "source_version_id": "c7bde35f-ad1d-492d-a38b-bdb198f84f66",
+      "approval_status": "active",
+      "active": true
+    },
+    {
+      "id": "281bb175-532e-41f0-a299-2eada3d654ae",
+      "number": 3,
+      "kind": "recovery",
+      "source_version_id": "c7bde35f-ad1d-492d-a38b-bdb198f84f66",
+      "approval_status": "proposal",
+      "active": false
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/ready",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/planning-periods",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/planning-periods/bcc614b8-2977-4083-8539-291da2d6a171/schedule-proposals",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/schedule-versions/c7bde35f-ad1d-492d-a38b-bdb198f84f66",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/schedule-versions/c7bde35f-ad1d-492d-a38b-bdb198f84f66/approval",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/schedule-versions/c7bde35f-ad1d-492d-a38b-bdb198f84f66/disruptions",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/disruptions/68d3d87a-59c9-4fc1-9ae6-5cdd8dd7a701/recovery-proposals",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/disruptions/68d3d87a-59c9-4fc1-9ae6-5cdd8dd7a701/recovery-proposals",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/schedule-versions/739696f7-ddb7-4fe3-a32a-719b5993bb5d",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/planning-periods/bcc614b8-2977-4083-8539-291da2d6a171/active-schedule",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/schedule-versions/739696f7-ddb7-4fe3-a32a-719b5993bb5d/approval",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/schedule-versions/281bb175-532e-41f0-a299-2eada3d654ae/approval",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/planning-periods/bcc614b8-2977-4083-8539-291da2d6a171/active-schedule",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/planning-periods/bcc614b8-2977-4083-8539-291da2d6a171/versions",
+      "status": 200
+    }
+  ],
+  "restart_verified": true,
+  "documentation_http_statuses": {
+    "/docs": 200,
+    "/redoc": 200,
+    "/openapi.json": 200
+  },
+  "required_version_discriminators": true,
+  "openapi_paths": [
+    "/disruptions/{disruption_id}",
+    "/disruptions/{disruption_id}/recovery-proposals",
+    "/health",
+    "/planning-periods",
+    "/planning-periods/{period_id}",
+    "/planning-periods/{period_id}/active-schedule",
+    "/planning-periods/{period_id}/inputs",
+    "/planning-periods/{period_id}/schedule-proposals",
+    "/planning-periods/{period_id}/versions",
+    "/ready",
+    "/schedule-versions/{version_id}",
+    "/schedule-versions/{version_id}/approval",
+    "/schedule-versions/{version_id}/disruptions"
+  ],
+  "database_versions": [
+    {
+      "number": 1,
+      "kind": "initial",
+      "sealed": true,
+      "approved": true,
+      "active": false
+    },
+    {
+      "number": 2,
+      "kind": "recovery",
+      "sealed": true,
+      "approved": true,
+      "active": true
+    },
+    {
+      "number": 3,
+      "kind": "recovery",
+      "sealed": true,
+      "approved": false,
+      "active": false
+    }
+  ],
+  "planning_revisions": {
+    "input_revision": 0,
+    "approval_revision": 2
+  },
+  "dependencies": {
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "httpx": "0.29.0"
+  }
+}
