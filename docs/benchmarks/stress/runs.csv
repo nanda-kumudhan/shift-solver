@@ -1,0 +1,15 @@
+algorithm,budget_seconds,case_id,input_file,input_sha256,mode,original_filled,outcome,process_seconds,raw_file,reason,regime,repeat,required_positions,seed,shift_count,size,status,validation_valid,wall_limit_seconds,worker_count
+initial-greedy,20.0,stress-s0-original,inputs/stress-s0-original.json.gz,1c688e3a81b3f934465d6deefde75a5cb88ff3e0162d917d4c7f865d1ae1c5f0,initial,0,wall_timeout,20.0317228060012,raw/stress-s0-original-r0-initial-greedy.json.gz,,easy,0,1498,0,1000,stress,,,20.0,250
+initial-greedy,20.0,stress-s1-original,inputs/stress-s1-original.json.gz,b24d5a90920b3fbe0c9ea192f291a6b2ad95f2f98a148abbdec6fb908e33798a,initial,0,wall_timeout,20.027547441000934,raw/stress-s1-original-r0-initial-greedy.json.gz,,constrained,0,1496,1,1000,stress,,,20.0,250
+greedy,,stress-s0-multiple,,,multiple,,blocked_original,,,no validated initial schedule,easy,0,,0,,stress,,,,
+fresh,,stress-s0-multiple,,,multiple,,blocked_original,,,no validated initial schedule,easy,0,,0,,stress,,,,
+recovery,,stress-s0-multiple,,,multiple,,blocked_original,,,no validated initial schedule,easy,0,,0,,stress,,,,
+fresh,,stress-s0-unaffected,,,unaffected,,blocked_original,,,no validated initial schedule,easy,0,,0,,stress,,,,
+recovery,,stress-s0-unaffected,,,unaffected,,blocked_original,,,no validated initial schedule,easy,0,,0,,stress,,,,
+greedy,,stress-s0-unaffected,,,unaffected,,blocked_original,,,no validated initial schedule,easy,0,,0,,stress,,,,
+fresh,,stress-s1-multiple,,,multiple,,blocked_original,,,no validated initial schedule,constrained,0,,1,,stress,,,,
+greedy,,stress-s1-multiple,,,multiple,,blocked_original,,,no validated initial schedule,constrained,0,,1,,stress,,,,
+recovery,,stress-s1-multiple,,,multiple,,blocked_original,,,no validated initial schedule,constrained,0,,1,,stress,,,,
+recovery,,stress-s1-unaffected,,,unaffected,,blocked_original,,,no validated initial schedule,constrained,0,,1,,stress,,,,
+greedy,,stress-s1-unaffected,,,unaffected,,blocked_original,,,no validated initial schedule,constrained,0,,1,,stress,,,,
+fresh,,stress-s1-unaffected,,,unaffected,,blocked_original,,,no validated initial schedule,constrained,0,,1,,stress,,,,

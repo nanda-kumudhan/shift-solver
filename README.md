@@ -554,6 +554,20 @@ use linear interpolation at `(n-1)*q` (type 7); sample counts and censored outco
 are retained. Solver search, algorithm, audit and subprocess durations have
 separate meanings; none measures HTTP or browser latency.
 
+The [SS-006 report](docs/benchmarks/README.md) records actual measurements, graphs,
+raw evidence, reproduction commands, failures and limitations. Standard completed
+90 comparisons across five seeds per size. At 30 workers/100 shifts, recovery and
+fresh CP-SAT always tied coverage; mean retention was 92.72% versus 32.69% across
+30 matched cases. At 100/300, recovery lost coverage to greedy in 22/30 cases, while
+fresh returned unknown in 28/30. Both bounded 250/1,000 original-generation attempts
+timed out, so their four planned comparisons were recorded as blocked.
+
+Benchmark tests bring the backend suite to **366 passing tests**, including the
+61 PostgreSQL/API integration tests. Frontend 29 tests and all seven real-stack
+browser tests also passed. Plotting uses optional Matplotlib 3.11.2. The report
+documents a corrected ordered-configuration metadata bug; archived requests remain
+the authoritative inputs, with corrected generator metadata supplied separately.
+
 ## Code to review
 
 - `src/shift_solver/models.py`: immutable Pydantic input and output models,
@@ -597,12 +611,16 @@ separate meanings; none measures HTTP or browser latency.
   recovery comparison, explicit approval and history. No solver runs in the browser.
 - `frontend/e2e/workflows.spec.ts` and `scripts/test_frontend.py`: actual browser
   workflows and owned, disposable infrastructure; component mocks remain separate.
+- `src/shift_solver/benchmarks/`: seeded generation, isolated execution, measured
+  calls to the existing engines, matched-coverage analysis and optional charts.
+  `scripts/archive_benchmark.py` revalidates and compacts the recorded evidence.
 
 The computational engine only proposes schedules; persistence requires explicit
-save and approval operations. There is no fairness or preference objective,
-legal-compliance automation. Pairwise overlap
+save and approval operations. There is no fairness or preference objective or
+automated legal-compliance checking. Pairwise overlap
 constraints and the deliberately simple greedy baseline suit small problems;
-larger workloads and database throughput have not been benchmarked. Reads and writes
+larger standalone workloads are evaluated with explicit limitations in the SS-006
+report; database throughput remains unmeasured. Reads and writes
 within a planning period are serialised for consistency. The persistence API and
 demonstration have no authentication or multi-user approval hierarchy.
 

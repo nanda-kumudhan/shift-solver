@@ -1,0 +1,10 @@
+{
+  "coverage": {
+    "optimal": 60,
+    "unknown": 30
+  },
+  "retention": {
+    "optimal": 60,
+    "not_run": 30
+  }
+}

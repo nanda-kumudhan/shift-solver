@@ -1,0 +1,88 @@
+{
+  "configurations": {
+    "large-s0-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s0-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s1-multiple": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s1-original": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    }
+  },
+  "correction_commit": "a8163e227c82a5576fbc16b2c91e6ba521ed688d",
+  "measured_commit": "0e7137bfd87d51a84ca6d5a0e9d761ce88a4f312",
+  "reason": "Corrected ordered generator skill palette; original raw metadata and all measured values are retained unchanged. Domain worker skills remain unordered sets.",
+  "verified_problem_snapshots": 4
+}

@@ -157,6 +157,15 @@ def test_real_isolated_smoke_and_json_csv_round_trip(tmp_path, replacement_reque
         with gzip.open(args.output / r["raw_file"], "rt") as stream:
             raw = json.load(stream)
         assert raw["assignments"] and raw["validation_valid"]
+    archive_script = Path(__file__).resolve().parents[1] / "scripts/archive_benchmark.py"
+    destination = tmp_path / "archived"
+    subprocess.run([sys.executable, str(archive_script), str(args.output), str(destination)], check=True)
+    assert json.loads((destination / "audit.json").read_text())["independently_valid"] == 3
+    import tarfile
+    with tarfile.open(destination / "evidence.tar.gz") as bundle:
+        for r in result["runs"]:
+            assert bundle.getmember(r["raw_file"]).uname == ""
+            assert json.load(gzip.open(bundle.extractfile(r["raw_file"]), "rt"))["assignments"]
     with pytest.raises(ValueError, match="empty"):
         run(args)
 

@@ -1,0 +1,68 @@
+{
+  "configurations": {
+    "small-s0-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s0-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s0-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    }
+  },
+  "correction_commit": "a8163e227c82a5576fbc16b2c91e6ba521ed688d",
+  "measured_commit": "dbf736209ce8d6daafeff639a08347ef7f3293e1",
+  "reason": "Corrected ordered generator skill palette; original raw metadata and all measured values are retained unchanged. Domain worker skills remain unordered sets.",
+  "verified_problem_snapshots": 3
+}

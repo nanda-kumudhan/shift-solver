@@ -1,0 +1,2108 @@
+{
+  "configurations": {
+    "large-s0-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s0-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s0-partial": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s0-reduced": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s0-scarce": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s0-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s0-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s1-multiple": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s1-original": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s1-partial": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s1-reduced": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s1-scarce": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s1-single": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s1-unaffected": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s2-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s2-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s2-partial": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s2-reduced": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s2-scarce": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s2-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s2-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s3-multiple": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s3-original": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s3-partial": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s3-reduced": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s3-scarce": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s3-single": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s3-unaffected": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s4-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s4-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s4-partial": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s4-reduced": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s4-scarce": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s4-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "large-s4-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 300,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 100
+    },
+    "medium-s0-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s0-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s0-partial": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s0-reduced": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s0-scarce": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s0-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s0-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s1-multiple": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s1-original": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s1-partial": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s1-reduced": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s1-scarce": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s1-single": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s1-unaffected": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s2-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s2-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s2-partial": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s2-reduced": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s2-scarce": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s2-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s2-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s3-multiple": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s3-original": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s3-partial": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s3-reduced": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s3-scarce": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s3-single": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s3-unaffected": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s4-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s4-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s4-partial": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s4-reduced": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s4-scarce": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s4-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "medium-s4-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 100,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 30
+    },
+    "small-s0-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s0-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s0-partial": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s0-reduced": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s0-scarce": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s0-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s0-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s1-multiple": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s1-original": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s1-partial": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s1-reduced": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s1-scarce": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s1-single": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s1-unaffected": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s2-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s2-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s2-partial": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s2-reduced": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s2-scarce": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s2-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s2-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s3-multiple": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s3-original": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s3-partial": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s3-reduced": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s3-scarce": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s3-single": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s3-unaffected": {
+      "availability_probability": 0.75,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 240,
+      "overlap_probability": 0.3,
+      "qualification_demand": 0.25,
+      "scarce_probability": 0.08,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 0.6,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s4-multiple": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s4-original": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s4-partial": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s4-reduced": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s4-scarce": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s4-single": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    },
+    "small-s4-unaffected": {
+      "availability_probability": 1.0,
+      "days": 7,
+      "max_staff": 2,
+      "min_staff": 1,
+      "minutes_per_day": 480,
+      "overlap_probability": 0.0,
+      "qualification_demand": 0.25,
+      "scarce_probability": 1.0,
+      "shift_minutes": 180,
+      "shifts": 20,
+      "skill_probability": 1.0,
+      "skills": [
+        "floor",
+        "washroom",
+        "glass",
+        "secure"
+      ],
+      "workers": 10
+    }
+  },
+  "correction_commit": "a8163e227c82a5576fbc16b2c91e6ba521ed688d",
+  "measured_commit": "468a638b76d0c58c72c1c16d76213ba332845279",
+  "reason": "Corrected ordered generator skill palette; original raw metadata and all measured values are retained unchanged. Domain worker skills remain unordered sets.",
+  "verified_problem_snapshots": 105
+}
