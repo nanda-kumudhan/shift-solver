@@ -126,6 +126,7 @@ def version_response(version: persistence.StoredVersion) -> InitialVersion | Rec
     values.pop("recovery_request")
     values["approval_status"] = "active" if version.active else "historical" if version.approved_at else "proposal"
     schema = RecoveryVersion if version.recovery_request is not None else InitialVersion
+    values["kind"] = "recovery" if version.recovery_request is not None else "initial"
     return schema.model_validate(values)
 
 

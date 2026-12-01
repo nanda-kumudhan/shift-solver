@@ -17,6 +17,8 @@ async def test_health_docs_and_unconfigured_readiness(asgi_client, monkeypatch):
         schema = (await client.get("/openapi.json")).json()
         assert schema["paths"]["/planning-periods"]["post"]["responses"]["201"]
         assert schema["components"]["schemas"]["ErrorResponse"]
+        for name in ("InitialVersion", "RecoveryVersion"):
+            assert "kind" in schema["components"]["schemas"][name]["required"]
         assert "discriminator" in schema["paths"]["/schedule-versions/{version_id}"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
         for path in schema["paths"].values():
             for operation in path.values():

@@ -86,12 +86,12 @@ class VersionMetadata(Model):
 
 
 class InitialVersion(VersionMetadata):
-    kind: Literal["initial"] = "initial"
+    kind: Literal["initial"]
     result: SchedulingResult
 
 
 class RecoveryVersion(VersionMetadata):
-    kind: Literal["recovery"] = "recovery"
+    kind: Literal["recovery"]
     result: RecoveryResult
 
 
