@@ -8,6 +8,7 @@ build/
 dist/
 .coverage
 .env
+.env.local
 .env.*.local
 node_modules/
 frontend/dist/

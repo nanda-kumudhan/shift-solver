@@ -6,6 +6,8 @@ maximises staffing coverage; recovery then minimises assignment changes. Shortag
 are allowed and reported. PostgreSQL stores planning inputs, immutable schedule
 versions and explicitly approved proposals (SS-003). All example workers are fictional.
 SS-004 exposes these workflows through a local FastAPI backend.
+SS-005 adds a React browser application for input editing, scheduling, recovery
+review, explicit approval and historical inspection.
 
 ## Setup
 
@@ -66,7 +68,7 @@ backend statuses, time budgets, CLI compatibility and every example. Thirty seed
 initial scheduling problems and thirty recovery problems are checked against
 independent exhaustive enumeration, including both recovery objective values.
 The GitHub Actions workflow runs the locked suite; remote execution is unverified.
-No formatter, linter or separate type checker is configured.
+The Python code has no separate formatter, linter or type checker configured.
 SS-001/002 contribute 242 regression tests. Full SS-004 verification passed 323
 tests, including 61 PostgreSQL/API integration tests. Integration tests explicitly
 skip without their database configuration; solver and file-based CLI tests run normally.
@@ -383,6 +385,135 @@ Verified dependencies: FastAPI 0.165.0, Uvicorn 0.55.0, HTTPX 0.29.0 and Starlet
 1.10.0. API tests use HTTPX ASGI transport with explicit lifespan handling and
 real PostgreSQL; the HTTP workflow additionally uses actual network requests.
 
+## Browser application (SS-005)
+
+Use Node.js 24 LTS (verified: 24.23.0, bundled npm 11.21.3). If Node is absent,
+the checksum-verified bootstrap installs it inside this repository without changing
+system packages. An existing compatible Node 24 installation also works:
+
+```bash
+# Repository root:
+python3 scripts/setup_node.py
+export PATH="$PWD/.tools/node/bin:$PATH"
+cd frontend
+npm ci
+npm run dev
+```
+
+Start PostgreSQL, apply migrations and start Uvicorn using the commands above in
+separate terminals. Open <http://127.0.0.1:5173>. Vite binds to localhost and proxies
+`/api` to `http://127.0.0.1:8000`; no browser database credentials are needed.
+`frontend/.env.example` documents the optional `SHIFT_SOLVER_API_PROXY` and
+`VITE_API_BASE_URL` settings. Use `.env.local` inside `frontend/` for overrides.
+Every `VITE_*` value is public browser configuration: never put secrets there.
+
+The routes `/periods/:periodId/overview`, `/workers`, `/shifts`, `/schedule` and
+`/history` share the selected period in the URL. Refreshes and direct version links
+preserve context. The overview reads actual approved coverage and recent versions.
+Workers have identifiers, skills, multiple availability windows and a horizon-wide
+minute limit; shifts have UTC intervals, skills and staffing counts. Edits replace
+the validated planning document with its captured revision. They never alter
+approved historical snapshots.
+
+A complete demonstration through the browser:
+
+1. Choose **New period**, give it a name, then choose empty inputs or explicitly
+   select a fictional facilities dataset. Creation adds a new period only.
+2. Under **Workers** and **Shifts**, add or edit inputs. Every displayed date/time
+   is UTC, including `datetime-local` fields; browser timezone does not reinterpret it.
+3. Under **Schedule**, generate a proposal. Inspect the weekly view or assignment
+   table, coverage, shortages and solver status. Overnight and multi-day shifts are
+   labelled on every displayed day they overlap.
+4. Choose **Review approval**, then **Confirm approval**. Generation never approves.
+5. Choose **Report absence** for the active snapshot. Add partial/complete absences,
+   multiple workers or remaining availability windows; generate a recovery proposal.
+6. Review before/after coverage, retained/removed/added pairs, direct losses,
+   displaced assignments, affected workers and separate optimisation proofs.
+   The original remains active until explicitly confirming recovery approval.
+7. Open **History** to inspect both immutable versions. Editing or removing current
+   inputs leaves historical worker identifiers, shift intervals and assignments intact.
+
+The facilities examples cover 7–11 December 2026:
+
+- **Reassignment chain:** six cleaners with neighbouring specialisms cover 50
+  positions. Inspect Monday morning assignments to identify the spare cleaner.
+  If the spare is cleaner 4–6, report cleaner 1 absent on Monday 09:00–12:00 UTC;
+  otherwise report cleaner 6 absent for that interval. This requires a chain of
+  at least two displaced assignments while retaining full coverage. The spare is
+  chosen from the actual initial result; no solver tie-break is assumed.
+- **Qualified shortage:** four cleaners cover 40 positions, including shifts
+  needing two floor cleaners. Complete absence of cleaner 4 removes the only
+  secure-area specialist, leaving ten unavoidable unfilled positions.
+
+React Router handles navigation; TanStack Query owns server state. The small
+`src/api/client.ts` uses OpenAPI-generated types and the required `kind` discriminator.
+`src/InputsPage.tsx` captures revisions when editors open; `src/SchedulePage.tsx`
+loads immutable version snapshots and recovery sources. Coverage and change metrics
+come from the backend. HTTP errors retain backend codes and field details. Conflicts
+require refresh/review; mutations are never automatically retried. Pending controls
+prevent duplicate submission. Unknown initial outcomes have no coverage display or
+approval action; feasible results retain their unproven status.
+
+Regenerate the checked-in API contract and run frontend checks:
+
+```bash
+# With frontend as the working directory and Node 24 on PATH:
+npm run generate:api
+npm run format:check
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm ls
+npm audit
+# One-time project-local Chromium download; do not install host packages with sudo:
+PLAYWRIGHT_BROWSERS_PATH="$PWD/../.cache/playwright" npx playwright install chromium
+# Repository root, using an owned disposable rootless PostgreSQL/API/Vite stack:
+cd ..
+.venv/bin/python scripts/test_frontend.py
+.venv/bin/python scripts/test_postgres.py
+```
+
+The browser runner applies migrations to its empty temporary PostgreSQL database,
+starts actual Uvicorn and Vite on random loopback ports, runs Chromium with a
+non-UTC timezone and removes only its own processes/container/credentials in
+`finally`. No existing development database is reset. Ignored traces and failure
+screenshots are in `frontend/test-results/`; private local service logs are in
+`.cache/browser-stack.log`. The backend-loss test intentionally stops the runner's
+own Uvicorn process. Fedora Chromium launched successfully with Playwright's
+Ubuntu-compatible browser download; no system packages were changed.
+
+Verified locally: **29 frontend tests**, **7 real-stack Playwright tests** and
+**323 backend tests**, including **61 PostgreSQL/API integration tests**. Strict
+TypeScript, ESLint, formatting checks and the production build passed. A clean
+`npm ci`, `npm ls`, `npm audit` (zero vulnerabilities) and Python dependency checks
+also passed. The chain retained 47/50 assignments with 50/50 coverage; the qualified
+shortage returned 30/40 coverage. See [verification details](docs/ss005-verification.md)
+for versions, commands, measured durations and corrected defects.
+
+Actual browser results, complete original/revised assignments, statuses, proof
+flags and measured solve durations are recorded in
+[`docs/ss005-browser-results.json`](docs/ss005-browser-results.json).
+Genuine Playwright screenshots, inspected at desktop and 390-pixel mobile widths:
+
+[Overview](docs/screenshots/overview.png) · [Workers](docs/screenshots/workers.png) ·
+[Schedule](docs/screenshots/schedule.png) · [Recovery comparison](docs/screenshots/recovery.png) ·
+[History](docs/screenshots/history.png) · [Mobile](docs/screenshots/mobile.png).
+
+![Recovery comparison from the working application](docs/screenshots/recovery.png)
+
+The frontend remains a local demonstration without authentication. Scheduling uses
+synchronous HTTP requests; closing a tab does not cancel the backend solve. After a
+network failure, refresh before manually retrying because the outcome may be
+uncertain. A disruption may have saved even if its subsequent recovery request
+failed; there is no disruption browsing/retry screen yet. Input changes require a
+new initial approval before recovery. The UI shows the backend's default solve
+maximum (30 s); customised limits are enforced by backend error responses. Large
+history lists are fetched in pages of 100 but rendered together. Chromium desktop
+and mobile viewport behaviour are verified; other browser engines, full screen-reader
+usability and remote CI execution remain unverified. No production deployment or
+release packaging is included.
+
 ## Code to review
 
 - `src/shift_solver/models.py`: immutable Pydantic input and output models,
@@ -416,14 +547,25 @@ real PostgreSQL; the HTTP workflow additionally uses actual network requests.
   public request/response contracts, and `application.py` maps routes to short
   persistence transactions and the unchanged solvers. Body limits and safe error
   middleware run inside CORS, including sanitised server-error responses.
+- `frontend/src/api/client.ts` and `api/generated.ts`: typed HTTP calls, version
+  discrimination and structured errors; regenerate from the actual FastAPI schema.
+- `frontend/src/App.tsx` and `queries.ts`: URL-based period selection, navigation,
+  health/readiness and server-state caching without automatic mutation retries.
+- `frontend/src/InputsPage.tsx` and `lib.ts`: revision-protected worker/shift
+  editors and explicit UTC conversion/interval display.
+- `frontend/src/SchedulePage.tsx`: immutable schedule views, disruption submission,
+  recovery comparison, explicit approval and history. No solver runs in the browser.
+- `frontend/e2e/workflows.spec.ts` and `scripts/test_frontend.py`: actual browser
+  workflows and owned, disposable infrastructure; component mocks remain separate.
 
 The computational engine only proposes schedules; persistence requires explicit
 save and approval operations. There is no fairness or preference objective,
-legal-compliance automation or React frontend. Pairwise overlap
+legal-compliance automation. Pairwise overlap
 constraints and the deliberately simple greedy baseline suit small problems;
 larger workloads and database throughput have not been benchmarked. Reads and writes
 within a planning period are serialised for consistency. The persistence API and
 demonstration have no authentication or multi-user approval hierarchy.
 
-Small exercise: trace `approve_proposal()` and explain why the losing transaction
-in `test_concurrent_approval_has_exactly_one_winner` cannot overwrite the winner.
+Small exercise: open a worker editor, update the same period through a second browser
+tab, then save the first editor. Trace the captured revision from `WorkerEditor`
+through `api.update()` to the 409 response, and explain why history is unchanged.

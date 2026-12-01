@@ -210,7 +210,7 @@
 .brand small {
   display: block;
   font-weight: 450;
-  color: #64748b;
+  color: #5f6e85;
   font-size: 0.78rem;
   margin-top: 2px;
 }
@@ -247,7 +247,7 @@ nav {
 }
 .sidebar-note {
   margin-top: auto;
-  color: #64748b;
+  color: #5f6e85;
   font-size: 0.8rem;
   line-height: 1.7;
   padding: 12px 6px;
@@ -274,7 +274,7 @@ main {
 footer {
   padding: 16px 28px;
   font-size: 0.8rem;
-  color: #64748b;
+  color: #5f6e85;
   border-top: 1px solid #e2e8f0;
 }
 .page-heading,
@@ -290,7 +290,7 @@ footer {
 }
 .eyebrow {
   font-size: 0.8rem;
-  color: #64748b;
+  color: #5f6e85;
   margin: 0 0 7px;
 }
 .panel {
@@ -331,7 +331,7 @@ footer {
 }
 .metadata,
 .muted {
-  color: #64748b;
+  color: #5f6e85;
 }
 .metadata {
   font-size: 0.8rem;
@@ -423,7 +423,7 @@ footer {
 }
 .metrics span {
   display: block;
-  color: #64748b;
+  color: #5f6e85;
   font-size: 0.8rem;
   margin-bottom: 8px;
 }
@@ -494,7 +494,7 @@ footer {
 .version-id {
   font-size: 0.75rem;
   font-family: ui-monospace, monospace;
-  color: #64748b;
+  color: #5f6e85;
   overflow-wrap: anywhere;
 }
 .tabs {
