@@ -80,6 +80,7 @@ class VersionMetadata(Model):
     input_revision: Count
     base_approval_revision: Count
     approval_status: Literal["proposal", "active", "historical"]
+    created_at: datetime
     approved_at: datetime | None
     active: bool
     problem: SchedulingProblem

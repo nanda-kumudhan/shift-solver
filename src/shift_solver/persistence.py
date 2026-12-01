@@ -53,6 +53,7 @@ class StoredVersion:
     problem: SchedulingProblem
     result: SchedulingResult | RecoveryResult
     recovery_request: RecoveryRequest | None
+    created_at: datetime
     input_revision: int = 0
     base_approval_revision: int = 0
 
@@ -209,7 +210,7 @@ def get_version(session: Session, version_id: UUID) -> StoredVersion:
         raise ValueError("stored assignment rows do not match the result snapshot")
     active_id = session.scalar(select(PlanningPeriodRow.active_version_id).where(PlanningPeriodRow.id == row.period_id))
     return StoredVersion(row.id, row.period_id, row.number, row.source_version_id, row.disruption_id,
-                         row.approved_at, active_id == row.id, problem, result, request,
+                         row.approved_at, active_id == row.id, problem, result, request, row.created_at,
                          row.input_revision, row.base_revision)
 
 

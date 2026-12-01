@@ -67,6 +67,8 @@ async def test_complete_api_workflow_and_history(client, replacement_request):
     assert (await client.get("/ready")).status_code == 200
     assert (await client.get(f"/planning-periods/{period['id']}/active-schedule")).json() is None
     initial = await proposal(client, period)
+    from datetime import datetime
+    assert datetime.fromisoformat(initial["created_at"]).utcoffset().total_seconds() == 0
     assert initial["kind"] == "initial" and initial["approval_status"] == "proposal"
     assert initial["result"]["status"] == "optimal"
     assert (await approve(client, initial)).status_code == 200
@@ -83,6 +85,7 @@ async def test_complete_api_workflow_and_history(client, replacement_request):
     history = (await client.get(f"/planning-periods/{period['id']}/versions")).json()
     assert len(history) == 3 and sum(item["active"] for item in history) == 1
     assert history[0]["problem"] == initial["problem"] and history[0]["result"] == initial["result"]
+    assert history[0]["created_at"] == initial["created_at"]
     assert history[0]["approval_status"] == "historical"
 
 
