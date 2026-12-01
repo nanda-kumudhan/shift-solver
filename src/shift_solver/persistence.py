@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from uuid import UUID
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from shift_solver.db_models import (
@@ -24,6 +24,19 @@ class StaleProposalError(ValueError):
     """The approved schedule changed after this proposal was based on it."""
 
 
+class PlanningRevisionError(ValueError):
+    """An edit or computation used an outdated planning revision."""
+
+
+@dataclass(frozen=True)
+class PlanningPeriod:
+    id: UUID
+    name: str
+    input_revision: int
+    approval_revision: int
+    active_version_id: UUID | None
+
+
 @dataclass(frozen=True)
 class StoredVersion:
     id: UUID
@@ -36,6 +49,8 @@ class StoredVersion:
     problem: SchedulingProblem
     result: SchedulingResult | RecoveryResult
     recovery_request: RecoveryRequest | None
+    input_revision: int = 0
+    base_approval_revision: int = 0
 
 
 def _period(session: Session, period_id: UUID, *, lock: bool = False) -> PlanningPeriodRow:
@@ -58,29 +73,33 @@ def save_problem(session: Session, problem: SchedulingProblem, *, name: str) -> 
         save_worker(session, row.id, worker)
     for shift in problem.shifts:
         save_shift(session, row.id, shift)
+    row.input_revision = 0
+    session.flush()
     return row.id
 
 
 def save_worker(session: Session, period_id: UUID, worker: Worker) -> None:
-    _period(session, period_id, lock=True)
+    period = _period(session, period_id, lock=True)
     row = session.get(WorkerRow, (period_id, worker.id))
     if row is None:
-        position = session.scalar(select(func.count()).select_from(WorkerRow).where(WorkerRow.period_id == period_id))
+        position = session.scalar(select(func.coalesce(func.max(WorkerRow.position), -1)).where(WorkerRow.period_id == period_id)) + 1
         row = WorkerRow(period_id=period_id, id=worker.id, position=position)
         session.add(row)
     row.skills, row.max_working_minutes = sorted(worker.skills), worker.max_working_minutes
+    row.included = True
     session.flush()
     session.execute(delete(AvailabilityRow).where(AvailabilityRow.period_id == period_id,
                                                  AvailabilityRow.worker_id == worker.id))
     session.add_all(AvailabilityRow(period_id=period_id, worker_id=worker.id,
                                     starts_at=window.start, ends_at=window.end) for window in worker.availability)
+    period.input_revision += 1
     session.flush()
 
 
 def get_worker(session: Session, period_id: UUID, worker_id: str) -> Worker:
     _period(session, period_id, lock=True)
     row = session.get(WorkerRow, (period_id, worker_id))
-    if row is None:
+    if row is None or not row.included:
         raise LookupError("unknown worker in planning period")
     windows = session.scalars(select(AvailabilityRow).where(AvailabilityRow.period_id == period_id,
                               AvailabilityRow.worker_id == worker_id).order_by(AvailabilityRow.starts_at))
@@ -89,28 +108,65 @@ def get_worker(session: Session, period_id: UUID, worker_id: str) -> Worker:
 
 
 def save_shift(session: Session, period_id: UUID, shift: Shift) -> None:
-    _period(session, period_id, lock=True)
+    period = _period(session, period_id, lock=True)
     if shift.required_workers > 2**63 - 1:
         raise ValueError("stored staffing counts must fit a PostgreSQL bigint")
     row = session.get(ShiftRow, (period_id, shift.id))
     if row is None:
-        position = session.scalar(select(func.count()).select_from(ShiftRow).where(ShiftRow.period_id == period_id))
+        position = session.scalar(select(func.coalesce(func.max(ShiftRow.position), -1)).where(ShiftRow.period_id == period_id)) + 1
         row = ShiftRow(period_id=period_id, id=shift.id, position=position)
         session.add(row)
     row.starts_at, row.ends_at = shift.start, shift.end
     row.required_skills, row.required_workers = sorted(shift.required_skills), shift.required_workers
+    row.included = True
+    period.input_revision += 1
     session.flush()
 
 
 def get_problem(session: Session, period_id: UUID) -> SchedulingProblem:
     _period(session, period_id, lock=True)
-    workers = session.scalars(select(WorkerRow).where(WorkerRow.period_id == period_id).order_by(WorkerRow.position))
-    shifts = session.scalars(select(ShiftRow).where(ShiftRow.period_id == period_id).order_by(ShiftRow.position))
+    workers = session.scalars(select(WorkerRow).where(WorkerRow.period_id == period_id, WorkerRow.included).order_by(WorkerRow.position))
+    shifts = session.scalars(select(ShiftRow).where(ShiftRow.period_id == period_id, ShiftRow.included).order_by(ShiftRow.position))
     return SchedulingProblem(
         workers=[get_worker(session, period_id, row.id) for row in workers],
         shifts=[Shift(id=row.id, start=row.starts_at, end=row.ends_at,
                       required_skills=row.required_skills, required_workers=row.required_workers) for row in shifts],
     )
+
+
+def get_planning_period(session: Session, period_id: UUID) -> PlanningPeriod:
+    row = _period(session, period_id, lock=True)
+    return PlanningPeriod(row.id, row.name, row.input_revision, row.approval_revision, row.active_version_id)
+
+
+def list_planning_periods(session: Session, *, offset: int = 0, limit: int = 50) -> tuple[PlanningPeriod, ...]:
+    rows = session.scalars(select(PlanningPeriodRow).order_by(PlanningPeriodRow.name, PlanningPeriodRow.id)
+                           .offset(offset).limit(limit))
+    return tuple(PlanningPeriod(row.id, row.name, row.input_revision, row.approval_revision, row.active_version_id)
+                 for row in rows)
+
+
+def check_revisions(session: Session, period_id: UUID, input_revision: int,
+                    approval_revision: int | None = None) -> PlanningPeriod:
+    period = get_planning_period(session, period_id)
+    if period.input_revision != input_revision or (approval_revision is not None
+                                                  and period.approval_revision != approval_revision):
+        raise PlanningRevisionError("planning revisions changed")
+    return period
+
+
+def update_problem(session: Session, period_id: UUID, problem: SchedulingProblem, *, expected_input_revision: int) -> None:
+    check_revisions(session, period_id, expected_input_revision)
+    session.execute(update(WorkerRow).where(WorkerRow.period_id == period_id).values(included=False))
+    session.execute(update(ShiftRow).where(ShiftRow.period_id == period_id).values(included=False))
+    for position, worker in enumerate(problem.workers):
+        save_worker(session, period_id, worker)
+        session.get(WorkerRow, (period_id, worker.id)).position = position
+    for position, shift in enumerate(problem.shifts):
+        save_shift(session, period_id, shift)
+        session.get(ShiftRow, (period_id, shift.id)).position = position
+    _period(session, period_id, lock=True).input_revision = expected_input_revision + 1
+    session.flush()
 
 
 def _version_row(session: Session, version_id: UUID) -> ScheduleVersionRow:
@@ -149,13 +205,14 @@ def get_version(session: Session, version_id: UUID) -> StoredVersion:
         raise ValueError("stored assignment rows do not match the result snapshot")
     active_id = session.scalar(select(PlanningPeriodRow.active_version_id).where(PlanningPeriodRow.id == row.period_id))
     return StoredVersion(row.id, row.period_id, row.number, row.source_version_id, row.disruption_id,
-                         row.approved_at, active_id == row.id, problem, result, request)
+                         row.approved_at, active_id == row.id, problem, result, request,
+                         row.input_revision, row.base_revision)
 
 
-def list_versions(session: Session, period_id: UUID) -> tuple[StoredVersion, ...]:
+def list_versions(session: Session, period_id: UUID, *, offset: int = 0, limit: int | None = None) -> tuple[StoredVersion, ...]:
     _period(session, period_id, lock=True)
     ids = session.scalars(select(ScheduleVersionRow.id).where(ScheduleVersionRow.period_id == period_id)
-                          .order_by(ScheduleVersionRow.number)).all()
+                          .order_by(ScheduleVersionRow.number).offset(offset).limit(limit)).all()
     return tuple(get_version(session, version_id) for version_id in ids)
 
 
@@ -173,6 +230,7 @@ def _save_version(
                              .where(ScheduleVersionRow.period_id == period.id)) + 1
     row = ScheduleVersionRow(
         period_id=period.id, number=number, kind="recovery" if request else "initial",
+        input_revision=period.input_revision,
         source_version_id=source_id, disruption_id=disruption_id, base_revision=period.approval_revision,
         input_snapshot=problem.model_dump(mode="json"), result_snapshot=result.model_dump(mode="json"),
         recovery_request_snapshot=request.model_dump(mode="json") if request else None,
@@ -189,8 +247,11 @@ def _save_version(
 
 def save_initial_proposal(
     session: Session, period_id: UUID, problem: SchedulingProblem, result: SchedulingResult,
+    *, expected_input_revision: int | None = None, expected_approval_revision: int | None = None,
 ) -> UUID:
     period = _period(session, period_id, lock=True)
+    if expected_input_revision is not None:
+        check_revisions(session, period_id, expected_input_revision, expected_approval_revision)
     if get_problem(session, period_id) != problem:
         raise ValueError("initial proposal inputs differ from the current planning period")
     result = SchedulingResult.model_validate(result.model_dump())
@@ -204,7 +265,8 @@ def save_initial_proposal(
 def save_disruption(session: Session, source_version_id: UUID, disruption: Disruption) -> UUID:
     source = get_version(session, source_version_id)
     period = _period(session, source.period_id, lock=True)
-    if source.approved_at is None or period.active_version_id != source.id:
+    if (source.approved_at is None or period.active_version_id != source.id
+            or source.input_revision != period.input_revision):
         raise StaleProposalError("disruption source is not the active approved schedule")
     disruption.validate_for(source.problem)
     row = DisruptionRow(period_id=source.period_id, source_version_id=source.id,
@@ -226,10 +288,14 @@ def get_disruption(session: Session, disruption_id: UUID) -> Disruption:
 def save_recovery_proposal(
     session: Session, source_version_id: UUID, disruption_id: UUID,
     request: RecoveryRequest, result: RecoveryResult,
+    *, expected_input_revision: int | None = None, expected_approval_revision: int | None = None,
 ) -> UUID:
     source = get_version(session, source_version_id)
     period = _period(session, source.period_id, lock=True)
-    if source.approved_at is None or period.active_version_id != source.id:
+    if expected_input_revision is not None:
+        check_revisions(session, period.id, expected_input_revision, expected_approval_revision)
+    if (source.approved_at is None or period.active_version_id != source.id
+            or source.input_revision != period.input_revision):
         raise StaleProposalError("recovery source is no longer the active schedule")
     disruption_row = session.get(DisruptionRow, disruption_id)
     if disruption_row is None:
@@ -247,13 +313,16 @@ def save_recovery_proposal(
                          source_id=source.id, disruption_id=disruption_id, request=request)
 
 
-def approve_proposal(session: Session, version_id: UUID) -> StoredVersion:
+def approve_proposal(session: Session, version_id: UUID, *, expected_input_revision: int | None = None,
+                     expected_approval_revision: int | None = None) -> StoredVersion:
     version = _version_row(session, version_id)
     period = _period(session, version.period_id, lock=True)
     if version.approved_at is not None:
         raise ValueError("schedule version was already approved")
-    if version.base_revision != period.approval_revision:
+    if version.base_revision != period.approval_revision or version.input_revision != period.input_revision:
         raise StaleProposalError("active schedule changed since proposal creation")
+    if expected_input_revision is not None:
+        check_revisions(session, period.id, expected_input_revision, expected_approval_revision)
     if version.kind == "recovery" and version.source_version_id != period.active_version_id:
         raise StaleProposalError("recovery source is no longer active")
     stored = get_version(session, version_id)

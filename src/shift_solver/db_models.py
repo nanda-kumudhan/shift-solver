@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 
 from sqlalchemy import (
     BigInteger, Boolean, CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint,
-    Integer, Text, UniqueConstraint, Uuid, func,
+    Index, Integer, Text, UniqueConstraint, Uuid, func,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -20,10 +20,12 @@ class PlanningPeriodRow(Base):
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
     name: Mapped[str] = mapped_column(Text)
     approval_revision: Mapped[int] = mapped_column(BigInteger, server_default="0")
+    input_revision: Mapped[int] = mapped_column(BigInteger, server_default="0")
     active_version_id: Mapped[UUID | None] = mapped_column(Uuid)
     __table_args__ = (
         CheckConstraint("btrim(name) <> ''", name="period_name_not_blank"),
         CheckConstraint("approval_revision >= 0", name="approval_revision_nonnegative"),
+        CheckConstraint("input_revision >= 0", name="input_revision_nonnegative"),
         ForeignKeyConstraint(["id", "active_version_id"], ["schedule_versions.period_id", "schedule_versions.id"],
                              name="fk_period_active_version", use_alter=True),
     )
@@ -34,13 +36,14 @@ class WorkerRow(Base):
     period_id: Mapped[UUID] = mapped_column(ForeignKey("planning_periods.id"), primary_key=True)
     id: Mapped[str] = mapped_column(Text, primary_key=True)
     position: Mapped[int] = mapped_column(Integer)
+    included: Mapped[bool] = mapped_column(Boolean, server_default="true")
     skills: Mapped[list[str]] = mapped_column(ARRAY(Text))
     max_working_minutes: Mapped[int] = mapped_column(BigInteger)
     __table_args__ = (
         CheckConstraint("btrim(id) <> ''", name="worker_id_not_blank"),
         CheckConstraint("position >= 0", name="worker_position_nonnegative"),
         CheckConstraint("max_working_minutes >= 0", name="working_minutes_nonnegative"),
-        UniqueConstraint("period_id", "position", name="uq_worker_position"),
+        Index("ix_worker_position", "period_id", "position"),
     )
 
 
@@ -64,6 +67,7 @@ class ShiftRow(Base):
     period_id: Mapped[UUID] = mapped_column(ForeignKey("planning_periods.id"), primary_key=True)
     id: Mapped[str] = mapped_column(Text, primary_key=True)
     position: Mapped[int] = mapped_column(Integer)
+    included: Mapped[bool] = mapped_column(Boolean, server_default="true")
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     required_skills: Mapped[list[str]] = mapped_column(ARRAY(Text))
@@ -76,7 +80,7 @@ class ShiftRow(Base):
         CheckConstraint("date_trunc('minute', starts_at AT TIME ZONE 'UTC') = starts_at AT TIME ZONE 'UTC' "
                         "AND date_trunc('minute', ends_at AT TIME ZONE 'UTC') = ends_at AT TIME ZONE 'UTC'",
                         name="shift_whole_minutes"),
-        UniqueConstraint("period_id", "position", name="uq_shift_position"),
+        Index("ix_shift_position", "period_id", "position"),
     )
 
 
@@ -89,6 +93,7 @@ class ScheduleVersionRow(Base):
     source_version_id: Mapped[UUID | None] = mapped_column(Uuid, index=True)
     disruption_id: Mapped[UUID | None] = mapped_column(Uuid)
     base_revision: Mapped[int] = mapped_column(BigInteger)
+    input_revision: Mapped[int] = mapped_column(BigInteger, server_default="0")
     input_snapshot: Mapped[dict] = mapped_column(JSONB)
     result_snapshot: Mapped[dict] = mapped_column(JSONB)
     recovery_request_snapshot: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
@@ -104,6 +109,7 @@ class ScheduleVersionRow(Base):
                              ["disruptions.period_id", "disruptions.id", "disruptions.source_version_id"],
                              name="fk_version_disruption", use_alter=True),
         CheckConstraint("number > 0 AND base_revision >= 0", name="version_numbers_valid"),
+        CheckConstraint("input_revision >= 0", name="version_input_revision_nonnegative"),
         CheckConstraint("(kind = 'initial' AND source_version_id IS NULL AND disruption_id IS NULL "
                         "AND recovery_request_snapshot IS NULL) OR (kind = 'recovery' AND source_version_id IS NOT NULL "
                         "AND disruption_id IS NOT NULL AND recovery_request_snapshot IS NOT NULL)",

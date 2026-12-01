@@ -11,10 +11,11 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "ortools>=9.15,<9.16", "pydantic>=2.12,<3",
     "sqlalchemy>=2.0,<2.1", "alembic>=1.17,<2", "psycopg[binary]>=3.2,<4",
+    "fastapi>=0.115,<1", "uvicorn>=0.30,<1",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=9,<10"]
+dev = ["pytest>=9,<10", "httpx>=0.28,<1"]
 
 [project.scripts]
 shift-solver = "shift_solver.__main__:main"

@@ -19,7 +19,7 @@ def test_empty_database_upgrade_matches_models_and_downgrade(postgres_url):
             assert inspect(connection).get_table_names() == []
             config.attributes["connection"] = connection
             command.upgrade(config, "head")
-            assert connection.scalar(text("select version_num from alembic_version")) == "0001"
+            assert connection.scalar(text("select version_num from alembic_version")) == "0002"
             assert set(inspect(connection).get_table_names()) == {*Base.metadata.tables, "alembic_version"}
             command.check(config)
             period_fks = inspect(connection).get_foreign_keys("planning_periods")

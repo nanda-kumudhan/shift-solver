@@ -231,6 +231,13 @@ timestamps remain; `active` identifies the current version. Stale proposals fail
 Reads use the same lock to avoid mixed snapshots during concurrent edits/approvals.
 Keep these transactions short and operate on one planning period per transaction.
 
+SS-004 adds an independent `input_revision`. Whole-document edits compare the
+expected revision and advance it once. Proposals capture both input and approval
+revisions; edits invalidate pending approval even if inputs are later restored to
+identical values. Removed workers/shifts remain as excluded rows for historical
+foreign keys. Regenerate and approve an initial schedule after editing inputs
+before requesting recovery from the active snapshot.
+
 Current worker/shift information can be updated independently. Historical reads
 use the version's complete input snapshot and independently validate its stored
 results and assignment rows. Approval changes the active pointer, not editable
