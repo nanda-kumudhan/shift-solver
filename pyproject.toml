@@ -8,7 +8,10 @@ version = "0.1.0"
 description = "Constraint-based workforce scheduling with explicit shortages"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-dependencies = ["ortools>=9.15,<9.16", "pydantic>=2.12,<3"]
+dependencies = [
+    "ortools>=9.15,<9.16", "pydantic>=2.12,<3",
+    "sqlalchemy>=2.0,<2.1", "alembic>=1.17,<2", "psycopg[binary]>=3.2,<4",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=9,<10"]
@@ -22,3 +25,4 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = ["integration: requires an explicitly configured disposable PostgreSQL database"]

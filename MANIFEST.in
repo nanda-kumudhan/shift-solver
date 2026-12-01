@@ -1,4 +1,6 @@
 include .python-version uv.lock
+include .env.example compose.yaml alembic.ini
+recursive-include alembic *.py *.mako
 recursive-include examples *.json *.py
 recursive-include docs *.json
 recursive-include tests *.py

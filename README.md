@@ -9,7 +9,7 @@ are allowed and reported. All example workers are fictional.
 
 Tested on Fedora 45 with Python 3.13.18, OR-Tools 9.15.6755, Pydantic 2.14.4
 and Pytest 9.2.0. Python 3.13 is required by this project; `uv.lock` pins dependencies.
-System Python is left untouched. No containers or services are needed.
+System Python is left untouched. Standalone scheduling and recovery need no database.
 
 If uv is absent, bootstrap it inside this repository using the existing Python:
 
@@ -183,6 +183,36 @@ CP-SAT selected worker B. Greedy covered only 2/3 positions in the chain; both
 CP-SAT approaches covered 3/3. The ordinary solver is unchanged. These tiny runs
 demonstrate correctness and behaviour, not representative performance benchmarks.
 
+## Local PostgreSQL (SS-003)
+
+Persistence uses PostgreSQL 18, SQLAlchemy, Alembic and Psycopg. No database is
+contacted by the existing file-based solver commands. Copy `.env.example` to
+`.env`, replace both password placeholders (URL-encode special characters in the
+URL password), then run from the repository root:
+
+```bash
+set -a
+source .env
+set +a
+podman run -d --name shift-solver-postgres --env-file .env \
+    -p "127.0.0.1:${POSTGRES_PORT}:5432" \
+    -v shift-solver-postgres:/var/lib/postgresql docker.io/library/postgres:18
+.venv/bin/alembic upgrade head
+```
+
+Wait for `podman exec shift-solver-postgres pg_isready -U "$POSTGRES_USER" -d
+"$POSTGRES_DB"` to succeed before migrating. The named volume preserves local data.
+Never remove that volume or downgrade an existing development database to run tests.
+`compose.yaml` is also provided (`podman compose up -d`), but requires a working
+Podman API socket. The inspected Docker Compose 5.8.0 provider had no rootless
+socket available, so the verified setup uses rootless `podman run` with no service changes.
+
+The seven tables hold planning periods, period-scoped workers, availability,
+shifts, versions, assignments and disruptions. Skills are PostgreSQL text arrays.
+Versions hold JSONB input/result snapshots; composite foreign keys keep references
+within their planning period. Timestamps are UTC instants and working limits are
+integer minutes. Sealed schedule content and disruptions are immutable in PostgreSQL.
+
 ## Code to review
 
 - `src/shift_solver/models.py`: immutable Pydantic input and output models,
@@ -210,7 +240,7 @@ demonstrate correctness and behaviour, not representative performance benchmarks
 
 The engine only proposes schedules. It has no persistence or approval workflow,
 and never commits a schedule version. There is no fairness or preference objective,
-legal-compliance automation, database or web application. Pairwise overlap
+legal-compliance automation or web application. Pairwise overlap
 constraints and the deliberately simple greedy baseline suit small problems;
 larger workloads have not been benchmarked.
 
