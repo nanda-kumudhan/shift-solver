@@ -44,11 +44,13 @@ def plot(results: Path, output: Path):
             x = [i + (index - 1) * 0.25 for i in range(len(sizes))]
             bars = ax.bar(x, [mean(v) if v else math.nan for v in values], width=0.24,
                           color=COLOURS[algorithm], label=LABELS[algorithm])
-            for bar, v in zip(bars, values):
+            for point, bar, v in zip(x, bars, values):
                 if v:
                     ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 1, f"n={len(v)}", ha="center", fontsize=7)
-        ax.set(title=regime.title(), ylabel="Mean staffing coverage (%)", xticks=range(len(sizes)), xticklabels=sizes, ylim=(0, 112))
-    axes[0, 0].legend(loc="lower left")
+                else:
+                    ax.text(point, 3, "n=0\nno result", ha="center", fontsize=7)
+        ax.set(title=regime.title(), ylabel="Mean staffing coverage (%)", xticks=range(len(sizes)), xticklabels=sizes, ylim=(0, 112), xlim=(-0.6, len(sizes)-0.4))
+        ax.legend(loc="upper center", ncol=3, frameon=False, fontsize=8)
     fig.suptitle("Synthetic staffing coverage")
     save(fig, "coverage", "Valid schedules only; no result is not plotted as zero coverage. n = algorithm runs; regimes and sizes remain separate.")
 
@@ -66,8 +68,8 @@ def plot(results: Path, output: Path):
                     ax.text(bar.get_x()+bar.get_width()/2, (bar.get_height() + 1) if v else 3,
                             f"n={len(v)}", ha="center", fontsize=7)
             ax.set(title=f"{regime.title()} · versus {LABELS[baseline]}", ylabel="Mean original assignments retained (%)",
-                   xticks=range(len(sizes)), xticklabels=sizes, ylim=(0, 112))
-            ax.legend(loc="lower left")
+                   xticks=range(len(sizes)), xticklabels=sizes, ylim=(0, 112), xlim=(-0.6, len(sizes)-0.4))
+            ax.legend(loc="upper center", ncol=2, frameon=False, fontsize=8)
     fig.suptitle("Retention only where both schedules are valid and coverage is equal")
     save(fig, "retention", "Each pair uses the same original schedule and disruption. Different-coverage and unavailable solutions are excluded, with n shown.")
 
@@ -85,19 +87,20 @@ def plot(results: Path, output: Path):
                xticks=range(len(sizes)), xticklabels=[f"{s}\n{n}" for s,n in zip(sizes, counts)])
         ax.legend()
     fig.suptitle("Runtime by synthetic workload · solid median, dashed 95th percentile")
-    save(fig, "runtime", "n below sizes: Greedy/Fresh/Recovery. Includes completed unknown outcomes; excludes process timeouts. Algorithm time is not HTTP latency.")
+    save(fig, "runtime", "n: Greedy/Fresh/Recovery. Large calls include unknowns and survivor fallbacks; see outcomes. Cancellations excluded. This is not HTTP latency.")
 
     modes = [m for m in ("single", "multiple", "partial", "reduced", "scarce", "unaffected") if any(r.get("mode") == m for r in rows)]
     fig, axes = plt.subplots(1, len(sizes), figsize=(5 * len(sizes), 4.8), squeeze=False)
     for ax, size in zip(axes[0], sizes):
-        for algorithm in LABELS:
+        for index, algorithm in enumerate(LABELS):
             values = [[r["unfilled"] for r in rows if r["size"] == size and r["mode"] == mode
                        and r["algorithm"] == algorithm and r.get("validation_valid") is True] for mode in modes]
-            ax.plot(range(len(modes)), [mean(v) if v else math.nan for v in values], marker="o", label=LABELS[algorithm], color=COLOURS[algorithm])
+            ax.bar([i + (index-1)*0.25 for i in range(len(modes))], [mean(v) if v else math.nan for v in values], width=0.24, label=LABELS[algorithm], color=COLOURS[algorithm])
         counts = ["/".join(str(sum(r["size"] == size and r["mode"] == mode and r["algorithm"] == a and r.get("validation_valid") is True for r in rows)) for a in LABELS) for mode in modes]
         ax.set(title=size.title(), ylabel="Mean unfilled positions", xticks=range(len(modes)), xticklabels=[f"{m}\n{n}" for m,n in zip(modes, counts)], ylim=(0, None))
         ax.tick_params(axis="x", rotation=35)
-        ax.legend()
+        ax.set_ylim(0, max(1.0, ax.get_ylim()[1] * 1.18))
+        ax.legend(loc="upper center", ncol=3, frameon=False, fontsize=8)
     fig.suptitle("Remaining shortages by disruption type")
     save(fig, "shortages", "n below modes: Greedy/Fresh/Recovery. Each size combines its seed/regime mix; missing solutions are excluded. Modes differ in duration and worker count.")
 
@@ -105,9 +108,9 @@ def plot(results: Path, output: Path):
     groups = [(size, algorithm) for size in sizes for algorithm in LABELS]
     counts = [Counter((r.get("status") if r["outcome"] == "completed" else r["outcome"])
                       for r in rows if r["size"] == size and r["algorithm"] == algorithm) for size, algorithm in groups]
-    outcomes = ("optimal", "feasible", "valid", "unknown", "wall_timeout", "worker_error", "not_started", "blocked_original", "invalid_schedule")
+    outcomes = ("optimal", "feasible", "valid", "unknown", "wall_timeout", "worker_error", "not_started", "blocked_original", "invalid_schedule", "infeasible", "invalid", "interrupted")
     bottom = [0] * len(groups)
-    colours = ("#15803d", "#60a5fa", "#64748b", "#f59e0b", "#dc2626", "#7f1d1d", "#d1d5db", "#a78bfa", "#be185d")
+    colours = ("#15803d", "#60a5fa", "#64748b", "#f59e0b", "#dc2626", "#7f1d1d", "#d1d5db", "#a78bfa", "#be185d", "#991b1b", "#9f1239", "#525252")
     for outcome, colour in zip(outcomes, colours):
         heights = [c[outcome] for c in counts]
         if any(heights):

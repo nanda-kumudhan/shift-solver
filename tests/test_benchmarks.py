@@ -2,6 +2,7 @@ import argparse
 import csv
 import gzip
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -17,6 +18,12 @@ from shift_solver.models import Assignment
 def test_canonical_skill_sets_across_hash_seeds(problem):
     data = problem.model_copy(update={"workers": (problem.workers[0].model_copy(update={"skills": frozenset(["z", "a"])}),)})
     assert canonical(data)["workers"][0]["skills"] == ["a", "z"]
+    script = ("import json; from shift_solver.benchmarks.generate import generate_problem, workload; "
+              "from shift_solver.benchmarks.runner import canonical; "
+              "print(json.dumps(canonical(generate_problem(workload('small','constrained'),41)),sort_keys=True))")
+    outputs = [subprocess.check_output([sys.executable, "-c", script],
+        env={**os.environ, "PYTHONHASHSEED": str(seed)}, text=True) for seed in (1, 52)]
+    assert outputs[0] == outputs[1]
 
 
 @pytest.mark.parametrize("algorithm", ["greedy", "fresh", "recovery"])
@@ -95,6 +102,15 @@ def test_retention_analysis_requires_equal_valid_coverage():
     assert comparisons["fresh"]["retained_delta_at_equal_coverage"] is None
     assert comparisons["greedy"]["retained_delta_at_equal_coverage"] == 2
     assert summary["cases"]["completed"] == 1
+
+
+def test_report_does_not_claim_retention_improvement_at_lower_coverage():
+    from shift_solver.benchmarks.report import tables
+    rows = [row("fresh", 10, 3), row("recovery", 9, 9), row("greedy", 9, 7)]
+    text = tables({"manifest": {"planned_cases": 1}, "runs": rows})
+    assert "| small | fresh | 1/1 | 0 / 0 / 1 | 0 | 0 / 0 / 0 | — |" in text
+    assert "linear" not in text or "interpolation" in text
+    assert "| small | greedy | 1/1 | 0 / 1 / 0 | 1 | 1 / 0 / 0 | 70.00 → 90.00 |" in text
 
 
 def test_aggregation_keeps_timeouts_unknown_invalid_and_unstarted_visible():
