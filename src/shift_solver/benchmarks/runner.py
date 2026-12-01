@@ -27,13 +27,14 @@ BULKY = {"assignments", "shortages", "changes", "solver_result", "stages"}
 
 
 def canonical(value):
-    """Skill sets have no order; normalise their JSON across Python hash seeds."""
+    """Normalise domain skill sets, preserving the generator's ordered skill palette."""
     if hasattr(value, "model_dump"):
         value = value.model_dump(mode="json")
     if isinstance(value, Path):
         return str(value)
     if isinstance(value, dict):
-        return {k: sorted(v) if k in ("skills", "required_skills") else canonical(v) for k, v in value.items()}
+        return {k: sorted(v) if k == "required_skills" or (k == "skills" and "max_working_minutes" in value)
+                else canonical(v) for k, v in value.items()}
     if isinstance(value, (tuple, list)):
         return [canonical(v) for v in value]
     return value

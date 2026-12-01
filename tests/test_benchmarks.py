@@ -26,6 +26,14 @@ def test_canonical_skill_sets_across_hash_seeds(problem):
     assert outputs[0] == outputs[1]
 
 
+def test_recorded_generator_skill_order_reproduces_the_problem():
+    from shift_solver.benchmarks.generate import GeneratorConfig, generate_problem, workload
+    config = workload("small", "constrained")
+    recorded = canonical(config)
+    restored = GeneratorConfig.model_validate(recorded)
+    assert generate_problem(restored, 1) == generate_problem(config, 1)
+
+
 @pytest.mark.parametrize("algorithm", ["greedy", "fresh", "recovery"])
 def test_actual_measurements_and_independent_metrics(replacement_request, algorithm):
     result = measure(replacement_request, algorithm, 1)
