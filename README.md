@@ -1,26 +1,9 @@
 # ShiftSolver
 
-SS-001 generates proposed workforce schedules using Google OR-Tools CP-SAT.
-It allows shortages and reports filled positions, per-shift uncovered positions,
-the actual solver status and measured solve duration. All example workers are fictional.
-
-SS-002 disruption inputs are in `recovery_models.py`. Absences subtract half-open
-intervals; availability reductions specify the worker's remaining windows and
-must be subsets of their original availability. An empty reduction means complete
-unavailability. Multiple and overlapping absences are supported. `RecoveryRequest`
-checks the original schedule and all disrupted worker references before recovery.
-`disruptions.apply_disruption()` returns a new problem without mutating its inputs.
-
-`recovery.recover_schedule(request)` reuses the SS-001 constraint builder. It first
-maximises coverage, then fixes the best validated coverage level and maximises
-original assignment retention. It keeps a validated incumbent if either search
-times out or returns an invalid schedule. The overall result is optimal only if
-both objectives are proven. Retention optimality is conditional on the returned
-coverage level; it does not establish maximum coverage when stage one is feasible.
-The stages share one elapsed-time budget, including preparation: by default the
-coverage stage gets half the remaining time and the retention stage gets all time
-left. Final validation completes even if the budget expires. A zero budget returns
-the valid surviving original assignments with no optimisation proof.
+ShiftSolver generates proposed workforce schedules (SS-001) and recovers them
+after worker absences or availability reductions (SS-002). Google OR-Tools CP-SAT
+maximises staffing coverage; recovery then minimises assignment changes. Shortages
+are allowed and reported. All example workers are fictional.
 
 ## Setup
 
@@ -77,10 +60,13 @@ These small examples have manually established optima:
 | `multiple_workers.json` | 2 / 2 | Two of three workers cover the same shift |
 
 Tests cover the domain, every hard constraint, corrupted schedules and statistics,
-all five backend statuses, CLI behaviour and every example. Thirty seeded small
-problems are checked against exhaustive enumeration without reusing solver or
-validator logic. GitHub Actions runs the locked test suite; remote execution has
-not been verified locally. No formatter, linter or separate type checker is configured.
+backend statuses, time budgets, CLI compatibility and every example. Thirty seeded
+initial scheduling problems and thirty recovery problems are checked against
+independent exhaustive enumeration, including both recovery objective values.
+The GitHub Actions workflow runs the locked suite; remote execution is unverified.
+No formatter, linter or separate type checker is configured.
+The SS-002 local verification run passed all 242 tests, including all 122 SS-001
+regressions. Dependency compatibility, wheel and source-archive checks are also run.
 
 ## Scheduling rules
 
@@ -113,6 +99,90 @@ can return unknown. `solve_duration_seconds` measures elapsed time around the
 solver call, excluding model construction and validation; the limit is not a strict
 end-to-end deadline. Search uses one CPU worker and a fixed random seed.
 
+## Recovery (SS-002)
+
+A `RecoveryRequest` contains `original_problem`, `original_schedule.assignments`,
+`disruption` and optional `config`. The original schedule must independently pass
+all hard constraints; it need not have maximum coverage.
+
+Disruptions support multiple workers and overlapping absences:
+
+- `absences`: worker ID, start and end; any overlap makes the whole shift unavailable.
+  Use an interval covering the horizon for complete absence.
+- `availability_reductions`: worker ID and remaining availability windows. These
+  must be subsets of original availability; an empty list means fully unavailable.
+  Reductions apply first, then absences are subtracted. Original inputs stay immutable.
+
+Recovery reuses the initial constraint builder in two stages:
+
+1. Maximise coverage under disrupted availability.
+2. Fix the best validated coverage level and maximise original assignment retention.
+
+Stage two cannot trade coverage for stability. If stage one is only feasible,
+maximum coverage remains unproven. `coverage_proven_optimal` and
+`retention_proven_optimal` are separate flags: retention proof is conditional on
+the returned coverage level. Overall status is optimal only when both are proven.
+Each stage reports its actual status, search limit, solve duration and candidate
+validation outcome. A null stage status means it was not run.
+
+`config.time_limit_seconds` is one elapsed recovery budget including preparation.
+Stage one gets `coverage_time_fraction` (default 0.5) of the remaining budget;
+stage two gets all time left, including unused stage-one time. Validated surviving
+original assignments are an initial fallback. Each candidate must independently
+validate and improve or equal `(coverage, retained assignments)` before replacing
+the incumbent. If stage one has no validated solution, stage two is skipped. If
+stage two fails, the best validated incumbent remains. A zero budget returns
+survivors without optimisation proofs. Final validation always completes, so this
+is not a strict wall-clock deadline.
+
+Stage durations measure their CP-SAT calls; recovery `duration_seconds` includes
+preparation and final validation. Fresh SS-001 duration measures only its solver call.
+
+For original pair set O and revised pair set N:
+
+| Metric | Definition |
+| --- | --- |
+| Retained | O ∩ N |
+| Removed | O − N |
+| Added | N − O |
+| Directly lost | Original pairs made unavailable by the disruption |
+| Displaced | Removed pairs excluding direct losses |
+| Affected workers | Worker IDs in removed or added pairs |
+
+Retention fraction is `len(retained) / len(O)`, or 1 when O is empty. Total pair
+changes are `len(removed) + len(added)`; removals and additions need not balance.
+At fixed coverage, maximising retention minimises this total. Original/revised
+coverage and shortages are recalculated from assignments. Independent validation
+checks interval transformation, feasibility, metrics and input snapshots; it does
+not prove optimisation optimality.
+
+```bash
+.venv/bin/shift-solver recover --request examples/recovery/reassignment_chain.json
+.venv/bin/shift-solver recover --request examples/recovery/partial_absence.json \
+    --time-limit 10 --output .cache/recovered.json
+.venv/bin/shift-solver examples/full_coverage.json --output .cache/original.json
+.venv/bin/shift-solver recover --problem examples/full_coverage.json \
+    --schedule .cache/original.json --disruption examples/disruptions/worker_a_absent.json
+.venv/bin/python examples/compare_recovery.py --output .cache/recovery-comparison.json
+```
+
+Omit `--schedule` with `--problem` to generate an original schedule first, using a
+separate initial solver budget. Schedule files can contain `{"assignments": [...]}`
+or saved initial/recovery CLI JSON; imported coverage is always recalculated.
+`--output` saves JSON instead of printing and cannot overwrite an input file.
+A valid fallback is a successful CLI result, with feasible status and proof flags
+showing what remains unproven. No recovered schedule is automatically approved.
+
+The seven requests in `examples/recovery/` cover replacement, a reassignment chain,
+unavoidable shortage, simultaneous absences, partial absence, availability reduction
+and unaffected assignments. Actual schedules, changes, statuses and timings are in
+[`docs/ss-002-results.json`](docs/ss-002-results.json), generated by the comparison command.
+Recovery and ordinary CP-SAT reached equal coverage in all seven cases and equal
+retention in six. In the unaffected case, recovery retained worker A while fresh
+CP-SAT selected worker B. Greedy covered only 2/3 positions in the chain; both
+CP-SAT approaches covered 3/3. The ordinary solver is unchanged. These tiny runs
+demonstrate correctness and behaviour, not representative performance benchmarks.
+
 ## Code to review
 
 - `src/shift_solver/models.py`: immutable Pydantic input and output models,
@@ -127,15 +197,23 @@ end-to-end deadline. Search uses one CPU worker and a fixed random seed.
 - `src/shift_solver/baseline.py`: `greedy_schedule()` tries workers in input order
   for chronological shifts, using the independent validator. It is a simple valid
   reference, and can miss an optimal schedule by consuming a specialist too early.
+- `src/shift_solver/recovery_models.py` and `disruptions.py`: validated recovery
+  inputs and immutable availability subtraction.
+- `src/shift_solver/recovery.py`: `recover_schedule()` manages the shared deadline,
+  two objectives, proof flags and validated incumbent. `_solve_model()` in
+  `solver.py` executes both objectives using the same constraint model.
+- `src/shift_solver/recovery_validation.py`: `calculate_changes()` uses pair sets;
+  `validate_recovery()` checks availability by endpoint membership independently of
+  subtraction, then validates the schedules, reports and optional input snapshot.
 - `src/shift_solver/__main__.py`: JSON input → domain validation → solver →
   independent result validation → JSON output. The same functions work without the CLI.
 
 The engine only proposes schedules. It has no persistence or approval workflow,
-and never commits a schedule version. There is no absence recovery, legal-compliance
-automation, database, web application or performance claim. Pairwise overlap
+and never commits a schedule version. There is no fairness or preference objective,
+legal-compliance automation, database or web application. Pairwise overlap
 constraints and the deliberately simple greedy baseline suit small problems;
 larger workloads have not been benchmarked.
 
-Small exercise: independently solve the specialist-allocation example in
-`test_cp_sat_improves_on_greedy`, then explain why first-fit covers one position
-while CP-SAT can cover two.
+Small exercise: trace `reassignment_chain.json` by hand and explain why restoring
+3/3 coverage requires displacing two original assignments that the absence did
+not directly invalidate.

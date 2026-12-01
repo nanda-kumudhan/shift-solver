@@ -1,0 +1,99 @@
+{
+  "original_problem": {
+    "workers": [
+      {
+        "id": "worker-a",
+        "skills": [
+          "service"
+        ],
+        "availability": [
+          {
+            "start": "2026-12-01T09:00Z",
+            "end": "2026-12-01T17:00Z"
+          }
+        ],
+        "max_working_minutes": 480
+      },
+      {
+        "id": "worker-b",
+        "skills": [
+          "service"
+        ],
+        "availability": [
+          {
+            "start": "2026-12-01T09:00Z",
+            "end": "2026-12-01T17:00Z"
+          }
+        ],
+        "max_working_minutes": 480
+      },
+      {
+        "id": "worker-c",
+        "skills": [
+          "service"
+        ],
+        "availability": [
+          {
+            "start": "2026-12-01T09:00Z",
+            "end": "2026-12-01T17:00Z"
+          }
+        ],
+        "max_working_minutes": 480
+      },
+      {
+        "id": "worker-d",
+        "skills": [
+          "service"
+        ],
+        "availability": [
+          {
+            "start": "2026-12-01T09:00Z",
+            "end": "2026-12-01T17:00Z"
+          }
+        ],
+        "max_working_minutes": 480
+      }
+    ],
+    "shifts": [
+      {
+        "id": "desk",
+        "start": "2026-12-01T09:00Z",
+        "end": "2026-12-01T13:00Z",
+        "required_skills": [
+          "service"
+        ],
+        "required_workers": 2
+      }
+    ]
+  },
+  "original_schedule": {
+    "assignments": [
+      {
+        "worker_id": "worker-a",
+        "shift_id": "desk"
+      },
+      {
+        "worker_id": "worker-b",
+        "shift_id": "desk"
+      }
+    ]
+  },
+  "disruption": {
+    "absences": [
+      {
+        "worker_id": "worker-a",
+        "start": "2026-12-01T09:00Z",
+        "end": "2026-12-01T17:00Z"
+      },
+      {
+        "worker_id": "worker-b",
+        "start": "2026-12-01T09:00Z",
+        "end": "2026-12-01T17:00Z"
+      }
+    ]
+  },
+  "config": {
+    "time_limit_seconds": 10,
+    "coverage_time_fraction": 0.5
+  }
+}

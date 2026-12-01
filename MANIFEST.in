@@ -1,3 +1,4 @@
 include .python-version uv.lock
-recursive-include examples *.json
+recursive-include examples *.json *.py
+recursive-include docs *.json
 recursive-include tests *.py

@@ -1,0 +1,1596 @@
+{
+  "generated_at_utc": "2026-12-01T15:07:40.371167+00:00",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "dependencies": {
+      "ortools": "9.15.6755",
+      "pydantic": "2.14.4"
+    }
+  },
+  "method": "identical disrupted inputs; unchanged fresh CP-SAT; one solver worker; fresh limit equals recovery budget",
+  "scenarios": [
+    {
+      "scenario": "availability_reduction",
+      "original_schedule": {
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "early"
+          },
+          {
+            "worker_id": "worker-a",
+            "shift_id": "late"
+          }
+        ]
+      },
+      "disruption": {
+        "absences": [],
+        "availability_reductions": [
+          {
+            "worker_id": "worker-a",
+            "availability": [
+              {
+                "start": "2026-12-01T13:00:00Z",
+                "end": "2026-12-01T17:00:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "recovery": {
+        "status": "optimal",
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "late"
+          },
+          {
+            "worker_id": "worker-b",
+            "shift_id": "early"
+          }
+        ],
+        "original_coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "late"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "early"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "coverage_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 4.999638240000422,
+          "solve_duration_seconds": 0.0014590689988835948,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 1,
+          "detail": "main"
+        },
+        "retention_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 9.997642942000311,
+          "solve_duration_seconds": 0.0003194109995092731,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 1,
+          "detail": "main [hint]"
+        },
+        "coverage_proven_optimal": true,
+        "retention_proven_optimal": true,
+        "selected_source": "retention",
+        "time_limit_seconds": 10.0,
+        "duration_seconds": 0.0029203539997979533
+      },
+      "recovery_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "fresh": {
+        "status": "optimal",
+        "time_limit_seconds": 10.0,
+        "solve_duration_seconds": 0.0001910030005092267,
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "late"
+          },
+          {
+            "worker_id": "worker-b",
+            "shift_id": "early"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "status_detail": "main",
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "late"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "early"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "greedy": {
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "early"
+          },
+          {
+            "worker_id": "worker-a",
+            "shift_id": "late"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "late"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "early"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "duration_seconds": 6.846399992355146e-05,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      }
+    },
+    {
+      "scenario": "multiple_absences",
+      "original_schedule": {
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "desk"
+          },
+          {
+            "worker_id": "worker-b",
+            "shift_id": "desk"
+          }
+        ]
+      },
+      "disruption": {
+        "absences": [
+          {
+            "start": "2026-12-01T09:00:00Z",
+            "end": "2026-12-01T17:00:00Z",
+            "worker_id": "worker-a"
+          },
+          {
+            "start": "2026-12-01T09:00:00Z",
+            "end": "2026-12-01T17:00:00Z",
+            "worker_id": "worker-b"
+          }
+        ],
+        "availability_reductions": []
+      },
+      "recovery": {
+        "status": "optimal",
+        "assignments": [
+          {
+            "worker_id": "worker-c",
+            "shift_id": "desk"
+          },
+          {
+            "worker_id": "worker-d",
+            "shift_id": "desk"
+          }
+        ],
+        "original_coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            },
+            {
+              "worker_id": "worker-b",
+              "shift_id": "desk"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-c",
+              "shift_id": "desk"
+            },
+            {
+              "worker_id": "worker-d",
+              "shift_id": "desk"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            },
+            {
+              "worker_id": "worker-b",
+              "shift_id": "desk"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b",
+            "worker-c",
+            "worker-d"
+          ],
+          "retention_fraction": 0.0
+        },
+        "coverage_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 4.999794371500684,
+          "solve_duration_seconds": 0.00023496700123359915,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 0,
+          "detail": "main"
+        },
+        "retention_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 9.999232816000585,
+          "solve_duration_seconds": 0.00019981300101790112,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 0,
+          "detail": "main [hint]"
+        },
+        "coverage_proven_optimal": true,
+        "retention_proven_optimal": true,
+        "selected_source": "retention",
+        "time_limit_seconds": 10.0,
+        "duration_seconds": 0.0012182659993413836
+      },
+      "recovery_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "fresh": {
+        "status": "optimal",
+        "time_limit_seconds": 10.0,
+        "solve_duration_seconds": 0.0001525410007161554,
+        "assignments": [
+          {
+            "worker_id": "worker-c",
+            "shift_id": "desk"
+          },
+          {
+            "worker_id": "worker-d",
+            "shift_id": "desk"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "status_detail": "main",
+        "changes": {
+          "retained": [],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            },
+            {
+              "worker_id": "worker-b",
+              "shift_id": "desk"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-c",
+              "shift_id": "desk"
+            },
+            {
+              "worker_id": "worker-d",
+              "shift_id": "desk"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            },
+            {
+              "worker_id": "worker-b",
+              "shift_id": "desk"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b",
+            "worker-c",
+            "worker-d"
+          ],
+          "retention_fraction": 0.0
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "greedy": {
+        "assignments": [
+          {
+            "worker_id": "worker-c",
+            "shift_id": "desk"
+          },
+          {
+            "worker_id": "worker-d",
+            "shift_id": "desk"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            },
+            {
+              "worker_id": "worker-b",
+              "shift_id": "desk"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-c",
+              "shift_id": "desk"
+            },
+            {
+              "worker_id": "worker-d",
+              "shift_id": "desk"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            },
+            {
+              "worker_id": "worker-b",
+              "shift_id": "desk"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b",
+            "worker-c",
+            "worker-d"
+          ],
+          "retention_fraction": 0.0
+        },
+        "duration_seconds": 4.158899901085533e-05,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      }
+    },
+    {
+      "scenario": "partial_absence",
+      "original_schedule": {
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "early"
+          },
+          {
+            "worker_id": "worker-a",
+            "shift_id": "late"
+          }
+        ]
+      },
+      "disruption": {
+        "absences": [
+          {
+            "start": "2026-12-01T10:00:00Z",
+            "end": "2026-12-01T11:00:00Z",
+            "worker_id": "worker-a"
+          }
+        ],
+        "availability_reductions": []
+      },
+      "recovery": {
+        "status": "optimal",
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "late"
+          },
+          {
+            "worker_id": "worker-b",
+            "shift_id": "early"
+          }
+        ],
+        "original_coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "late"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "early"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "coverage_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 4.999792863499351,
+          "solve_duration_seconds": 0.00015187600001809187,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 1,
+          "detail": "main"
+        },
+        "retention_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 9.999318724998375,
+          "solve_duration_seconds": 0.00020359700101835188,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 1,
+          "detail": "main [hint]"
+        },
+        "coverage_proven_optimal": true,
+        "retention_proven_optimal": true,
+        "selected_source": "retention",
+        "time_limit_seconds": 10.0,
+        "duration_seconds": 0.0010789740008476656
+      },
+      "recovery_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "fresh": {
+        "status": "optimal",
+        "time_limit_seconds": 10.0,
+        "solve_duration_seconds": 0.00015038399942568503,
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "late"
+          },
+          {
+            "worker_id": "worker-b",
+            "shift_id": "early"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "status_detail": "main",
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "late"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "early"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "greedy": {
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "early"
+          },
+          {
+            "worker_id": "worker-a",
+            "shift_id": "late"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "late"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "early"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "early"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "duration_seconds": 3.643600030045491e-05,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      }
+    },
+    {
+      "scenario": "reassignment_chain",
+      "original_schedule": {
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "one"
+          },
+          {
+            "worker_id": "worker-b",
+            "shift_id": "two"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "three"
+          }
+        ]
+      },
+      "disruption": {
+        "absences": [
+          {
+            "start": "2026-12-01T09:00:00Z",
+            "end": "2026-12-01T17:00:00Z",
+            "worker_id": "worker-a"
+          }
+        ],
+        "availability_reductions": []
+      },
+      "recovery": {
+        "status": "optimal",
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "one"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "two"
+          },
+          {
+            "worker_id": "worker-d",
+            "shift_id": "three"
+          }
+        ],
+        "original_coverage": {
+          "required_positions": 3,
+          "filled_positions": 3,
+          "uncovered_positions": 0
+        },
+        "coverage": {
+          "required_positions": 3,
+          "filled_positions": 3,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "one"
+            },
+            {
+              "worker_id": "worker-b",
+              "shift_id": "two"
+            },
+            {
+              "worker_id": "worker-c",
+              "shift_id": "three"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "one"
+            },
+            {
+              "worker_id": "worker-c",
+              "shift_id": "two"
+            },
+            {
+              "worker_id": "worker-d",
+              "shift_id": "three"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "one"
+            }
+          ],
+          "displaced": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "two"
+            },
+            {
+              "worker_id": "worker-c",
+              "shift_id": "three"
+            }
+          ],
+          "affected_workers": [
+            "worker-a",
+            "worker-b",
+            "worker-c",
+            "worker-d"
+          ],
+          "retention_fraction": 0.0
+        },
+        "coverage_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 4.999724390499978,
+          "solve_duration_seconds": 0.00026499199884710833,
+          "solution_valid": true,
+          "filled_positions": 3,
+          "retained_assignments": 0,
+          "detail": "main"
+        },
+        "retention_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 9.999029908998637,
+          "solve_duration_seconds": 0.0004071380008099368,
+          "solution_valid": true,
+          "filled_positions": 3,
+          "retained_assignments": 0,
+          "detail": "main [hint]"
+        },
+        "coverage_proven_optimal": true,
+        "retention_proven_optimal": true,
+        "selected_source": "retention",
+        "time_limit_seconds": 10.0,
+        "duration_seconds": 0.001615354000023217
+      },
+      "recovery_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "fresh": {
+        "status": "optimal",
+        "time_limit_seconds": 10.0,
+        "solve_duration_seconds": 0.00030412700107262935,
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "one"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "two"
+          },
+          {
+            "worker_id": "worker-d",
+            "shift_id": "three"
+          }
+        ],
+        "coverage": {
+          "required_positions": 3,
+          "filled_positions": 3,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "status_detail": "main",
+        "changes": {
+          "retained": [],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "one"
+            },
+            {
+              "worker_id": "worker-b",
+              "shift_id": "two"
+            },
+            {
+              "worker_id": "worker-c",
+              "shift_id": "three"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "one"
+            },
+            {
+              "worker_id": "worker-c",
+              "shift_id": "two"
+            },
+            {
+              "worker_id": "worker-d",
+              "shift_id": "three"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "one"
+            }
+          ],
+          "displaced": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "two"
+            },
+            {
+              "worker_id": "worker-c",
+              "shift_id": "three"
+            }
+          ],
+          "affected_workers": [
+            "worker-a",
+            "worker-b",
+            "worker-c",
+            "worker-d"
+          ],
+          "retention_fraction": 0.0
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "greedy": {
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "one"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "three"
+          }
+        ],
+        "coverage": {
+          "required_positions": 3,
+          "filled_positions": 2,
+          "uncovered_positions": 1
+        },
+        "shortages": [
+          {
+            "shift_id": "two",
+            "uncovered_positions": 1
+          }
+        ],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-c",
+              "shift_id": "three"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "one"
+            },
+            {
+              "worker_id": "worker-b",
+              "shift_id": "two"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "one"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "one"
+            }
+          ],
+          "displaced": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "two"
+            }
+          ],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.3333333333333333
+        },
+        "duration_seconds": 9.632600085751619e-05,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      }
+    },
+    {
+      "scenario": "replacement",
+      "original_schedule": {
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "morning"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "afternoon"
+          }
+        ]
+      },
+      "disruption": {
+        "absences": [
+          {
+            "start": "2026-12-01T09:00:00Z",
+            "end": "2026-12-01T17:00:00Z",
+            "worker_id": "worker-a"
+          }
+        ],
+        "availability_reductions": []
+      },
+      "recovery": {
+        "status": "optimal",
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "morning"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "afternoon"
+          }
+        ],
+        "original_coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-c",
+              "shift_id": "afternoon"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "morning"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "coverage_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 4.999690895499953,
+          "solve_duration_seconds": 0.0001567780000186758,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 1,
+          "detail": "main"
+        },
+        "retention_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 9.999107518999153,
+          "solve_duration_seconds": 0.00020932100051140878,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 1,
+          "detail": "main [hint]"
+        },
+        "coverage_proven_optimal": true,
+        "retention_proven_optimal": true,
+        "selected_source": "retention",
+        "time_limit_seconds": 10.0,
+        "duration_seconds": 0.0013672720015165396
+      },
+      "recovery_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "fresh": {
+        "status": "optimal",
+        "time_limit_seconds": 10.0,
+        "solve_duration_seconds": 0.0003389650009921752,
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "morning"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "afternoon"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "status_detail": "main",
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-c",
+              "shift_id": "afternoon"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "morning"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "greedy": {
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "morning"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "afternoon"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-c",
+              "shift_id": "afternoon"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "morning"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "duration_seconds": 0.0001319579987466568,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      }
+    },
+    {
+      "scenario": "unaffected_assignments",
+      "original_schedule": {
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "morning"
+          }
+        ]
+      },
+      "disruption": {
+        "absences": [
+          {
+            "start": "2026-12-01T14:00:00Z",
+            "end": "2026-12-01T16:00:00Z",
+            "worker_id": "worker-c"
+          }
+        ],
+        "availability_reductions": []
+      },
+      "recovery": {
+        "status": "optimal",
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "morning"
+          }
+        ],
+        "original_coverage": {
+          "required_positions": 1,
+          "filled_positions": 1,
+          "uncovered_positions": 0
+        },
+        "coverage": {
+          "required_positions": 1,
+          "filled_positions": 1,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "removed": [],
+          "added": [],
+          "directly_lost": [],
+          "displaced": [],
+          "affected_workers": [],
+          "retention_fraction": 1.0
+        },
+        "coverage_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 4.99979282249933,
+          "solve_duration_seconds": 0.00034362400037935004,
+          "solution_valid": true,
+          "filled_positions": 1,
+          "retained_assignments": 0,
+          "detail": "main"
+        },
+        "retention_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 9.999112911998964,
+          "solve_duration_seconds": 0.00027820700051961467,
+          "solution_valid": true,
+          "filled_positions": 1,
+          "retained_assignments": 1,
+          "detail": "main [hint]"
+        },
+        "coverage_proven_optimal": true,
+        "retention_proven_optimal": true,
+        "selected_source": "retention",
+        "time_limit_seconds": 10.0,
+        "duration_seconds": 0.0013542200013034744
+      },
+      "recovery_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "fresh": {
+        "status": "optimal",
+        "time_limit_seconds": 10.0,
+        "solve_duration_seconds": 0.00021487999947567005,
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "morning"
+          }
+        ],
+        "coverage": {
+          "required_positions": 1,
+          "filled_positions": 1,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "status_detail": "main",
+        "changes": {
+          "retained": [],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "morning"
+            }
+          ],
+          "directly_lost": [],
+          "displaced": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.0
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "greedy": {
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "morning"
+          }
+        ],
+        "coverage": {
+          "required_positions": 1,
+          "filled_positions": 1,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "removed": [],
+          "added": [],
+          "directly_lost": [],
+          "displaced": [],
+          "affected_workers": [],
+          "retention_fraction": 1.0
+        },
+        "duration_seconds": 1.3380000382312573e-05,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      }
+    },
+    {
+      "scenario": "unavoidable_shortage",
+      "original_schedule": {
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "desk"
+          },
+          {
+            "worker_id": "worker-b",
+            "shift_id": "desk"
+          }
+        ]
+      },
+      "disruption": {
+        "absences": [
+          {
+            "start": "2026-12-01T09:00:00Z",
+            "end": "2026-12-01T17:00:00Z",
+            "worker_id": "worker-a"
+          }
+        ],
+        "availability_reductions": []
+      },
+      "recovery": {
+        "status": "optimal",
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "desk"
+          }
+        ],
+        "original_coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 1,
+          "uncovered_positions": 1
+        },
+        "shortages": [
+          {
+            "shift_id": "desk",
+            "uncovered_positions": 1
+          }
+        ],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "desk"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            }
+          ],
+          "added": [],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a"
+          ],
+          "retention_fraction": 0.5
+        },
+        "coverage_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 4.999803183499353,
+          "solve_duration_seconds": 0.0001463270000385819,
+          "solution_valid": true,
+          "filled_positions": 1,
+          "retained_assignments": 1,
+          "detail": "main"
+        },
+        "retention_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 9.99935720099893,
+          "solve_duration_seconds": 0.00014379400090547279,
+          "solution_valid": true,
+          "filled_positions": 1,
+          "retained_assignments": 1,
+          "detail": "main [hint]"
+        },
+        "coverage_proven_optimal": true,
+        "retention_proven_optimal": true,
+        "selected_source": "retention",
+        "time_limit_seconds": 10.0,
+        "duration_seconds": 0.0009666100013419054
+      },
+      "recovery_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "fresh": {
+        "status": "optimal",
+        "time_limit_seconds": 10.0,
+        "solve_duration_seconds": 0.00014314700092654675,
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "desk"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 1,
+          "uncovered_positions": 1
+        },
+        "shortages": [
+          {
+            "shift_id": "desk",
+            "uncovered_positions": 1
+          }
+        ],
+        "status_detail": "main",
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "desk"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            }
+          ],
+          "added": [],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a"
+          ],
+          "retention_fraction": 0.5
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "greedy": {
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "desk"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 1,
+          "uncovered_positions": 1
+        },
+        "shortages": [
+          {
+            "shift_id": "desk",
+            "uncovered_positions": 1
+          }
+        ],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "desk"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            }
+          ],
+          "added": [],
+          "directly_lost": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "desk"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a"
+          ],
+          "retention_fraction": 0.5
+        },
+        "duration_seconds": 2.2191001335158944e-05,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      }
+    }
+  ]
+}

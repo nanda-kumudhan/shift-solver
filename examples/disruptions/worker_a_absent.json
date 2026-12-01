@@ -1,0 +1,5 @@
+{
+  "absences": [
+    {"worker_id": "worker-a", "start": "2026-12-01T08:00Z", "end": "2026-12-01T18:00Z"}
+  ]
+}

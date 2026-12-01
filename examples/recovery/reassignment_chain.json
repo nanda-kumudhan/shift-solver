@@ -1,0 +1,118 @@
+{
+  "original_problem": {
+    "workers": [
+      {
+        "id": "worker-a",
+        "skills": [
+          "x"
+        ],
+        "availability": [
+          {
+            "start": "2026-12-01T09:00Z",
+            "end": "2026-12-01T17:00Z"
+          }
+        ],
+        "max_working_minutes": 480
+      },
+      {
+        "id": "worker-b",
+        "skills": [
+          "x",
+          "y"
+        ],
+        "availability": [
+          {
+            "start": "2026-12-01T09:00Z",
+            "end": "2026-12-01T17:00Z"
+          }
+        ],
+        "max_working_minutes": 480
+      },
+      {
+        "id": "worker-c",
+        "skills": [
+          "y",
+          "z"
+        ],
+        "availability": [
+          {
+            "start": "2026-12-01T09:00Z",
+            "end": "2026-12-01T17:00Z"
+          }
+        ],
+        "max_working_minutes": 480
+      },
+      {
+        "id": "worker-d",
+        "skills": [
+          "z"
+        ],
+        "availability": [
+          {
+            "start": "2026-12-01T09:00Z",
+            "end": "2026-12-01T17:00Z"
+          }
+        ],
+        "max_working_minutes": 480
+      }
+    ],
+    "shifts": [
+      {
+        "id": "one",
+        "start": "2026-12-01T09:00Z",
+        "end": "2026-12-01T13:00Z",
+        "required_skills": [
+          "x"
+        ],
+        "required_workers": 1
+      },
+      {
+        "id": "two",
+        "start": "2026-12-01T09:00Z",
+        "end": "2026-12-01T13:00Z",
+        "required_skills": [
+          "y"
+        ],
+        "required_workers": 1
+      },
+      {
+        "id": "three",
+        "start": "2026-12-01T09:00Z",
+        "end": "2026-12-01T13:00Z",
+        "required_skills": [
+          "z"
+        ],
+        "required_workers": 1
+      }
+    ]
+  },
+  "original_schedule": {
+    "assignments": [
+      {
+        "worker_id": "worker-a",
+        "shift_id": "one"
+      },
+      {
+        "worker_id": "worker-b",
+        "shift_id": "two"
+      },
+      {
+        "worker_id": "worker-c",
+        "shift_id": "three"
+      }
+    ]
+  },
+  "disruption": {
+    "absences": [
+      {
+        "worker_id": "worker-a",
+        "start": "2026-12-01T09:00Z",
+        "end": "2026-12-01T17:00Z"
+      }
+    ]
+  },
+  "config": {
+    "time_limit_seconds": 10,
+    "coverage_time_fraction": 0.5
+  }
+}
