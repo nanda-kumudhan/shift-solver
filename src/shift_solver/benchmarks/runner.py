@@ -84,7 +84,7 @@ def isolated(input_path: Path, output_path: Path, algorithm: str, budget: float,
         if child.returncode != 0:
             return {"outcome": "worker_error", "status": None, "validation_valid": None,
                     "process_seconds": perf_counter() - started, "exit_code": child.returncode,
-                    "error": stderr.decode(errors="replace")[-2000:]}
+                    "error": stderr.decode(errors="replace")[-2000:].replace(str(ROOT), "<repo>")}
         result = json.loads(output_path.read_text())
         result["process_seconds"] = perf_counter() - started
         return result
@@ -127,7 +127,8 @@ def run(args) -> dict:
         return args.overall_seconds - (perf_counter() - started)
 
     def execute(request, info, algorithm):
-        request = request.model_copy(update={"config": RecoveryConfig(time_limit_seconds=float(args.solve_seconds))})
+        budget = (getattr(args, "initial_seconds", args.solve_seconds) if algorithm.startswith("initial") else args.solve_seconds)
+        request = request.model_copy(update={"config": RecoveryConfig(time_limit_seconds=float(budget))})
         input_path = output / "inputs" / (info["case_id"] + ".json.gz")
         write_json(input_path, request, compressed=True)
         interrupted = False
@@ -136,13 +137,16 @@ def run(args) -> dict:
         else:
             temporary = output / "worker-result.json"
             try:
-                result = isolated(input_path, temporary, algorithm, args.solve_seconds,
+                result = isolated(input_path, temporary, algorithm, budget,
                                   min(args.wall_seconds, remaining()), args.memory_mib)
             except KeyboardInterrupt:
                 result = {"outcome": "interrupted", "status": None, "validation_valid": None}
                 interrupted = True
             temporary.unlink(missing_ok=True)
-        row = {**info, "algorithm": algorithm, "budget_seconds": args.solve_seconds, **result,
+        row = {**info, "algorithm": algorithm, "budget_seconds": budget,
+               "worker_count": len(request.original_problem.workers), "shift_count": len(request.original_problem.shifts),
+               "required_positions": sum(s.required_workers for s in request.original_problem.shifts),
+               "original_filled": len(request.original_schedule.assignments), **result,
                "input_sha256": sha256(input_path.read_bytes()).hexdigest(),
                "input_file": str(input_path.relative_to(output))}
         archive = output / "raw" / f'{info["case_id"]}-r{info["repeat"]}-{algorithm}.json.gz'
@@ -166,7 +170,8 @@ def run(args) -> dict:
             dataset_id = f"{size}-s{seed}"
             request = RecoveryRequest(original_problem=problem, original_schedule=OriginalSchedule(assignments=()), disruption=Disruption())
             info = {"case_id": dataset_id + "-original", "size": size, "seed": seed, "regime": regime, "mode": "initial", "repeat": 0}
-            initial = execute(request, info, "initial")
+            initial_algorithm = "initial-greedy" if getattr(args, "original_source", "fresh") == "greedy" else "initial"
+            initial = execute(request, info, initial_algorithm)
             manifest["originals"].append({**info, **{k: initial.get(k) for k in ("outcome", "status", "filled", "algorithm_seconds")}})
             if initial.get("validation_valid") is not True:
                 for mode in args.modes:
@@ -219,7 +224,9 @@ def main():
     parser.add_argument("--generator-config", type=Path, help="GeneratorConfig JSON for custom dimensions, skills, availability and limits")
     parser.add_argument("--modes", nargs="+", choices=MODES)
     parser.add_argument("--requests", nargs="*", type=Path, default=[], help="recorded or constructed RecoveryRequest JSON[.gz]")
-    parser.add_argument("--solve-seconds", type=float, default=2.0)
+    parser.add_argument("--solve-seconds", type=float, default=5.0)
+    parser.add_argument("--initial-seconds", type=float, default=20.0, help="separate original-generation budget")
+    parser.add_argument("--original-source", choices=("fresh", "greedy"), default="fresh", help="explicit original generator; never silently falls back")
     parser.add_argument("--wall-seconds", type=float, default=30.0)
     parser.add_argument("--overall-seconds", type=float, default=900.0)
     parser.add_argument("--memory-mib", type=int, default=2048)
@@ -231,8 +238,8 @@ def main():
     args.sizes = args.sizes if args.sizes is not None else ({"smoke": ["small"], "standard": ["small", "medium", "large"], "stress": ["stress"]}[args.profile])
     args.seeds = args.seeds if args.seeds is not None else ([0] if args.profile == "smoke" else list(range(5)))
     args.modes = args.modes or (["single", "unaffected"] if args.profile == "smoke" else list(MODES))
-    if (not all(math.isfinite(v) for v in (args.solve_seconds, args.wall_seconds, args.overall_seconds, args.disruption_fraction))
-            or args.solve_seconds < 0 or args.wall_seconds <= 0 or args.overall_seconds <= 0
+    if (not all(math.isfinite(v) for v in (args.solve_seconds, args.initial_seconds, args.wall_seconds, args.overall_seconds, args.disruption_fraction))
+            or args.solve_seconds < 0 or args.initial_seconds < 0 or args.wall_seconds <= 0 or args.overall_seconds <= 0
             or not 0 < args.disruption_fraction <= 1 or not 256 <= args.memory_mib <= 8192 or not 1 <= args.repeats <= 20
             or len(args.seeds) > 100 or len(set(args.seeds)) != len(args.seeds)
             or len(set(args.modes)) != len(args.modes) or len(set(args.sizes)) != len(args.sizes)):

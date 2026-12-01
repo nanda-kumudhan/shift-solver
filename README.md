@@ -514,6 +514,46 @@ and mobile viewport behaviour are verified; other browser engines, full screen-r
 usability and remote CI execution remain unverified. No production deployment or
 release packaging is included.
 
+## Reproducible benchmarks (SS-006)
+
+The benchmark package is independent of PostgreSQL, HTTP and the browser. It
+generates seeded fictional facilities workloads and compares the unchanged greedy
+baseline, fresh CP-SAT and two-stage recovery on identical disrupted inputs and
+the same validated original assignments. Fresh search deducts model construction
+from its soft budget; recovery shares its budget between both stages. Defaults
+are five seconds per comparison, twenty seconds for original generation, a
+30-second hard process limit, 2 GiB address-space limit and 900 seconds overall.
+
+```bash
+.venv/bin/python -m shift_solver.benchmarks --profile smoke --output .cache/benchmark-smoke
+.venv/bin/python -m shift_solver.benchmarks --profile standard --output .cache/benchmark-standard
+# Optional plotting dependencies; the runner itself only needs the existing engine:
+.tools/bootstrap/bin/uv sync --frozen --extra dev --extra benchmark
+.venv/bin/python -m shift_solver.benchmarks.plots .cache/benchmark-standard/results.json \
+    --output .cache/benchmark-standard/charts
+```
+
+Standard sizes are 10/20, 30/100 and 100/300 workers/shifts, with seeds 0–4 and six
+disruption types. Even seeds use fully qualified/available workers; odd seeds use
+skill scarcity, restricted availability, overlaps and tighter minute limits. The
+optional stress profile uses 250 workers and 1,000 shifts. `--sizes`, `--seeds`,
+`--modes`, `--repeats`, `--solve-seconds`, `--initial-seconds`, `--wall-seconds`,
+`--overall-seconds` and `--memory-mib` bound or customise execution.
+`--generator-config file.json` accepts a validated `GeneratorConfig` for custom
+counts, horizon, staffing, skills, qualifications, availability and minute limits.
+`--original-source greedy` explicitly chooses an unproven greedy original instead
+of CP-SAT; there is no silent fallback. `--requests file.json[.gz] ...` runs recorded
+or deliberately constructed recovery requests; `--sizes` with no values disables
+random workloads for such a replay.
+
+Each output directory must be empty. It contains JSON and CSV metrics, compressed
+exact input requests and raw per-run outcomes, plus checkpointed summaries.
+Interrupted, blocked, unknown and invalid results remain distinguishable from
+valid empty schedules. Retention comparisons require equal coverage. Percentiles
+use linear interpolation at `(n-1)*q` (type 7); sample counts and censored outcomes
+are retained. Solver search, algorithm, audit and subprocess durations have
+separate meanings; none measures HTTP or browser latency.
+
 ## Code to review
 
 - `src/shift_solver/models.py`: immutable Pydantic input and output models,

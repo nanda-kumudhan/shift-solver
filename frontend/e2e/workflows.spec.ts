@@ -4,7 +4,8 @@ import { resolve } from 'node:path'
 import type { Period, Version, RecoveryVersion } from '../src/api/client'
 
 const evidence: unknown[] = []
-const screenshots = resolve('../docs/screenshots')
+const evidenceDirectory = resolve(process.env.SHIFT_SOLVER_BROWSER_EVIDENCE_DIR || '../docs')
+const screenshots = resolve(evidenceDirectory, 'screenshots')
 const apiURL = process.env.SHIFT_SOLVER_HTTP_URL!
 const browserErrors = new WeakMap<Page, string[]>()
 const expectedHttpErrors = new WeakMap<Page, Set<number>>()
@@ -12,9 +13,9 @@ test.afterEach(({ page }) =>
   expect(browserErrors.get(page), 'unexpected browser errors').toEqual([]),
 )
 test.afterAll(() => {
-  mkdirSync(resolve('../docs'), { recursive: true })
+  mkdirSync(evidenceDirectory, { recursive: true })
   writeFileSync(
-    resolve('../docs/ss005-browser-results.json'),
+    resolve(evidenceDirectory, 'ss005-browser-results.json'),
     JSON.stringify({ recorded_at: new Date().toISOString(), workflows: evidence }, null, 2) + '\n',
   )
 })

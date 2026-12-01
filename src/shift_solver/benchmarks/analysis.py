@@ -27,7 +27,7 @@ def summarise(rows: list[dict], planned_cases: int | None = None) -> dict:
     groups = defaultdict(list)
     pairs = defaultdict(dict)
     for row in rows:
-        if row["algorithm"] == "initial":
+        if row["algorithm"].startswith("initial"):
             continue
         groups[row["size"], row["regime"], row["algorithm"]].append(row)
         pairs[row["case_id"], row["repeat"]][row["algorithm"]] = row

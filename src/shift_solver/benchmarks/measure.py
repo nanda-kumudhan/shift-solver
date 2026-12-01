@@ -28,7 +28,7 @@ def fresh_with_overall_budget(problem: SchedulingProblem, budget: float):
 
 
 def measure(request: RecoveryRequest, algorithm: str, budget: float) -> dict:
-    if algorithm not in ("initial", "greedy", "fresh", "recovery"):
+    if algorithm not in ("initial", "initial-greedy", "greedy", "fresh", "recovery"):
         raise ValueError("unknown benchmark algorithm")
     before = request.model_copy(deep=True)
     prepared = perf_counter()
@@ -51,9 +51,9 @@ def measure(request: RecoveryRequest, algorithm: str, budget: float) -> dict:
     preparation_seconds = perf_counter() - prepared
     started, cpu_started = perf_counter(), process_time()
     construction = None
-    if algorithm == "greedy":
+    if algorithm in ("greedy", "initial-greedy"):
         result = None
-        assignments = greedy_schedule(disrupted)
+        assignments = greedy_schedule(problem if algorithm == "initial-greedy" else disrupted)
         status, solve_seconds, coverage_proof, retention_proof = "valid", None, None, None
         stages = None
     elif algorithm == "recovery":
@@ -70,7 +70,7 @@ def measure(request: RecoveryRequest, algorithm: str, budget: float) -> dict:
         stages = {"coverage": {"status": status, "time_limit_seconds": result.time_limit_seconds}}
     elapsed, cpu_seconds = perf_counter() - started, process_time() - cpu_started
     audit_started = perf_counter()
-    target = problem if algorithm == "initial" else disrupted
+    target = problem if algorithm.startswith("initial") else disrupted
     report = None
     if assignments is not None:
         if algorithm == "recovery":
@@ -106,7 +106,7 @@ def measure(request: RecoveryRequest, algorithm: str, budget: float) -> dict:
         "non_search_seconds": max(0.0, elapsed - solve_seconds) if solve_seconds is not None else None,
         "audit_seconds": perf_counter() - audit_started, "preparation_seconds": preparation_seconds,
         "budget_seconds": budget,
-        "budget_exhausted_unproven": algorithm != "greedy" and elapsed >= budget and not (
+        "budget_exhausted_unproven": algorithm not in ("greedy", "initial-greedy") and elapsed >= budget and not (
             coverage_proof and (retention_proof if algorithm == "recovery" else True)),
         "peak_rss_mib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
         "stages": stages,

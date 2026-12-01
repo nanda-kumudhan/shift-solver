@@ -32,6 +32,12 @@ def test_actual_measurements_and_independent_metrics(replacement_request, algori
         assert result["coverage_proven_optimal"]
 
 
+def test_explicit_greedy_original_has_no_optimisation_proof(replacement_request):
+    result = measure(replacement_request, "initial-greedy", 1)
+    assert result["validation_valid"] is True
+    assert result["coverage_proven_optimal"] is None
+
+
 def test_unknown_result_is_distinct_from_valid_empty_schedule(replacement_request):
     result = measure(replacement_request, "fresh", 0)
     assert result["status"] == "unknown" and result["filled"] is None
@@ -156,6 +162,31 @@ def test_overall_limit_marks_unstarted_work(tmp_path, replacement_request):
     assert run(args)["state"] == "finished_with_incomplete"
     rows = json.loads((args.output / "results.json").read_text())["runs"]
     assert len(rows) == 3 and all(r["outcome"] == "not_started" for r in rows)
+
+
+def test_optional_charts_read_recorded_outcomes(tmp_path, replacement_request):
+    pytest.importorskip("matplotlib")
+    from shift_solver.benchmarks.plots import plot
+    rows = [{**row(a, 1, 0), **measure(replacement_request, a, 1), "algorithm": a}
+            for a in ("greedy", "fresh", "recovery")]
+    path = tmp_path / "results.json"
+    path.write_text(json.dumps({"runs": rows}))
+    plot(path, tmp_path / "charts")
+    assert {p.name for p in (tmp_path / "charts").glob("*.png")} == {
+        "coverage.png", "retention.png", "runtime.png", "shortages.png", "outcomes.png"}
+
+
+def test_custom_workload_and_repeated_input_hashes(tmp_path):
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"workers": 2, "shifts": 2, "days": 1}))
+    args = argparse.Namespace(output=tmp_path / "results", profile="smoke", sizes=[], seeds=[3], modes=["unaffected"],
+        requests=[], generator_config=config, solve_seconds=1.0, initial_seconds=1.0, wall_seconds=10.0,
+        overall_seconds=30.0, memory_mib=2048, disruption_fraction=0.2, repeats=2)
+    assert run(args)["state"] == "finished"
+    rows = json.loads((args.output / "results.json").read_text())["runs"]
+    comparisons = [r for r in rows if r["algorithm"] != "initial"]
+    assert len(comparisons) == 6 and len({r["input_sha256"] for r in comparisons}) == 1
+    assert all(r["worker_count"] == 2 and r["shift_count"] == 2 for r in comparisons)
 
 
 @pytest.mark.parametrize("extra", [["--solve-seconds", "nan"], ["--repeats", "0"], ["--seeds", "1", "1"]])

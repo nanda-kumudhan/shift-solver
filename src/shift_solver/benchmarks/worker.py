@@ -11,7 +11,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("algorithm", choices=("initial", "greedy", "fresh", "recovery"))
+    parser.add_argument("algorithm", choices=("initial", "initial-greedy", "greedy", "fresh", "recovery"))
     parser.add_argument("budget", type=float)
     parser.add_argument("memory_mib", type=int)
     args = parser.parse_args()

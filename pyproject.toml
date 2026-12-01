@@ -16,6 +16,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=9,<10", "httpx>=0.28,<1"]
+benchmark = [
+    "matplotlib>=3.11,<3.12",
+]
 
 [project.scripts]
 shift-solver = "shift_solver.__main__:main"
