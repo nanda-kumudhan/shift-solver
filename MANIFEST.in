@@ -4,3 +4,4 @@ recursive-include alembic *.py *.mako
 recursive-include examples *.json *.py
 recursive-include docs *.json
 recursive-include tests *.py
+recursive-include scripts *.py

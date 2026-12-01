@@ -1,0 +1,322 @@
+{
+  "generated_at_utc": "2026-12-01T15:38:02.165587+00:00",
+  "postgresql": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "dependencies": {
+    "sqlalchemy": "2.0.58",
+    "alembic": "1.20.1",
+    "psycopg": "3.3.9"
+  },
+  "period_id": "033cc1ed-4f60-48b2-9ef4-304fc3c676f8",
+  "disruption_id": "5a52ec2a-1bfa-4aec-a5a7-8f1bcac2e2ae",
+  "disruption": {
+    "absences": [
+      {
+        "start": "2026-12-01T09:00:00Z",
+        "end": "2026-12-01T13:00:00Z",
+        "worker_id": "worker-b"
+      }
+    ],
+    "availability_reductions": []
+  },
+  "active_before_recovery_approval": "b25894d9-5391-4c9c-a49d-d6f755d6caaa",
+  "active_after_recovery_approval": "3fbac359-04e0-450d-a572-0d04f346ab2f",
+  "original_history_unchanged": true,
+  "fresh_session_retrieval": true,
+  "independent_validation": true,
+  "history": [
+    {
+      "id": "b25894d9-5391-4c9c-a49d-d6f755d6caaa",
+      "number": 1,
+      "source_version_id": null,
+      "approved_at": "2026-12-01T15:38:02.112626+00:00",
+      "active": false,
+      "input_snapshot": {
+        "workers": [
+          {
+            "id": "worker-a",
+            "skills": [
+              "service"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-01T09:00:00Z",
+                "end": "2026-12-01T13:00:00Z"
+              }
+            ],
+            "max_working_minutes": 480
+          },
+          {
+            "id": "worker-b",
+            "skills": [
+              "service"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-01T09:00:00Z",
+                "end": "2026-12-01T13:00:00Z"
+              }
+            ],
+            "max_working_minutes": 480
+          },
+          {
+            "id": "worker-c",
+            "skills": [
+              "service"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-01T13:00:00Z",
+                "end": "2026-12-01T17:00:00Z"
+              }
+            ],
+            "max_working_minutes": 480
+          }
+        ],
+        "shifts": [
+          {
+            "start": "2026-12-01T09:00:00Z",
+            "end": "2026-12-01T13:00:00Z",
+            "id": "morning",
+            "required_skills": [
+              "service"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-01T13:00:00Z",
+            "end": "2026-12-01T17:00:00Z",
+            "id": "afternoon",
+            "required_skills": [
+              "service"
+            ],
+            "required_workers": 1
+          }
+        ]
+      },
+      "result": {
+        "status": "optimal",
+        "time_limit_seconds": 10.0,
+        "solve_duration_seconds": 0.0018706430000747787,
+        "assignments": [
+          {
+            "worker_id": "worker-b",
+            "shift_id": "morning"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "afternoon"
+          }
+        ],
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "status_detail": "main"
+      }
+    },
+    {
+      "id": "3fbac359-04e0-450d-a572-0d04f346ab2f",
+      "number": 2,
+      "source_version_id": "b25894d9-5391-4c9c-a49d-d6f755d6caaa",
+      "approved_at": "2026-12-01T15:38:02.152909+00:00",
+      "active": true,
+      "input_snapshot": {
+        "workers": [
+          {
+            "id": "worker-a",
+            "skills": [
+              "service"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-01T09:00:00Z",
+                "end": "2026-12-01T13:00:00Z"
+              }
+            ],
+            "max_working_minutes": 480
+          },
+          {
+            "id": "worker-b",
+            "skills": [
+              "service"
+            ],
+            "availability": [],
+            "max_working_minutes": 480
+          },
+          {
+            "id": "worker-c",
+            "skills": [
+              "service"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-01T13:00:00Z",
+                "end": "2026-12-01T17:00:00Z"
+              }
+            ],
+            "max_working_minutes": 480
+          }
+        ],
+        "shifts": [
+          {
+            "start": "2026-12-01T09:00:00Z",
+            "end": "2026-12-01T13:00:00Z",
+            "id": "morning",
+            "required_skills": [
+              "service"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-01T13:00:00Z",
+            "end": "2026-12-01T17:00:00Z",
+            "id": "afternoon",
+            "required_skills": [
+              "service"
+            ],
+            "required_workers": 1
+          }
+        ]
+      },
+      "result": {
+        "status": "optimal",
+        "disrupted_problem": {
+          "workers": [
+            {
+              "id": "worker-a",
+              "skills": [
+                "service"
+              ],
+              "availability": [
+                {
+                  "start": "2026-12-01T09:00:00Z",
+                  "end": "2026-12-01T13:00:00Z"
+                }
+              ],
+              "max_working_minutes": 480
+            },
+            {
+              "id": "worker-b",
+              "skills": [
+                "service"
+              ],
+              "availability": [],
+              "max_working_minutes": 480
+            },
+            {
+              "id": "worker-c",
+              "skills": [
+                "service"
+              ],
+              "availability": [
+                {
+                  "start": "2026-12-01T13:00:00Z",
+                  "end": "2026-12-01T17:00:00Z"
+                }
+              ],
+              "max_working_minutes": 480
+            }
+          ],
+          "shifts": [
+            {
+              "start": "2026-12-01T09:00:00Z",
+              "end": "2026-12-01T13:00:00Z",
+              "id": "morning",
+              "required_skills": [
+                "service"
+              ],
+              "required_workers": 1
+            },
+            {
+              "start": "2026-12-01T13:00:00Z",
+              "end": "2026-12-01T17:00:00Z",
+              "id": "afternoon",
+              "required_skills": [
+                "service"
+              ],
+              "required_workers": 1
+            }
+          ]
+        },
+        "assignments": [
+          {
+            "worker_id": "worker-a",
+            "shift_id": "morning"
+          },
+          {
+            "worker_id": "worker-c",
+            "shift_id": "afternoon"
+          }
+        ],
+        "original_coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "coverage": {
+          "required_positions": 2,
+          "filled_positions": 2,
+          "uncovered_positions": 0
+        },
+        "shortages": [],
+        "changes": {
+          "retained": [
+            {
+              "worker_id": "worker-c",
+              "shift_id": "afternoon"
+            }
+          ],
+          "removed": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "morning"
+            }
+          ],
+          "added": [
+            {
+              "worker_id": "worker-a",
+              "shift_id": "morning"
+            }
+          ],
+          "directly_lost": [
+            {
+              "worker_id": "worker-b",
+              "shift_id": "morning"
+            }
+          ],
+          "displaced": [],
+          "affected_workers": [
+            "worker-a",
+            "worker-b"
+          ],
+          "retention_fraction": 0.5
+        },
+        "coverage_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 4.999704333999944,
+          "solve_duration_seconds": 0.00037265500031935517,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 1,
+          "detail": "main"
+        },
+        "retention_stage": {
+          "status": "optimal",
+          "time_limit_seconds": 9.998879159000353,
+          "solve_duration_seconds": 0.00022358699970936868,
+          "solution_valid": true,
+          "filled_positions": 2,
+          "retained_assignments": 1,
+          "detail": "main [hint]"
+        },
+        "coverage_proven_optimal": true,
+        "retention_proven_optimal": true,
+        "selected_source": "retention",
+        "time_limit_seconds": 10.0,
+        "duration_seconds": 0.0015869389990257332
+      }
+    }
+  ]
+}

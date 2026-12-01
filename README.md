@@ -3,7 +3,8 @@
 ShiftSolver generates proposed workforce schedules (SS-001) and recovers them
 after worker absences or availability reductions (SS-002). Google OR-Tools CP-SAT
 maximises staffing coverage; recovery then minimises assignment changes. Shortages
-are allowed and reported. All example workers are fictional.
+are allowed and reported. PostgreSQL stores planning inputs, immutable schedule
+versions and explicitly approved proposals (SS-003). All example workers are fictional.
 
 ## Setup
 
@@ -65,8 +66,9 @@ initial scheduling problems and thirty recovery problems are checked against
 independent exhaustive enumeration, including both recovery objective values.
 The GitHub Actions workflow runs the locked suite; remote execution is unverified.
 No formatter, linter or separate type checker is configured.
-The SS-002 local verification run passed all 242 tests, including all 122 SS-001
-regressions. Dependency compatibility, wheel and source-archive checks are also run.
+SS-001/002 contribute 242 regression tests. Full SS-003 verification passed 277
+tests, including 31 real PostgreSQL integration tests. Integration tests explicitly
+skip without their database configuration; solver and file-based CLI tests run normally.
 
 ## Scheduling rules
 
@@ -206,6 +208,7 @@ Never remove that volume or downgrade an existing development database to run te
 `compose.yaml` is also provided (`podman compose up -d`), but requires a working
 Podman API socket. The inspected Docker Compose 5.8.0 provider had no rootless
 socket available, so the verified setup uses rootless `podman run` with no service changes.
+Verified versions: PostgreSQL 18.7, SQLAlchemy 2.0.58, Alembic 1.20.1 and Psycopg 3.3.9.
 
 The seven tables hold planning periods, period-scoped workers, availability,
 shifts, versions, assignments and disruptions. Skills are PostgreSQL text arrays.
@@ -233,6 +236,44 @@ use the version's complete input snapshot and independently validate its stored
 results and assignment rows. Approval changes the active pointer, not editable
 planning inputs. IDs remain period-scoped and there is no deletion API. Results
 without a feasible schedule are stored accurately but cannot be approved.
+Stored staffing counts must fit PostgreSQL `bigint`. Skills use text arrays rather
+than a separate skill catalogue; all validation continues to use the domain models.
+
+After configuring `DATABASE_URL` and applying migrations, execute the persistent
+demonstration. Each run creates a new fictional planning period and explicitly
+approves its two proposals; existing periods are untouched:
+
+```bash
+.venv/bin/python examples/persistent_workflow.py --output .cache/persistent-demo.json
+.venv/bin/python scripts/test_postgres.py
+```
+
+The demonstration saves/reloads inputs, solves and independently validates an
+initial proposal, explicitly approves it, saves an absence, solves and validates
+recovery from that approved snapshot, and saves a second version. It verifies that
+proposal creation leaves the original active, explicitly approves recovery, then
+retrieves both versions using fresh sessions. Actual results are recorded in
+[`docs/ss-003-results.json`](docs/ss-003-results.json): 2/2 positions in both versions,
+one retained assignment, one removal and one addition, with exactly one active
+approved version. Historical inputs and assignment content remained unchanged.
+
+The test runner needs rootless Podman. It creates a private PostgreSQL container
+on a random loopback port, generates temporary credentials and runs the full suite.
+Each integration test creates a randomly named database, runs Alembic and removes
+only that database. The runner removes its container and tmpfs data in `finally`.
+It never resets a development database. To select just database checks:
+
+```bash
+.venv/bin/python scripts/test_postgres.py tests/integration
+# With an already disposable server and a role allowed to create databases:
+SHIFT_SOLVER_TEST_DATABASE_URL="$DATABASE_URL" .venv/bin/python -m pytest tests/integration
+```
+
+Tests cover migration upgrade/downgrade and model agreement, relational constraints,
+input/result round trips, immutable snapshots after workforce edits, stale and
+concurrent approvals, consistent history reads, rollback, and retrieval after an
+entire application process exits. GitHub Actions includes a separate PostgreSQL job;
+remote CI execution remains unverified.
 
 ## Code to review
 
@@ -258,13 +299,19 @@ without a feasible schedule are stored accurately but cannot be approved.
   subtraction, then validates the schedules, reports and optional input snapshot.
 - `src/shift_solver/__main__.py`: JSON input → domain validation → solver →
   independent result validation → JSON output. The same functions work without the CLI.
+- `src/shift_solver/db_models.py`: seven SQLAlchemy tables and relational constraints;
+  `alembic/versions/0001_add_planning_tables.py` also installs immutability guards.
+- `src/shift_solver/persistence.py`: caller-owned transactions, input upserts,
+  snapshot validation, proposal creation and row-locked approval. `database.py`
+  reads configuration only when explicitly requested.
 
 The computational engine only proposes schedules; persistence requires explicit
 save and approval operations. There is no fairness or preference objective,
 legal-compliance automation or web application. Pairwise overlap
 constraints and the deliberately simple greedy baseline suit small problems;
-larger workloads have not been benchmarked.
+larger workloads and database throughput have not been benchmarked. Reads and writes
+within a planning period are serialised for consistency. The persistence API and
+demonstration have no authentication or multi-user approval hierarchy.
 
-Small exercise: trace `reassignment_chain.json` by hand and explain why restoring
-3/3 coverage requires displacing two original assignments that the absence did
-not directly invalidate.
+Small exercise: trace `approve_proposal()` and explain why the losing transaction
+in `test_concurrent_approval_has_exactly_one_winner` cannot overwrite the winner.
