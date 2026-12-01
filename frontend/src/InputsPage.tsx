@@ -416,7 +416,7 @@ export function InputsPage({ kind }: { kind: 'workers' | 'shifts' }) {
                     <th scope="row">{item.id}</th>
                     <td>
                       {('skills' in item ? item.skills : item.required_skills).join(', ') ||
-                        'None required'}
+                        ('skills' in item ? 'No skills recorded' : 'None required')}
                     </td>
                     <td>
                       {'availability' in item ? (

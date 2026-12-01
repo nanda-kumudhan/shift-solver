@@ -180,7 +180,7 @@ export function RecoveryReview({ version, source }: { version: RecoveryVersion; 
       a,
       status: 'Removed',
       problem: source.problem,
-      reason: direct.has(key(a)) ? 'Direct disruption loss' : 'Displaced to restore coverage',
+      reason: direct.has(key(a)) ? 'Direct disruption loss' : 'Other displaced original assignment',
     })),
     ...changes.added.map((a) => ({
       a,
@@ -915,6 +915,13 @@ export function HistoryPage() {
                     </th>
                     <td>
                       {v.kind}
+                      {v.kind === 'recovery' && (
+                        <p className="metadata">
+                          {v.result.changes.retained.length} retained ·{' '}
+                          {v.result.changes.removed.length} removed ·{' '}
+                          {v.result.changes.added.length} added
+                        </p>
+                      )}
                       <p>
                         <Badge
                           tone={

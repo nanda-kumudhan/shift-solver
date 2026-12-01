@@ -144,6 +144,7 @@ it('history exposes creation time, approval state and snapshot links', async () 
   ])
   show(<AppRoutes />, `/periods/${period.id}/history`)
   expect(await screen.findByText('historical', { exact: true })).toBeInTheDocument()
+  expect(screen.getByText('1 retained · 1 removed · 1 added')).toBeInTheDocument()
   expect(screen.getAllByText(/1 Dec 2026/).length).toBeGreaterThan(0)
   expect(screen.getAllByRole('link', { name: 'Version 1' })[0]).toHaveAttribute(
     'href',
