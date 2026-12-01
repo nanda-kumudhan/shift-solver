@@ -13,6 +13,9 @@ dependencies = ["ortools>=9.15,<9.16", "pydantic>=2.12,<3"]
 [project.optional-dependencies]
 dev = ["pytest>=9,<10"]
 
+[project.scripts]
+shift-solver = "shift_solver.__main__:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

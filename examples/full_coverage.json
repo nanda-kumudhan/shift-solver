@@ -1,0 +1,14 @@
+{
+  "workers": [
+    {"id": "worker-a", "skills": ["service"], "max_working_minutes": 240,
+     "availability": [{"start": "2026-12-01T09:00Z", "end": "2026-12-01T13:00Z"}]},
+    {"id": "worker-b", "skills": ["service"], "max_working_minutes": 240,
+     "availability": [{"start": "2026-12-01T13:00Z", "end": "2026-12-01T17:00Z"}]}
+  ],
+  "shifts": [
+    {"id": "morning", "start": "2026-12-01T09:00Z", "end": "2026-12-01T13:00Z",
+     "required_skills": ["service"], "required_workers": 1},
+    {"id": "afternoon", "start": "2026-12-01T13:00Z", "end": "2026-12-01T17:00Z",
+     "required_skills": ["service"], "required_workers": 1}
+  ]
+}
