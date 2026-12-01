@@ -4,6 +4,13 @@ SS-001 generates proposed workforce schedules using Google OR-Tools CP-SAT.
 It allows shortages and reports filled positions, per-shift uncovered positions,
 the actual solver status and measured solve duration. All example workers are fictional.
 
+SS-002 disruption inputs are in `recovery_models.py`. Absences subtract half-open
+intervals; availability reductions specify the worker's remaining windows and
+must be subsets of their original availability. An empty reduction means complete
+unavailability. Multiple and overlapping absences are supported. `RecoveryRequest`
+checks the original schedule and all disrupted worker references before recovery.
+`disruptions.apply_disruption()` returns a new problem without mutating its inputs.
+
 ## Setup
 
 Tested on Fedora 45 with Python 3.13.18, OR-Tools 9.15.6755, Pydantic 2.14.4
