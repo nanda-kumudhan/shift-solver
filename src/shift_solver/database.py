@@ -3,10 +3,10 @@
 import os
 
 from sqlalchemy import Engine, create_engine
-from sqlalchemy.engine import make_url
+from sqlalchemy.engine import URL, make_url
 
 
-def database_engine(url: str | None = None) -> Engine:
+def database_engine(url: str | URL | None = None) -> Engine:
     value = url or os.environ.get("DATABASE_URL")
     if not value:
         raise ValueError("set DATABASE_URL for PostgreSQL persistence")

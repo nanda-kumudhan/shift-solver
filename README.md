@@ -213,6 +213,27 @@ Versions hold JSONB input/result snapshots; composite foreign keys keep referenc
 within their planning period. Timestamps are UTC instants and working limits are
 integer minutes. Sealed schedule content and disruptions are immutable in PostgreSQL.
 
+`persistence.py` provides direct SQLAlchemy session functions for input upserts,
+problem retrieval, proposals, disruptions, version listing and explicit approval.
+Callers use `with Session(engine) as session, session.begin():`; functions flush but
+never commit. Run solvers after closing read transactions, then validate and save
+their results in a new transaction. No solver module imports SQLAlchemy.
+
+Saving a proposal does not change the approved schedule. A planning period has one
+nullable active-version pointer and a monotonic approval revision. Proposals
+capture that revision; recovery also references its exact source version and
+stored disruption. Approval locks the period row, checks the revision/source,
+records approval once and atomically switches the pointer. Historical approval
+timestamps remain; `active` identifies the current version. Stale proposals fail.
+Reads use the same lock to avoid mixed snapshots during concurrent edits/approvals.
+Keep these transactions short and operate on one planning period per transaction.
+
+Current worker/shift information can be updated independently. Historical reads
+use the version's complete input snapshot and independently validate its stored
+results and assignment rows. Approval changes the active pointer, not editable
+planning inputs. IDs remain period-scoped and there is no deletion API. Results
+without a feasible schedule are stored accurately but cannot be approved.
+
 ## Code to review
 
 - `src/shift_solver/models.py`: immutable Pydantic input and output models,
@@ -238,8 +259,8 @@ integer minutes. Sealed schedule content and disruptions are immutable in Postgr
 - `src/shift_solver/__main__.py`: JSON input → domain validation → solver →
   independent result validation → JSON output. The same functions work without the CLI.
 
-The engine only proposes schedules. It has no persistence or approval workflow,
-and never commits a schedule version. There is no fairness or preference objective,
+The computational engine only proposes schedules; persistence requires explicit
+save and approval operations. There is no fairness or preference objective,
 legal-compliance automation or web application. Pairwise overlap
 constraints and the deliberately simple greedy baseline suit small problems;
 larger workloads have not been benchmarked.

@@ -21,7 +21,7 @@ def postgres_url():
     with admin.connect() as connection:
         connection.exec_driver_sql(f'CREATE DATABASE "{name}"')
     try:
-        yield make_url(value).set(database=name).render_as_string(hide_password=False)
+        yield make_url(value).set(database=name)
     finally:
         with admin.connect() as connection:
             connection.exec_driver_sql(f'DROP DATABASE "{name}" WITH (FORCE)')
