@@ -282,6 +282,69 @@ concurrent approvals, consistent history reads, rollback, and retrieval after an
 entire application process exits. GitHub Actions includes a separate PostgreSQL job;
 remote CI execution remains unverified.
 
+## HTTP API (SS-004)
+
+After the PostgreSQL/environment setup above, apply migrations and start one local
+Uvicorn worker:
+
+```bash
+.venv/bin/alembic upgrade head
+.venv/bin/uvicorn shift_solver.api.application:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Interactive documentation is at <http://127.0.0.1:8000/docs>, with ReDoc at `/redoc`
+and the OpenAPI document at `/openapi.json`. This is a local, single-organisation
+demonstration without authentication. Do not expose it publicly without
+authentication and additional security controls. The factory can serve health
+and documentation without a database; readiness requires migrated PostgreSQL.
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /health`, `GET /ready` | Process health and database/migration readiness |
+| `POST /planning-periods` | Create `{name, problem}` |
+| `GET /planning-periods` | List summaries with `offset`/`limit` |
+| `GET /planning-periods/{id}` | Retrieve planning inputs and revisions |
+| `PUT /planning-periods/{id}/inputs` | Replace `{expected_input_revision, problem}` |
+| `POST /planning-periods/{id}/schedule-proposals` | Generate using `{expected_input_revision, time_limit_seconds?}` |
+| `GET /planning-periods/{id}/active-schedule` | Current approved version, or null |
+| `GET /planning-periods/{id}/versions` | Paginated historical versions |
+| `GET /schedule-versions/{id}` | Initial/recovery result, inputs, lineage and approval status |
+| `POST /schedule-versions/{id}/approval` | Explicit approval with expected input and approval revisions |
+| `POST /schedule-versions/{id}/disruptions` | Submit `{expected_input_revision, expected_approval_revision, disruption}` |
+| `GET /disruptions/{id}` | Retrieve the disruption and its source |
+| `POST /disruptions/{id}/recovery-proposals` | Generate using `{expected_input_revision, time_limit_seconds?}` |
+
+Versions are a discriminated union (`kind: initial | recovery`), reusing domain
+models for assignments, UTC times, coverage, shortages, statuses, proof flags and
+change metrics. `input_revision` and `base_approval_revision` on a version capture
+its generation context. Planning-period responses contain the current revisions.
+All edits, completed computations and approvals recheck revisions under the period
+lock. An edit during solving, including an edit later reversed, rejects the stale
+result. Solver results are independently validated before persistence. Creation
+returns 201; uncovered positions are valid results. A completed unknown initial
+result can be retrieved but cannot be approved.
+
+Errors use `{"error":{"code":"...","message":"...","details":[]}}`. Validation
+is 422, missing resources 404, revision/approval conflicts 409, oversized bodies
+413, unexpected failures 500, and database unavailability or exhausted solver
+capacity 503. Details identify invalid fields without echoing request bodies;
+responses omit SQL, credentials and tracebacks. CORS allows only the explicit local
+origins configured in `.env.example`; arbitrary origins and credentials are not enabled.
+
+Defaults are a 1 MiB body (actual bytes, including chunked requests), 50 workers,
+100 shifts, 5000 worker/shift candidate pairs and 2000 availability/disruption
+intervals. IDs/skill names are limited to 128 characters, skill sets to 50 items,
+and staffing to 1000 per shift. The default solve limit is 10 seconds, maximum 30,
+with two simultaneous solves per process; overrides use `SHIFT_SOLVER_API_*`
+variables in `.env.example`. Pagination allows at most 100 results per request.
+
+Synchronous routes run in worker threads. A non-waiting semaphore bounds solver
+concurrency; excess requests receive 503. Database sessions close before solving
+and results save in a new transaction. Solve limits bound CP-SAT search rather
+than total HTTP latency. Disconnection does not cancel an in-flight solve; retries
+can create another complete proposal. There are no background jobs or idempotency
+keys. Use one Uvicorn worker for the documented process-wide capacity limits.
+
 ## Code to review
 
 - `src/shift_solver/models.py`: immutable Pydantic input and output models,
@@ -311,6 +374,10 @@ remote CI execution remains unverified.
 - `src/shift_solver/persistence.py`: caller-owned transactions, input upserts,
   snapshot validation, proposal creation and row-locked approval. `database.py`
   reads configuration only when explicitly requested.
+- `src/shift_solver/api/`: `config.py` reads bounded settings, `schemas.py` defines
+  public request/response contracts, and `application.py` maps routes to short
+  persistence transactions and the unchanged solvers. Body limits and safe error
+  middleware run inside CORS, including sanitised server-error responses.
 
 The computational engine only proposes schedules; persistence requires explicit
 save and approval operations. There is no fairness or preference objective,

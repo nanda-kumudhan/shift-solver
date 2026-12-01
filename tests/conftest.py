@@ -1,7 +1,26 @@
 import pytest
+from contextlib import asynccontextmanager
+
+import httpx
 
 from shift_solver.models import SchedulingProblem
 from shift_solver.recovery_models import RecoveryRequest
+
+
+@pytest.fixture
+def anyio_backend():
+    return "asyncio"
+
+
+@pytest.fixture
+def asgi_client():
+    @asynccontextmanager
+    async def connect(app):
+        async with app.router.lifespan_context(app):
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app, raise_app_exceptions=False),
+                                         base_url="http://testserver") as client:
+                yield client
+    return connect
 
 
 @pytest.fixture

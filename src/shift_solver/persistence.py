@@ -24,6 +24,10 @@ class StaleProposalError(ValueError):
     """The approved schedule changed after this proposal was based on it."""
 
 
+class ResourceNotFoundError(LookupError):
+    """A requested persistence resource does not exist."""
+
+
 class PlanningRevisionError(ValueError):
     """An edit or computation used an outdated planning revision."""
 
@@ -59,7 +63,7 @@ def _period(session: Session, period_id: UUID, *, lock: bool = False) -> Plannin
         query = query.with_for_update()
     row = session.scalar(query.execution_options(populate_existing=True))
     if row is None:
-        raise LookupError("unknown planning period")
+        raise ResourceNotFoundError("unknown planning period")
     return row
 
 
@@ -100,7 +104,7 @@ def get_worker(session: Session, period_id: UUID, worker_id: str) -> Worker:
     _period(session, period_id, lock=True)
     row = session.get(WorkerRow, (period_id, worker_id))
     if row is None or not row.included:
-        raise LookupError("unknown worker in planning period")
+        raise ResourceNotFoundError("unknown worker in planning period")
     windows = session.scalars(select(AvailabilityRow).where(AvailabilityRow.period_id == period_id,
                               AvailabilityRow.worker_id == worker_id).order_by(AvailabilityRow.starts_at))
     return Worker(id=row.id, skills=row.skills, max_working_minutes=row.max_working_minutes,
@@ -173,7 +177,7 @@ def _version_row(session: Session, version_id: UUID) -> ScheduleVersionRow:
     row = session.scalar(select(ScheduleVersionRow).where(ScheduleVersionRow.id == version_id)
                          .execution_options(populate_existing=True))
     if row is None:
-        raise LookupError("unknown schedule version")
+        raise ResourceNotFoundError("unknown schedule version")
     return row
 
 
@@ -279,7 +283,7 @@ def save_disruption(session: Session, source_version_id: UUID, disruption: Disru
 def get_disruption(session: Session, disruption_id: UUID) -> Disruption:
     row = session.get(DisruptionRow, disruption_id)
     if row is None:
-        raise LookupError("unknown disruption")
+        raise ResourceNotFoundError("unknown disruption")
     disruption = Disruption.model_validate(row.definition_snapshot)
     disruption.validate_for(get_version(session, row.source_version_id).problem)
     return disruption
@@ -299,7 +303,7 @@ def save_recovery_proposal(
         raise StaleProposalError("recovery source is no longer the active schedule")
     disruption_row = session.get(DisruptionRow, disruption_id)
     if disruption_row is None:
-        raise LookupError("unknown disruption")
+        raise ResourceNotFoundError("unknown disruption")
     if disruption_row.source_version_id != source.id or disruption_row.period_id != period.id:
         raise ValueError("disruption belongs to another source schedule")
     if (request.original_problem != source.problem
