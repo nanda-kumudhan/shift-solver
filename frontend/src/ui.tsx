@@ -107,6 +107,8 @@ export function Dialog({
   useEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
+    // React's autoFocus runs before showModal(), while the input is still hidden.
+    dialog.querySelector<HTMLElement>('input, select, textarea')?.focus()
     return () => dialog.close()
   }, [])
   return (

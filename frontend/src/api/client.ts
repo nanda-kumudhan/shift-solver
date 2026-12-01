@@ -103,6 +103,7 @@ async function pages<T>(path: string): Promise<T[]> {
   }
 }
 export const api = {
+  health: () => request<components['schemas']['HealthResponse']>('/health'),
   ready: () => request<{ status: 'ready' }>('/ready'),
   periods: () => pages<PeriodSummary>('/planning-periods'),
   period: (id: string) => request<Period>(`/planning-periods/${id}`),

@@ -14,16 +14,14 @@ it('reads typed version JSON', async () => {
   expect((await api.version('one')).id).toBe(initial.id)
 })
 it('preserves structured conflicts without retrying the mutation', async () => {
-  const fetch = vi
-    .fn()
-    .mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          error: { code: 'stale_proposal', message: 'Source changed', details: [] },
-        }),
-        { status: 409 },
-      ),
-    )
+  const fetch = vi.fn().mockResolvedValue(
+    new Response(
+      JSON.stringify({
+        error: { code: 'stale_proposal', message: 'Source changed', details: [] },
+      }),
+      { status: 409 },
+    ),
+  )
   vi.stubGlobal('fetch', fetch)
   await expect(api.approve(initial)).rejects.toMatchObject({
     code: 'stale_proposal',

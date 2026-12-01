@@ -20,6 +20,7 @@ function show(children: ReactNode, path = '/') {
   )
 }
 beforeEach(() => {
+  vi.spyOn(api, 'health').mockResolvedValue({ status: 'ok' })
   vi.spyOn(api, 'ready').mockResolvedValue({ status: 'ready' })
   vi.spyOn(api, 'periods').mockResolvedValue([period])
   vi.spyOn(api, 'period').mockResolvedValue(period)

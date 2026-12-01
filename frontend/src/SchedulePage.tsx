@@ -802,39 +802,6 @@ export function SchedulePage() {
                 </div>
               )}
             </div>
-            {version.result.assignments === null ? (
-              <Empty>
-                The solver returned no feasible schedule. This is not an empty successful schedule
-                and cannot be approved.
-              </Empty>
-            ) : (
-              <>
-                <div className="section-heading">
-                  <span>Assignments · version snapshot</span>
-                  <div className="tabs">
-                    <button
-                      className="button secondary"
-                      aria-pressed={view === 'week'}
-                      onClick={() => setView('week')}
-                    >
-                      Week view
-                    </button>
-                    <button
-                      className="button secondary"
-                      aria-pressed={view === 'table'}
-                      onClick={() => setView('table')}
-                    >
-                      Assignment table
-                    </button>
-                  </div>
-                </div>
-                {view === 'week' ? (
-                  <WeekSchedule key={version.id} version={version} />
-                ) : (
-                  <AssignmentTable version={version} />
-                )}
-              </>
-            )}
           </>
         ) : (
           <Empty>
@@ -857,6 +824,43 @@ export function SchedulePage() {
         ) : source.data ? (
           <RecoveryReview key={version.id} version={version} source={source.data} />
         ) : null)}
+      {version && (
+        <section className="panel">
+          {version.result.assignments === null ? (
+            <Empty>
+              The solver returned no feasible schedule. This is not an empty successful schedule and
+              cannot be approved.
+            </Empty>
+          ) : (
+            <>
+              <div className="section-heading">
+                <span>Assignments · version snapshot</span>
+                <div className="tabs">
+                  <button
+                    className="button secondary"
+                    aria-pressed={view === 'week'}
+                    onClick={() => setView('week')}
+                  >
+                    Week view
+                  </button>
+                  <button
+                    className="button secondary"
+                    aria-pressed={view === 'table'}
+                    onClick={() => setView('table')}
+                  >
+                    Assignment table
+                  </button>
+                </div>
+              </div>
+              {view === 'week' ? (
+                <WeekSchedule key={version.id} version={version} />
+              ) : (
+                <AssignmentTable version={version} />
+              )}
+            </>
+          )}
+        </section>
+      )}
       {generate && (
         <GenerateDialog period={generate} close={() => setGenerate(null)} created={created} />
       )}

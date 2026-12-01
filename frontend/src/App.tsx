@@ -123,7 +123,14 @@ function Shell() {
     navigate = useNavigate(),
     refresh = useRefresh()
   const periods = useQuery({ queryKey: ['periods'], queryFn: api.periods })
-  const ready = useQuery({ queryKey: ['ready'], queryFn: api.ready, refetchInterval: 30_000 })
+  const ready = useQuery({
+    queryKey: ['ready'],
+    queryFn: async () => {
+      await api.health()
+      return api.ready()
+    },
+    refetchInterval: 30_000,
+  })
   const [creating, setCreating] = useState(false)
   const busy = useIsMutating() > 0
   const page = location.pathname.split('/')[3] || 'overview'
@@ -199,7 +206,8 @@ function Shell() {
         </header>
         <main id="main">
           <ErrorNotice error={periods.error ?? ready.error} onRefresh={() => void refresh()} />
-          <Outlet />
+          {/* Navigation discards drafts captured for another page, period or version. */}
+          <Outlet key={location.pathname + location.search} />
         </main>
         <footer>All schedule times are UTC · proposals require explicit approval</footer>
       </div>
