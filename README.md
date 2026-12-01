@@ -1,8 +1,11 @@
 # ShiftSolver
 
 A small workforce scheduling engine using fictional worker data. SS-001 is being
-implemented in tested increments; the current domain models are in
-`src/shift_solver/models.py`.
+implemented in tested increments. Domain models are in `models.py`;
+`validation.py` checks schedules independently of any solver and recalculates
+coverage and shortages. Invalid schedules receive errors rather than coverage
+that counts illegal assignments. `baseline.py` provides a simple first-fit greedy
+reference; it produces valid schedules but does not guarantee maximum coverage.
 
 Python 3.13 is used for OR-Tools wheel compatibility. With uv available:
 
