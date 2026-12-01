@@ -33,7 +33,10 @@ class Interval(Model):
     def normalise_time(cls, value: datetime) -> datetime:
         if value.tzinfo is None or value.utcoffset() is None:
             raise ValueError("timestamps must include a UTC offset")
-        value = value.astimezone(timezone.utc)
+        try:
+            value = value.astimezone(timezone.utc)
+        except OverflowError as error:
+            raise ValueError("timestamp is outside the supported UTC datetime range") from error
         if value.second or value.microsecond:
             raise ValueError("timestamps must align to whole UTC minutes")
         return value

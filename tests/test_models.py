@@ -27,6 +27,15 @@ def test_offsets_normalise_to_utc():
     assert interval.duration_minutes == 90
 
 
+@pytest.mark.parametrize("start,end", [
+    ("0001-01-01T00:00+01:00", "0001-01-01T02:00+01:00"),
+    ("9999-12-31T22:00-01:00", "9999-12-31T23:00-01:00"),
+])
+def test_utc_normalisation_outside_datetime_range_is_a_validation_error(start, end):
+    with pytest.raises(ValidationError, match="UTC"):
+        Interval(start=start, end=end)
+
+
 @pytest.mark.parametrize("collection", ["workers", "shifts"])
 def test_duplicate_identifiers(problem_data, collection):
     problem_data[collection].append(deepcopy(problem_data[collection][0]))
