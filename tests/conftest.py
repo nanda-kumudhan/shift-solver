@@ -1,6 +1,7 @@
 import pytest
 
 from shift_solver.models import SchedulingProblem
+from shift_solver.recovery_models import RecoveryRequest
 
 
 @pytest.fixture
@@ -20,3 +21,14 @@ def problem_data():
 @pytest.fixture
 def problem(problem_data):
     return SchedulingProblem.model_validate(problem_data)
+
+
+@pytest.fixture
+def replacement_request(problem_data):
+    problem_data["workers"].append({**problem_data["workers"][0], "id": "worker-b"})
+    return RecoveryRequest.model_validate({
+        "original_problem": problem_data,
+        "original_schedule": {"assignments": [{"worker_id": "worker-a", "shift_id": "morning"}]},
+        "disruption": {"absences": [{"worker_id": "worker-a", "start": "2026-12-01T08:00Z",
+                                     "end": "2026-12-01T18:00Z"}]},
+    })

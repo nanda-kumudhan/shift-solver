@@ -56,6 +56,18 @@ def solve_schedule(
             or not isfinite(time_limit_seconds) or time_limit_seconds < 0):
         raise ValueError("time_limit_seconds must be a finite non-negative number")
     model, decisions = _build_model(problem)
+    return _solve_model(problem, model, decisions, time_limit_seconds=time_limit_seconds)
+
+
+def _solve_model(
+    problem: SchedulingProblem, model: cp_model.CpModel,
+    decisions: dict[tuple[str, str], cp_model.IntVar], *, time_limit_seconds: float,
+) -> SchedulingResult:
+    """Run either objective over the shared constraints and extract assignments.
+
+    OPTIMAL describes this model's current objective; recovery interprets it
+    separately for coverage and retention.
+    """
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_seconds
     solver.parameters.num_search_workers = 1

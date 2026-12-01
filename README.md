@@ -11,6 +11,17 @@ unavailability. Multiple and overlapping absences are supported. `RecoveryReques
 checks the original schedule and all disrupted worker references before recovery.
 `disruptions.apply_disruption()` returns a new problem without mutating its inputs.
 
+`recovery.recover_schedule(request)` reuses the SS-001 constraint builder. It first
+maximises coverage, then fixes the best validated coverage level and maximises
+original assignment retention. It keeps a validated incumbent if either search
+times out or returns an invalid schedule. The overall result is optimal only if
+both objectives are proven. Retention optimality is conditional on the returned
+coverage level; it does not establish maximum coverage when stage one is feasible.
+The stages share one elapsed-time budget, including preparation: by default the
+coverage stage gets half the remaining time and the retention stage gets all time
+left. Final validation completes even if the budget expires. A zero budget returns
+the valid surviving original assignments with no optimisation proof.
+
 ## Setup
 
 Tested on Fedora 45 with Python 3.13.18, OR-Tools 9.15.6755, Pydantic 2.14.4
