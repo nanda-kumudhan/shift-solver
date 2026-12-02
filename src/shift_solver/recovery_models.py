@@ -59,7 +59,7 @@ class RecoveryRequest(Model):
 
     @model_validator(mode="after")
     def valid_original_and_disruption(self) -> Self:
-        # Local import keeps the independent SS-001 validator free of recovery models.
+        # Local import keeps initial validation independent of recovery models.
         from shift_solver.validation import validate_schedule
 
         report = validate_schedule(self.original_problem, self.original_schedule.assignments)

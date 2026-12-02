@@ -14,11 +14,9 @@ from shift_solver.validation import validate_result, validate_schedule
 
 
 def fresh_with_overall_budget(problem: SchedulingProblem, budget: float):
-    """Same SS-001 model/search, with construction deducted from the search limit.
+    """Deduct construction from the unchanged initial solver's search budget.
 
-    No hints, retention objective, solver parameters or constraints are changed.
-    Like recovery, extraction/final validation can overrun this soft budget.
-    The runner separately enforces a hard process wall limit.
+    Extraction/validation may overrun; the runner enforces a separate process limit.
     """
     started = perf_counter()
     model, decisions = _build_model(problem)

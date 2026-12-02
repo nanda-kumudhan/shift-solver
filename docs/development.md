@@ -24,7 +24,9 @@ then, in the command terminal:
 ```bash
 export DOCKER_HOST="unix://$PWD/.cache/podman.sock"
 podman compose -f compose.yaml -f compose.dev.yaml up -d postgres
-set -a; source .env; set +a
+set -a
+source .env
+set +a
 .venv/bin/alembic upgrade head
 .venv/bin/uvicorn shift_solver.api.application:create_app --factory --host 127.0.0.1 --port 8000
 ```
@@ -83,5 +85,5 @@ and audit tools are useful checks, not comprehensive application security testin
 ```
 
 [Engine model, CLI and recovery reference](engine-reference.md) ·
-[API contracts and browser behaviour](ss005-verification.md) ·
+[API contracts and browser behaviour](verification.md#browser-workflows) ·
 [Benchmark commands and evidence](benchmarks/README.md)

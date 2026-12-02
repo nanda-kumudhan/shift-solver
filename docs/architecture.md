@@ -100,4 +100,6 @@ Synchronous requests keep this portfolio project understandable but tie up worke
 capacity and require a sufficiently long proxy timeout. There is no authentication,
 job queue, cancellation API, fairness objective or production hardening. Benchmark
 results motivate reporting large-instance limitations rather than adding speculative
-infrastructure. No scheduling behaviour changed for release packaging.
+infrastructure.
+
+Review exercise: enumerate feasible assignments for one tiny example, then compare coverage and retained pairs after an absence with the CLI result.

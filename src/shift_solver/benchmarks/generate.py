@@ -77,10 +77,9 @@ def generate_problem(config: GeneratorConfig, seed: int) -> SchedulingProblem:
 
 def generate_disruption(problem: SchedulingProblem, assignments: tuple[Assignment, ...], *,
                         seed: int, mode: str, fraction: float = 0.2) -> Disruption:
-    """Target actual assigned workers; scarce means the least-supported assigned qualification.
+    """Target assigned workers, or return no disruption for an empty schedule.
 
-    Random scenarios do not promise a reassignment chain. Constructed fixtures do.
-    Empty original schedules produce an explicit no-impact disruption.
+    Scarce targets the least-supported assigned qualification; random cases need not form chains.
     """
     if mode not in MODES or not 0 < fraction <= 1:
         raise ValueError("unknown disruption mode or invalid worker fraction")

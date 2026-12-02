@@ -1,4 +1,4 @@
-# SS-006: synthetic scheduling evaluation
+# Synthetic scheduling benchmarks
 
 Measured locally on 1 December 2026. This evaluates the standalone computational
 engine, not HTTP/browser latency, database throughput or production deployments.
@@ -242,10 +242,7 @@ and 100 shifts; larger measurements here call the standalone engine directly.
 
 Every returned schedule was independently validated, and recovery/change metrics
 were recalculated from assignment pairs. The export audit repeats that validation,
-checks per-run input hashes and checks CSV/JSON row agreement. No solver or
-schedule-validator defect was found. Four new tiny generated recovery problems
-match exhaustive lexicographic optima; the existing thirty initial and thirty
-recovery enumeration regressions also pass.
+checks per-run input hashes and checks CSV/JSON row agreement. Four tiny generated recovery problems and the existing thirty initial/thirty recovery regressions match exhaustive optima.
 
 An evidence audit found one **benchmark metadata defect**: canonical JSON sorted
 the generator's ordered `skills` palette as though it were a worker's unordered
@@ -269,8 +266,7 @@ aggregates. `evidence.tar.gz` contains the exact compressed `inputs/` and `raw/`
 files, including all assignments, shortages, changes, proof evidence and stage
 durations. Its ownership metadata omits host usernames. `audit.json` records
 independent rechecks and missing outcomes; `sha256.json` checksums the bundle and
-other exported files. The entire retained evidence is approximately 3.2 MB,
-including charts. Extract the bundle before following `input_file`/`raw_file` links.
+other exported files. Extract the bundle before following `input_file`/`raw_file` links.
 An exact archived-request replay was executed successfully: its input hash matched
 the standard run and all three results validated (110/118/118 greedy/fresh/recovery
 positions for `medium-s1-multiple`). This and the post-fix smoke are correctness
@@ -319,35 +315,7 @@ Time-limited search, exact assignments and timings need not reproduce across
 hardware, OR-Tools versions or background load. Archived original assignments make
 paired comparisons independent of new original-generation tie breaks.
 
-## Verification and limits
-
-After the metadata correction, the complete backend suite passed **366 tests**,
-including **61 real PostgreSQL/API integration tests** (77.31 seconds). The frontend
-passed strict TypeScript, lint, formatting, **29 tests**, production build and npm
-dependency/audit checks (zero vulnerabilities). Existing real-stack Playwright
-passed **seven tests** in 24.0 seconds. Its new evidence was routed into ignored
-`.cache/ss006-browser`, preserving approved SS-005 screenshots/results.
-
-Python dependency compatibility and frozen-lock checks passed. Source/wheel builds
-passed; archive contents excluded environments, caches and credentials. An installed
-wheel in a separate local environment executed the benchmark chain (greedy 2/3,
-fresh/recovery 3/3), and installed benchmark modules were compared against source.
-Installed standalone initial and recovery CLIs still validate their 2/2 and 3/3
-examples. Temporary application processes, test containers and credentials were
-removed; development databases were not accessed or reset. No SS-007 release
-packaging, publication or deployment was started.
-
-Key checks executed:
-
-```bash
-.venv/bin/python scripts/test_postgres.py
-export PATH="$PWD/.tools/node/bin:$PATH"
-(cd frontend && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm audit)
-SHIFT_SOLVER_BROWSER_EVIDENCE_DIR="$PWD/.cache/ss006-browser" .venv/bin/python scripts/test_frontend.py
-.tools/bootstrap/bin/uv pip check
-.tools/bootstrap/bin/uv lock --check
-.tools/bootstrap/bin/uv build --out-dir .cache/ss006-dist
-```
+## Limits
 
 Threats to validity: one laptop, five seeds per standard size, correlated disruption
 cases, cold process starts, uncontrolled CPU frequency/background OS activity,
@@ -362,24 +330,3 @@ significance, real-world adoption, employee satisfaction or financial saving is 
 The stress limit is an observed execution limitation, not an unverified promise
 to complete 250/1,000 scheduling. Other budgets, larger inputs, multi-threaded
 search, HTTP performance and production traffic remain unmeasured.
-
-## Defensible CV statements and learning
-
-- Built a reproducible Python evaluation harness comparing three scheduling methods
-  across **90 synthetic cases**, five seeds at each of **10/20, 30/100 and 100/300**
-  workers/shifts, independently validating every returned schedule and retaining
-  unknown/failed outcomes with raw evidence.
-- At **30 workers/100 shifts**, two-stage recovery retained **92.72% versus 32.69%**
-  of original assignments on average across **30 equal-coverage comparisons** with
-  fresh CP-SAT, using five-second budgets on this laptop; it required more runtime.
-- Characterised a scalability limit: at **100/300**, recovery lost coverage to greedy
-  in **22/30 cases**, while fresh CP-SAT returned unknown in **28/30**; bounded
-  **250/1,000** original-generation attempts both exceeded twenty seconds. This
-  identifies limitations rather than claiming production-ready scalability.
-
-Review `generate.py` → `runner.py`/`worker.py` → `measure.py` → independent validators
-→ `analysis.py`/`report.py`/`plots.py`. The runner supplies isolation and checkpoints;
-the measurement layer calls the existing engines; analysis refuses unmatched
-retention comparisons. Suggested exercise: replay `large-s1-multiple`, recompute
-removed/added pairs from the archived assignments, and explain why its larger
-retained count does not make its lower-coverage recovery result better.

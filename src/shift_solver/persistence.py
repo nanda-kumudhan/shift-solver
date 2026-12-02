@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from shift_solver.db_models import (
     AssignmentRow, AvailabilityRow, DisruptionRow, PlanningPeriodRow, ScheduleVersionRow, ShiftRow, WorkerRow,
 )
-from shift_solver.models import Assignment, Interval, SchedulingProblem, SchedulingResult, Shift, Worker
+from shift_solver.models import Interval, SchedulingProblem, SchedulingResult, Shift, Worker
 from shift_solver.recovery_models import Disruption, RecoveryRequest, RecoveryResult
 from shift_solver.recovery_validation import validate_recovery
 from shift_solver.validation import validate_result

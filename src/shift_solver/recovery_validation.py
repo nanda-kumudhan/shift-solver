@@ -65,11 +65,7 @@ def _disrupted_problem_errors(request: RecoveryRequest, changed: SchedulingProbl
 def validate_recovery(
     request: RecoveryRequest, result: RecoveryResult, *, input_snapshot: RecoveryRequest | None = None,
 ) -> ValidationReport:
-    """Validate feasibility and reported metrics, not optimisation optimality.
-
-    Callers can supply a deep pre-execution snapshot to check input immutability.
-    Frozen domain models also prevent ordinary in-place mutation.
-    """
+    """Check feasibility and metrics, not optimality; optionally compare an input snapshot."""
     errors: list[str] = []
     if input_snapshot is not None and input_snapshot != request:
         errors.append("recovery input changed")

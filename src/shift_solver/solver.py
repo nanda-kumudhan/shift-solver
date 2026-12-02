@@ -45,11 +45,9 @@ def _build_model(
 def solve_schedule(
     problem: SchedulingProblem, *, time_limit_seconds: float = 10.0,
 ) -> SchedulingResult:
-    """Return a proposed schedule; a zero-second limit permits an UNKNOWN result.
+    """Propose a schedule within a CP-SAT search limit, excluding model construction.
 
-    The limit applies to CP-SAT search. Measured duration surrounds the solver
-    call and excludes model construction. No schedule is returned without an
-    actual feasible solution, even though the empty schedule is always allowed.
+    Return no assignments without a feasible solution; zero seconds may yield UNKNOWN.
     """
     if (isinstance(time_limit_seconds, bool)
             or not isinstance(time_limit_seconds, (int, float))
@@ -63,11 +61,7 @@ def _solve_model(
     problem: SchedulingProblem, model: cp_model.CpModel,
     decisions: dict[tuple[str, str], cp_model.IntVar], *, time_limit_seconds: float,
 ) -> SchedulingResult:
-    """Run either objective over the shared constraints and extract assignments.
-
-    OPTIMAL describes this model's current objective; recovery interprets it
-    separately for coverage and retention.
-    """
+    """OPTIMAL applies to the current objective: coverage or conditional retention."""
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_seconds
     solver.parameters.num_search_workers = 1
