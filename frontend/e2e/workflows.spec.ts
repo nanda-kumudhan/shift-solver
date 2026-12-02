@@ -421,7 +421,13 @@ test('essential actions work by keyboard and backend loss is visible', async ({ 
   await expect
     .poll(async () => {
       try {
-        return (await page.request.get(apiURL + '/health', { timeout: 1000 })).ok()
+        // Do not keep the dying server alive by reusing its draining HTTP connection.
+        return (
+          await page.request.get(apiURL + '/health', {
+            timeout: 1000,
+            headers: { Connection: 'close' },
+          })
+        ).ok()
       } catch {
         return false
       }

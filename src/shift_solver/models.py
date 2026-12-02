@@ -82,7 +82,6 @@ class Shift(Interval):
     required_skills: frozenset[Identifier] = frozenset()
     required_workers: PositiveCount
 
-
     @field_serializer("required_skills", when_used="json")
     def serialise_skills(self, values: frozenset[str]):
         return sorted(values)

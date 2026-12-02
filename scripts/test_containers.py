@@ -78,17 +78,40 @@ def main() -> None:
                     assert response.status == 200
 
             ready()
+            runtime = {}
+            for name in ("backend", "frontend", "postgres"):
+                container_id = subprocess.check_output(compose + ["ps", "-q", name], cwd=export, env=env, text=True).strip()
+                record = json.loads(subprocess.check_output(["podman", "inspect", container_id], text=True))[0]
+                assert record["State"]["Health"]["Status"] == "healthy"
+                if name != "postgres":
+                    assert record["Config"]["User"] in ("10001:10001", "101:101")
+                    assert record["HostConfig"]["ReadonlyRootfs"]
+                bindings = record["HostConfig"].get("PortBindings") or {}
+                if name != "frontend":
+                    assert not bindings
+                else:
+                    assert bindings["8080/tcp"][0]["HostIp"] == "127.0.0.1"
+                runtime[name] = {"user": record["Config"]["User"], "healthy": True, "published_ports": bindings,
+                                 "read_only": record["HostConfig"]["ReadonlyRootfs"]}
+
+            def database_snapshot():
+                query = "SELECT json_build_object('snapshots', (SELECT json_object_agg(id, md5(input_snapshot::text || result_snapshot::text)) FROM schedule_versions), 'assignments', (SELECT md5(coalesce(string_agg(version_id::text || ':' || worker_id || ':' || shift_id, ',' ORDER BY version_id, worker_id, shift_id), '')) FROM assignments));"
+                return json.loads(subprocess.check_output(compose + ["exec", "-T", "postgres", "psql", "-U", "shift_solver", "-d", "shift_solver", "-Atc", query], cwd=export, env=env, text=True))
+
             browser = [str(node / "npm"), "run", "e2e", "--", "--config", "playwright.release.config.ts"]
             subprocess.run(browser + ["--grep", "container workflow"], cwd=root / "frontend", env=env, check=True, timeout=180)
+            before_restart = database_snapshot()
             # Container recreation preserves the owned named PostgreSQL volume, unlike a process-only restart.
             run(compose + ["down"])
             run(compose + ["up", "-d", "--no-build", "--wait", "--wait-timeout", "120"])
             ready()
+            assert database_snapshot() == before_restart, "stored snapshots or assignments changed during recreation"
             subprocess.run(browser + ["--grep", "container restart"], cwd=root / "frontend", env=env, check=True, timeout=120)
             sql = "SELECT json_build_object('periods', (SELECT count(*) FROM planning_periods), 'versions', (SELECT count(*) FROM schedule_versions), 'approved_versions', (SELECT count(*) FROM schedule_versions WHERE approved_at IS NOT NULL), 'active_versions', (SELECT count(*) FROM planning_periods WHERE active_version_id IS NOT NULL), 'assignments', (SELECT count(*) FROM assignments), 'migration', (SELECT version_num FROM alembic_version));"
             records = subprocess.check_output(compose + ["exec", "-T", "postgres", "psql", "-U", "shift_solver", "-d", "shift_solver", "-Atc", sql], cwd=export, env=env, text=True)
             state = json.loads(evidence.read_text())
             state.update(source_commit=commit, database=json.loads(records), clean_tracked_export=True,
+                         runtime=runtime, database_content_hashes=before_restart, database_content_unchanged_after_recreation=True,
                          images={name: json.loads(subprocess.check_output(["podman", "image", "inspect", f"localhost/shift-solver-{name}:{project}"], text=True))[0]["Id"] for name in ("backend", "frontend")})
             assert state["database"] == {"periods": 1, "versions": 2, "approved_versions": 2, "active_versions": 1, "assignments": 100, "migration": "0002"}
             evidence.write_text(json.dumps(state, indent=2) + "\n")

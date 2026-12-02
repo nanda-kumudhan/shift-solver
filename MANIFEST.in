@@ -5,12 +5,12 @@ recursive-include examples *.json *.py
 recursive-include docs *.json
 recursive-include tests *.py
 recursive-include scripts *.py
-include LICENSE .dockerignore compose.dev.yaml
+include LICENSE AGENTS.md .dockerignore compose.dev.yaml
+include .github/workflows/tests.yml frontend/.env.example
 recursive-include containers *.Dockerfile *.conf
 recursive-include docs *.md *.png *.csv *.gz
 include frontend/package.json frontend/package-lock.json frontend/openapi.json
 include frontend/*.ts frontend/*.json frontend/*.js frontend/*.html frontend/.prettierignore frontend/.prettierrc*
 recursive-include frontend/src *.ts *.tsx *.css
 recursive-include frontend/e2e *.ts
-recursive-include frontend/public *
 global-exclude __pycache__ *.py[cod] *.tsbuildinfo
