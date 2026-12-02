@@ -16,4 +16,4 @@ ENV PATH="/app/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 USER 10001:10001
 EXPOSE 8000
 HEALTHCHECK --interval=5s --timeout=4s --start-period=10s --retries=12 CMD python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=3)"
-CMD ["uvicorn", "shift_solver.api.application:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+CMD ["uvicorn", "shift_solver.api.application:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--root-path", "/api"]

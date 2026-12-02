@@ -118,7 +118,12 @@ test('container workflow uses the real solver and preserves approval history', a
   await expect(page.getByText('Historical approved schedule')).toBeVisible()
   const schema = await (await page.request.get(`${apiURL}/openapi.json`)).json()
   expect(schema.info.version).toBe('0.1.0')
-  expect((await page.request.get(`${apiURL}/docs`)).ok()).toBe(true)
+  expect(schema.servers).toContainEqual({ url: '/api' })
+  const docsSchema = page.waitForResponse((r) => r.url().endsWith('/api/openapi.json'))
+  await page.goto('/api/docs')
+  expect((await docsSchema).ok()).toBe(true)
+  await expect(page.locator('.swagger-ui .info .title')).toContainText('ShiftSolver')
+  await expect(page.locator('.opblock-summary-path').first()).toBeVisible()
   writeFileSync(
     evidencePath,
     JSON.stringify({ period, original, revised, absent, unexpected_browser_errors: [] }, null, 2) +
