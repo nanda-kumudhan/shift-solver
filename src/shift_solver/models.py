@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from enum import StrEnum
 from typing import Annotated, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_serializer, field_validator, model_validator
 
 Identifier = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Minutes = Annotated[int, Field(strict=True, ge=0, le=2**63 - 1)]
@@ -59,6 +59,11 @@ class Worker(Model):
     availability: tuple[Interval, ...] = ()
     max_working_minutes: Minutes
 
+    @field_serializer("skills", when_used="json")
+    def serialise_skills(self, values: frozenset[str]):
+        # Sets retain their domain semantics; JSON order must survive API restarts.
+        return sorted(values)
+
     @field_validator("availability")
     @classmethod
     def merge_availability(cls, intervals: tuple[Interval, ...]) -> tuple[Interval, ...]:
@@ -76,6 +81,11 @@ class Shift(Interval):
     id: Identifier
     required_skills: frozenset[Identifier] = frozenset()
     required_workers: PositiveCount
+
+
+    @field_serializer("required_skills", when_used="json")
+    def serialise_skills(self, values: frozenset[str]):
+        return sorted(values)
 
 
 class Assignment(Model):

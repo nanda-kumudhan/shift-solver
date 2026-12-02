@@ -83,3 +83,21 @@ def test_identifiers_and_unknown_fields(problem_data):
     problem_data["shifts"][0]["required_worker"] = 2
     with pytest.raises(ValidationError, match="Extra inputs"):
         SchedulingProblem.model_validate(problem_data)
+
+
+def test_json_skills_are_stable_across_process_hash_seeds():
+    import json
+    import os
+    import subprocess
+    import sys
+
+    code = '''from shift_solver.models import Worker, Shift
+import json
+worker = Worker(id="fictional", skills=["washroom", "floor", "waste"], max_working_minutes=60)
+shift = Shift(id="fictional", required_skills=["washroom", "floor", "waste"], required_workers=1,
+              start="2026-12-07T09:00Z", end="2026-12-07T10:00Z")
+print(json.dumps([worker.model_dump(mode="json")["skills"], shift.model_dump(mode="json")["required_skills"]]))
+'''
+    for seed in ("1", "2", "41"):
+        output = subprocess.check_output([sys.executable, "-c", code], env={**os.environ, "PYTHONHASHSEED": seed}, text=True)
+        assert json.loads(output) == [["floor", "washroom", "waste"]] * 2
