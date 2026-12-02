@@ -1,0 +1,5 @@
+# Optional database-only access for source development, never needed by the packaged app.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"

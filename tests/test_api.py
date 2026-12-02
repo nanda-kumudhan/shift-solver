@@ -15,6 +15,7 @@ async def test_health_docs_and_unconfigured_readiness(asgi_client, monkeypatch):
         for path in ("/docs", "/redoc", "/openapi.json"):
             assert (await client.get(path)).status_code == 200
         schema = (await client.get("/openapi.json")).json()
+        assert schema["info"]["version"] == "0.1.0"
         assert schema["paths"]["/planning-periods"]["post"]["responses"]["201"]
         assert schema["components"]["schemas"]["ErrorResponse"]
         for name in ("InitialVersion", "RecoveryVersion"):

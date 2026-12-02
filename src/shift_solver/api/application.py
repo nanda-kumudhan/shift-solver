@@ -2,6 +2,7 @@
 
 from contextlib import asynccontextmanager, contextmanager
 from dataclasses import asdict
+from importlib.metadata import version as package_version
 import logging
 import os
 from threading import BoundedSemaphore
@@ -147,7 +148,7 @@ def create_app(*, settings: ApiSettings | None = None, engine: Engine | None = N
         (404, "Resource not found"), (409, "Stale proposal or conflicting revisions"),
         (413, "Request byte limit exceeded"), (422, "Invalid request or configured limit exceeded"),
         (500, "Internal computation or persistence error"), (503, "Database unavailable or solver capacity exhausted"))}
-    app = FastAPI(title="ShiftSolver", version="0.4.0", lifespan=lifespan, responses=errors,
+    app = FastAPI(title="ShiftSolver", version=package_version("shift-solver"), lifespan=lifespan, responses=errors,
                   description="Local single-organisation demonstration API. Synchronous bounded solves; no authentication.")
     app.state.engine = engine
     app.state.solve_slots = BoundedSemaphore(settings.max_concurrent_solves)

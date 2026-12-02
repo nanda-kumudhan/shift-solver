@@ -1150,7 +1150,7 @@
   "info": {
     "description": "Local single-organisation demonstration API. Synchronous bounded solves; no authentication.",
     "title": "ShiftSolver",
-    "version": "0.4.0"
+    "version": "0.1.0"
   },
   "openapi": "3.1.0",
   "paths": {
