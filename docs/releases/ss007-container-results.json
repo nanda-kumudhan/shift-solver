@@ -1,0 +1,3330 @@
+{
+  "period": {
+    "id": "582603bf-c69f-4257-aafc-6ebdf0f797ca",
+    "name": "Browser facilities chain",
+    "input_revision": 0,
+    "approval_revision": 0,
+    "active_version_id": null,
+    "problem": {
+      "workers": [
+        {
+          "id": "cleaner-1",
+          "skills": [
+            "floor"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-2",
+          "skills": [
+            "floor",
+            "washroom"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-3",
+          "skills": [
+            "washroom",
+            "waste"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-4",
+          "skills": [
+            "waste",
+            "windows"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-5",
+          "skills": [
+            "secure",
+            "windows"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-6",
+          "skills": [
+            "secure"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        }
+      ],
+      "shifts": [
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        }
+      ]
+    }
+  },
+  "original": {
+    "id": "ccbb846f-07eb-4e94-91b2-9ff268dc8a11",
+    "period_id": "582603bf-c69f-4257-aafc-6ebdf0f797ca",
+    "number": 1,
+    "source_version_id": null,
+    "disruption_id": null,
+    "input_revision": 0,
+    "base_approval_revision": 0,
+    "approval_status": "proposal",
+    "created_at": "2026-12-02T15:08:09.194391Z",
+    "approved_at": null,
+    "active": false,
+    "problem": {
+      "workers": [
+        {
+          "id": "cleaner-1",
+          "skills": [
+            "floor"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-2",
+          "skills": [
+            "floor",
+            "washroom"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-3",
+          "skills": [
+            "washroom",
+            "waste"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-4",
+          "skills": [
+            "waste",
+            "windows"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-5",
+          "skills": [
+            "secure",
+            "windows"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-6",
+          "skills": [
+            "secure"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        }
+      ],
+      "shifts": [
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        }
+      ]
+    },
+    "kind": "initial",
+    "result": {
+      "status": "optimal",
+      "time_limit_seconds": 10,
+      "solve_duration_seconds": 0.004738766998343635,
+      "assignments": [
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "mon-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "mon-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "tue-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "tue-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "wed-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "wed-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "thu-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "thu-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "fri-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "fri-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "mon-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "mon-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "tue-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "tue-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "wed-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "wed-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "thu-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "thu-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "fri-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "fri-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "mon-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "mon-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "tue-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "tue-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "wed-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "wed-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "thu-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "thu-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "fri-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "fri-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "mon-am-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "mon-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "tue-am-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "tue-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "wed-am-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "wed-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "thu-am-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "thu-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "fri-am-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "fri-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "mon-am-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "mon-pm-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "tue-am-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "tue-pm-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "wed-am-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "wed-pm-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "thu-am-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "thu-pm-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "fri-am-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "fri-pm-secure"
+        }
+      ],
+      "coverage": {
+        "required_positions": 50,
+        "filled_positions": 50,
+        "uncovered_positions": 0
+      },
+      "shortages": [],
+      "status_detail": "main"
+    }
+  },
+  "revised": {
+    "id": "39d509df-30a5-44d4-8b5b-f56690dc720b",
+    "period_id": "582603bf-c69f-4257-aafc-6ebdf0f797ca",
+    "number": 2,
+    "source_version_id": "ccbb846f-07eb-4e94-91b2-9ff268dc8a11",
+    "disruption_id": "2f4a86ec-1217-4b10-ac91-31f6bd2cedc3",
+    "input_revision": 0,
+    "base_approval_revision": 1,
+    "approval_status": "proposal",
+    "created_at": "2026-12-02T15:08:10.115477Z",
+    "approved_at": null,
+    "active": false,
+    "problem": {
+      "workers": [
+        {
+          "id": "cleaner-1",
+          "skills": [
+            "floor"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-2",
+          "skills": [
+            "floor",
+            "washroom"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-3",
+          "skills": [
+            "washroom",
+            "waste"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-4",
+          "skills": [
+            "waste",
+            "windows"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-5",
+          "skills": [
+            "secure",
+            "windows"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        },
+        {
+          "id": "cleaner-6",
+          "skills": [
+            "secure"
+          ],
+          "availability": [
+            {
+              "start": "2026-12-07T08:00:00Z",
+              "end": "2026-12-07T09:00:00Z"
+            },
+            {
+              "start": "2026-12-07T12:00:00Z",
+              "end": "2026-12-07T17:00:00Z"
+            },
+            {
+              "start": "2026-12-08T08:00:00Z",
+              "end": "2026-12-08T17:00:00Z"
+            },
+            {
+              "start": "2026-12-09T08:00:00Z",
+              "end": "2026-12-09T17:00:00Z"
+            },
+            {
+              "start": "2026-12-10T08:00:00Z",
+              "end": "2026-12-10T17:00:00Z"
+            },
+            {
+              "start": "2026-12-11T08:00:00Z",
+              "end": "2026-12-11T17:00:00Z"
+            }
+          ],
+          "max_working_minutes": 1800
+        }
+      ],
+      "shifts": [
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T09:00:00Z",
+          "end": "2026-12-07T12:00:00Z",
+          "id": "mon-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-07T13:00:00Z",
+          "end": "2026-12-07T16:00:00Z",
+          "id": "mon-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T09:00:00Z",
+          "end": "2026-12-08T12:00:00Z",
+          "id": "tue-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-08T13:00:00Z",
+          "end": "2026-12-08T16:00:00Z",
+          "id": "tue-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T09:00:00Z",
+          "end": "2026-12-09T12:00:00Z",
+          "id": "wed-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-09T13:00:00Z",
+          "end": "2026-12-09T16:00:00Z",
+          "id": "wed-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T09:00:00Z",
+          "end": "2026-12-10T12:00:00Z",
+          "id": "thu-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-10T13:00:00Z",
+          "end": "2026-12-10T16:00:00Z",
+          "id": "thu-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T12:00:00Z",
+          "id": "fri-am-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-floor",
+          "required_skills": [
+            "floor"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-washroom",
+          "required_skills": [
+            "washroom"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-waste",
+          "required_skills": [
+            "waste"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-windows",
+          "required_skills": [
+            "windows"
+          ],
+          "required_workers": 1
+        },
+        {
+          "start": "2026-12-11T13:00:00Z",
+          "end": "2026-12-11T16:00:00Z",
+          "id": "fri-pm-secure",
+          "required_skills": [
+            "secure"
+          ],
+          "required_workers": 1
+        }
+      ]
+    },
+    "kind": "recovery",
+    "result": {
+      "status": "optimal",
+      "disrupted_problem": {
+        "workers": [
+          {
+            "id": "cleaner-1",
+            "skills": [
+              "floor"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-07T08:00:00Z",
+                "end": "2026-12-07T17:00:00Z"
+              },
+              {
+                "start": "2026-12-08T08:00:00Z",
+                "end": "2026-12-08T17:00:00Z"
+              },
+              {
+                "start": "2026-12-09T08:00:00Z",
+                "end": "2026-12-09T17:00:00Z"
+              },
+              {
+                "start": "2026-12-10T08:00:00Z",
+                "end": "2026-12-10T17:00:00Z"
+              },
+              {
+                "start": "2026-12-11T08:00:00Z",
+                "end": "2026-12-11T17:00:00Z"
+              }
+            ],
+            "max_working_minutes": 1800
+          },
+          {
+            "id": "cleaner-2",
+            "skills": [
+              "floor",
+              "washroom"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-07T08:00:00Z",
+                "end": "2026-12-07T17:00:00Z"
+              },
+              {
+                "start": "2026-12-08T08:00:00Z",
+                "end": "2026-12-08T17:00:00Z"
+              },
+              {
+                "start": "2026-12-09T08:00:00Z",
+                "end": "2026-12-09T17:00:00Z"
+              },
+              {
+                "start": "2026-12-10T08:00:00Z",
+                "end": "2026-12-10T17:00:00Z"
+              },
+              {
+                "start": "2026-12-11T08:00:00Z",
+                "end": "2026-12-11T17:00:00Z"
+              }
+            ],
+            "max_working_minutes": 1800
+          },
+          {
+            "id": "cleaner-3",
+            "skills": [
+              "washroom",
+              "waste"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-07T08:00:00Z",
+                "end": "2026-12-07T17:00:00Z"
+              },
+              {
+                "start": "2026-12-08T08:00:00Z",
+                "end": "2026-12-08T17:00:00Z"
+              },
+              {
+                "start": "2026-12-09T08:00:00Z",
+                "end": "2026-12-09T17:00:00Z"
+              },
+              {
+                "start": "2026-12-10T08:00:00Z",
+                "end": "2026-12-10T17:00:00Z"
+              },
+              {
+                "start": "2026-12-11T08:00:00Z",
+                "end": "2026-12-11T17:00:00Z"
+              }
+            ],
+            "max_working_minutes": 1800
+          },
+          {
+            "id": "cleaner-4",
+            "skills": [
+              "waste",
+              "windows"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-07T08:00:00Z",
+                "end": "2026-12-07T17:00:00Z"
+              },
+              {
+                "start": "2026-12-08T08:00:00Z",
+                "end": "2026-12-08T17:00:00Z"
+              },
+              {
+                "start": "2026-12-09T08:00:00Z",
+                "end": "2026-12-09T17:00:00Z"
+              },
+              {
+                "start": "2026-12-10T08:00:00Z",
+                "end": "2026-12-10T17:00:00Z"
+              },
+              {
+                "start": "2026-12-11T08:00:00Z",
+                "end": "2026-12-11T17:00:00Z"
+              }
+            ],
+            "max_working_minutes": 1800
+          },
+          {
+            "id": "cleaner-5",
+            "skills": [
+              "secure",
+              "windows"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-07T08:00:00Z",
+                "end": "2026-12-07T17:00:00Z"
+              },
+              {
+                "start": "2026-12-08T08:00:00Z",
+                "end": "2026-12-08T17:00:00Z"
+              },
+              {
+                "start": "2026-12-09T08:00:00Z",
+                "end": "2026-12-09T17:00:00Z"
+              },
+              {
+                "start": "2026-12-10T08:00:00Z",
+                "end": "2026-12-10T17:00:00Z"
+              },
+              {
+                "start": "2026-12-11T08:00:00Z",
+                "end": "2026-12-11T17:00:00Z"
+              }
+            ],
+            "max_working_minutes": 1800
+          },
+          {
+            "id": "cleaner-6",
+            "skills": [
+              "secure"
+            ],
+            "availability": [
+              {
+                "start": "2026-12-07T08:00:00Z",
+                "end": "2026-12-07T09:00:00Z"
+              },
+              {
+                "start": "2026-12-07T12:00:00Z",
+                "end": "2026-12-07T17:00:00Z"
+              },
+              {
+                "start": "2026-12-08T08:00:00Z",
+                "end": "2026-12-08T17:00:00Z"
+              },
+              {
+                "start": "2026-12-09T08:00:00Z",
+                "end": "2026-12-09T17:00:00Z"
+              },
+              {
+                "start": "2026-12-10T08:00:00Z",
+                "end": "2026-12-10T17:00:00Z"
+              },
+              {
+                "start": "2026-12-11T08:00:00Z",
+                "end": "2026-12-11T17:00:00Z"
+              }
+            ],
+            "max_working_minutes": 1800
+          }
+        ],
+        "shifts": [
+          {
+            "start": "2026-12-07T09:00:00Z",
+            "end": "2026-12-07T12:00:00Z",
+            "id": "mon-am-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-07T09:00:00Z",
+            "end": "2026-12-07T12:00:00Z",
+            "id": "mon-am-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-07T09:00:00Z",
+            "end": "2026-12-07T12:00:00Z",
+            "id": "mon-am-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-07T09:00:00Z",
+            "end": "2026-12-07T12:00:00Z",
+            "id": "mon-am-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-07T09:00:00Z",
+            "end": "2026-12-07T12:00:00Z",
+            "id": "mon-am-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-07T13:00:00Z",
+            "end": "2026-12-07T16:00:00Z",
+            "id": "mon-pm-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-07T13:00:00Z",
+            "end": "2026-12-07T16:00:00Z",
+            "id": "mon-pm-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-07T13:00:00Z",
+            "end": "2026-12-07T16:00:00Z",
+            "id": "mon-pm-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-07T13:00:00Z",
+            "end": "2026-12-07T16:00:00Z",
+            "id": "mon-pm-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-07T13:00:00Z",
+            "end": "2026-12-07T16:00:00Z",
+            "id": "mon-pm-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T09:00:00Z",
+            "end": "2026-12-08T12:00:00Z",
+            "id": "tue-am-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T09:00:00Z",
+            "end": "2026-12-08T12:00:00Z",
+            "id": "tue-am-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T09:00:00Z",
+            "end": "2026-12-08T12:00:00Z",
+            "id": "tue-am-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T09:00:00Z",
+            "end": "2026-12-08T12:00:00Z",
+            "id": "tue-am-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T09:00:00Z",
+            "end": "2026-12-08T12:00:00Z",
+            "id": "tue-am-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T13:00:00Z",
+            "end": "2026-12-08T16:00:00Z",
+            "id": "tue-pm-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T13:00:00Z",
+            "end": "2026-12-08T16:00:00Z",
+            "id": "tue-pm-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T13:00:00Z",
+            "end": "2026-12-08T16:00:00Z",
+            "id": "tue-pm-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T13:00:00Z",
+            "end": "2026-12-08T16:00:00Z",
+            "id": "tue-pm-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-08T13:00:00Z",
+            "end": "2026-12-08T16:00:00Z",
+            "id": "tue-pm-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T09:00:00Z",
+            "end": "2026-12-09T12:00:00Z",
+            "id": "wed-am-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T09:00:00Z",
+            "end": "2026-12-09T12:00:00Z",
+            "id": "wed-am-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T09:00:00Z",
+            "end": "2026-12-09T12:00:00Z",
+            "id": "wed-am-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T09:00:00Z",
+            "end": "2026-12-09T12:00:00Z",
+            "id": "wed-am-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T09:00:00Z",
+            "end": "2026-12-09T12:00:00Z",
+            "id": "wed-am-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T13:00:00Z",
+            "end": "2026-12-09T16:00:00Z",
+            "id": "wed-pm-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T13:00:00Z",
+            "end": "2026-12-09T16:00:00Z",
+            "id": "wed-pm-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T13:00:00Z",
+            "end": "2026-12-09T16:00:00Z",
+            "id": "wed-pm-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T13:00:00Z",
+            "end": "2026-12-09T16:00:00Z",
+            "id": "wed-pm-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-09T13:00:00Z",
+            "end": "2026-12-09T16:00:00Z",
+            "id": "wed-pm-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T09:00:00Z",
+            "end": "2026-12-10T12:00:00Z",
+            "id": "thu-am-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T09:00:00Z",
+            "end": "2026-12-10T12:00:00Z",
+            "id": "thu-am-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T09:00:00Z",
+            "end": "2026-12-10T12:00:00Z",
+            "id": "thu-am-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T09:00:00Z",
+            "end": "2026-12-10T12:00:00Z",
+            "id": "thu-am-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T09:00:00Z",
+            "end": "2026-12-10T12:00:00Z",
+            "id": "thu-am-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T13:00:00Z",
+            "end": "2026-12-10T16:00:00Z",
+            "id": "thu-pm-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T13:00:00Z",
+            "end": "2026-12-10T16:00:00Z",
+            "id": "thu-pm-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T13:00:00Z",
+            "end": "2026-12-10T16:00:00Z",
+            "id": "thu-pm-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T13:00:00Z",
+            "end": "2026-12-10T16:00:00Z",
+            "id": "thu-pm-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-10T13:00:00Z",
+            "end": "2026-12-10T16:00:00Z",
+            "id": "thu-pm-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T09:00:00Z",
+            "end": "2026-12-11T12:00:00Z",
+            "id": "fri-am-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T09:00:00Z",
+            "end": "2026-12-11T12:00:00Z",
+            "id": "fri-am-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T09:00:00Z",
+            "end": "2026-12-11T12:00:00Z",
+            "id": "fri-am-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T09:00:00Z",
+            "end": "2026-12-11T12:00:00Z",
+            "id": "fri-am-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T09:00:00Z",
+            "end": "2026-12-11T12:00:00Z",
+            "id": "fri-am-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T13:00:00Z",
+            "end": "2026-12-11T16:00:00Z",
+            "id": "fri-pm-floor",
+            "required_skills": [
+              "floor"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T13:00:00Z",
+            "end": "2026-12-11T16:00:00Z",
+            "id": "fri-pm-washroom",
+            "required_skills": [
+              "washroom"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T13:00:00Z",
+            "end": "2026-12-11T16:00:00Z",
+            "id": "fri-pm-waste",
+            "required_skills": [
+              "waste"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T13:00:00Z",
+            "end": "2026-12-11T16:00:00Z",
+            "id": "fri-pm-windows",
+            "required_skills": [
+              "windows"
+            ],
+            "required_workers": 1
+          },
+          {
+            "start": "2026-12-11T13:00:00Z",
+            "end": "2026-12-11T16:00:00Z",
+            "id": "fri-pm-secure",
+            "required_skills": [
+              "secure"
+            ],
+            "required_workers": 1
+          }
+        ]
+      },
+      "assignments": [
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "mon-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "mon-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "tue-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "tue-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "wed-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "wed-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "thu-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "thu-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "fri-am-floor"
+        },
+        {
+          "worker_id": "cleaner-1",
+          "shift_id": "fri-pm-floor"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "mon-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "mon-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "tue-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "tue-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "wed-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "wed-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "thu-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "thu-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "fri-am-washroom"
+        },
+        {
+          "worker_id": "cleaner-2",
+          "shift_id": "fri-pm-washroom"
+        },
+        {
+          "worker_id": "cleaner-3",
+          "shift_id": "mon-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "mon-am-windows"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "mon-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "tue-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "tue-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "wed-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "wed-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "thu-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "thu-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "fri-am-waste"
+        },
+        {
+          "worker_id": "cleaner-4",
+          "shift_id": "fri-pm-waste"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "mon-am-secure"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "mon-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "tue-am-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "tue-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "wed-am-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "wed-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "thu-am-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "thu-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "fri-am-windows"
+        },
+        {
+          "worker_id": "cleaner-5",
+          "shift_id": "fri-pm-windows"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "mon-pm-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "tue-am-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "tue-pm-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "wed-am-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "wed-pm-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "thu-am-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "thu-pm-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "fri-am-secure"
+        },
+        {
+          "worker_id": "cleaner-6",
+          "shift_id": "fri-pm-secure"
+        }
+      ],
+      "original_coverage": {
+        "required_positions": 50,
+        "filled_positions": 50,
+        "uncovered_positions": 0
+      },
+      "coverage": {
+        "required_positions": 50,
+        "filled_positions": 50,
+        "uncovered_positions": 0
+      },
+      "shortages": [],
+      "changes": {
+        "retained": [
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "fri-am-floor"
+          },
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "fri-pm-floor"
+          },
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "mon-am-floor"
+          },
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "mon-pm-floor"
+          },
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "thu-am-floor"
+          },
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "thu-pm-floor"
+          },
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "tue-am-floor"
+          },
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "tue-pm-floor"
+          },
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "wed-am-floor"
+          },
+          {
+            "worker_id": "cleaner-1",
+            "shift_id": "wed-pm-floor"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "fri-am-washroom"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "fri-pm-washroom"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "mon-am-washroom"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "mon-pm-washroom"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "thu-am-washroom"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "thu-pm-washroom"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "tue-am-washroom"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "tue-pm-washroom"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "wed-am-washroom"
+          },
+          {
+            "worker_id": "cleaner-2",
+            "shift_id": "wed-pm-washroom"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "fri-am-waste"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "fri-pm-waste"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "mon-pm-waste"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "thu-am-waste"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "thu-pm-waste"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "tue-am-waste"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "tue-pm-waste"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "wed-am-waste"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "wed-pm-waste"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "fri-am-windows"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "fri-pm-windows"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "mon-pm-windows"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "thu-am-windows"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "thu-pm-windows"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "tue-am-windows"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "tue-pm-windows"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "wed-am-windows"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "wed-pm-windows"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "fri-am-secure"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "fri-pm-secure"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "mon-pm-secure"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "thu-am-secure"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "thu-pm-secure"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "tue-am-secure"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "tue-pm-secure"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "wed-am-secure"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "wed-pm-secure"
+          }
+        ],
+        "removed": [
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "mon-am-waste"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "mon-am-windows"
+          },
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "mon-am-secure"
+          }
+        ],
+        "added": [
+          {
+            "worker_id": "cleaner-3",
+            "shift_id": "mon-am-waste"
+          },
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "mon-am-windows"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "mon-am-secure"
+          }
+        ],
+        "directly_lost": [
+          {
+            "worker_id": "cleaner-6",
+            "shift_id": "mon-am-secure"
+          }
+        ],
+        "displaced": [
+          {
+            "worker_id": "cleaner-4",
+            "shift_id": "mon-am-waste"
+          },
+          {
+            "worker_id": "cleaner-5",
+            "shift_id": "mon-am-windows"
+          }
+        ],
+        "affected_workers": [
+          "cleaner-3",
+          "cleaner-4",
+          "cleaner-5",
+          "cleaner-6"
+        ],
+        "retention_fraction": 0.94
+      },
+      "coverage_stage": {
+        "status": "optimal",
+        "time_limit_seconds": 4.991874684001232,
+        "solve_duration_seconds": 0.002043909000349231,
+        "solution_valid": true,
+        "filled_positions": 50,
+        "retained_assignments": 37,
+        "detail": "main"
+      },
+      "retention_stage": {
+        "status": "optimal",
+        "time_limit_seconds": 9.97960435999994,
+        "solve_duration_seconds": 0.0026012800008174963,
+        "solution_valid": true,
+        "filled_positions": 50,
+        "retained_assignments": 47,
+        "detail": "main [hint]"
+      },
+      "coverage_proven_optimal": true,
+      "retention_proven_optimal": true,
+      "selected_source": "retention",
+      "time_limit_seconds": 10,
+      "duration_seconds": 0.025098860998696182
+    }
+  },
+  "absent": "cleaner-6",
+  "unexpected_browser_errors": [],
+  "persisted_after_container_recreation": true,
+  "direct_routes_refreshed": true,
+  "source_commit": "2758d55d4f79ae536475324cf7cd7d774055ae67",
+  "database": {
+    "periods": 1,
+    "versions": 2,
+    "approved_versions": 2,
+    "active_versions": 1,
+    "assignments": 100,
+    "migration": "0002"
+  },
+  "clean_tracked_export": true,
+  "runtime": {
+    "backend": {
+      "user": "10001:10001",
+      "healthy": true,
+      "published_ports": {},
+      "read_only": true
+    },
+    "frontend": {
+      "user": "101:101",
+      "healthy": true,
+      "published_ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "37841"
+          }
+        ]
+      },
+      "read_only": true
+    },
+    "postgres": {
+      "user": "",
+      "healthy": true,
+      "published_ports": {},
+      "read_only": false
+    }
+  },
+  "database_content_hashes": {
+    "snapshots": {
+      "ccbb846f-07eb-4e94-91b2-9ff268dc8a11": "14c6a8919273db63d9dffee9f675e7bb",
+      "39d509df-30a5-44d4-8b5b-f56690dc720b": "a0f11f2088001501f87f17c7a9414994"
+    },
+    "assignments": "570a3aeb49bbb2386cf9cc55b34e8bec"
+  },
+  "database_content_unchanged_after_recreation": true,
+  "images": {
+    "backend": "1cd5826f09f6cd56ab4c2d939e3dd8b4c2c22c38b7276e566e6c4528aad22af1",
+    "frontend": "a205df759581b28d4c4db757672e9076fa8e39008fa64ffb85d5e4db67ae7872"
+  }
+}
