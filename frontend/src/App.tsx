@@ -146,22 +146,6 @@ function Shell() {
             ShiftSolver<small>Workforce operations</small>
           </span>
         </Link>
-        <label className="period-selector">
-          Planning period
-          <select
-            aria-label="Planning period"
-            value={periodId ?? ''}
-            disabled={busy || periods.isPending}
-            onChange={(e) => navigate(e.target.value ? `/periods/${e.target.value}/${page}` : '/')}
-          >
-            <option value="">Select a period</option>
-            {periods.data?.map((period) => (
-              <option key={period.id} value={period.id}>
-                {period.name}
-              </option>
-            ))}
-          </select>
-        </label>
         <nav aria-label="Main navigation">
           {navigation.map(({ path, text, Icon }) => (
             <NavLink
@@ -186,7 +170,25 @@ function Shell() {
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <span className="muted">Planning &amp; disruption recovery</span>
+          <label className="period-selector">
+            Planning period
+            <select
+              aria-label="Planning period"
+              value={periodId ?? ''}
+              disabled={busy || periods.isPending}
+              onChange={(e) =>
+                navigate(e.target.value ? `/periods/${e.target.value}/${page}` : '/')
+              }
+            >
+              <option value="">Select a period</option>
+              {periods.data?.map((period) => (
+                <option key={period.id} value={period.id}>
+                  {period.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <div className="row-actions">
             <Badge tone={ready.isError ? 'red' : ready.isPending ? 'slate' : 'green'}>
               {ready.isError ? 'API unavailable' : ready.isPending ? 'Checking API' : 'API ready'}

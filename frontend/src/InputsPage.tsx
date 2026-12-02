@@ -421,13 +421,28 @@ export function InputsPage({ kind }: { kind: 'workers' | 'shifts' }) {
                     <td>
                       {'availability' in item ? (
                         <>
-                          {item.availability.length
-                            ? item.availability.map((range, i) => (
-                                <div className="time-line" key={i}>
-                                  {timestamp(range.start)} — {timestamp(range.end)}
-                                </div>
-                              ))
-                            : 'Unavailable'}
+                          {item.availability.length ? (
+                            <>
+                              <div className="time-line">
+                                {timestamp(item.availability[0].start)} —{' '}
+                                {timestamp(item.availability[0].end)}
+                              </div>
+                              {item.availability.length > 1 && (
+                                <details className="availability-summary">
+                                  <summary>
+                                    {item.availability.length - 1} more availability intervals
+                                  </summary>
+                                  {item.availability.slice(1).map((range, i) => (
+                                    <div className="time-line" key={i}>
+                                      {timestamp(range.start)} — {timestamp(range.end)}
+                                    </div>
+                                  ))}
+                                </details>
+                              )}
+                            </>
+                          ) : (
+                            'Unavailable'
+                          )}
                           <p className="metadata">Limit: {item.max_working_minutes} minutes</p>
                         </>
                       ) : (

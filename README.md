@@ -1,29 +1,24 @@
 # ShiftSolver
 
-A workforce scheduling application for assigning available, qualified workers to shifts and repairing schedules after absences. It uses fictional facilities data to demonstrate scheduling, recovery, proposal review and persistent history.
+Generate workforce schedules and repair them after unexpected absences. Manage workers
+and availability, inspect the weekly calendar, then review and explicitly approve proposals.
+The facilities examples use fictional workers.
 
-## Features
+![Worker-based weekly scheduling calendar](docs/screenshots/schedule.png)
 
-- Worker skills, availability, working-minute limits and shifts with multiple staffing positions.
-- OR-Tools CP-SAT scheduling with explicit shortages and independent result validation.
-- Recovery that maximises coverage, then maximises original assignment retention at that coverage.
-- React input editors, UTC schedules and before/after recovery comparisons.
-- Immutable PostgreSQL schedule versions and explicit approval with stale-revision checks.
+- Qualifications, availability, non-overlap, working-minute limits and multiple staffing positions.
+- OR-Tools CP-SAT scheduling with explicit shortages and independent validation.
+- Recovery prioritises coverage, then retains original assignments at that coverage.
+- Before/after comparison, immutable history and revision-protected approval.
 
-## Demo
+![Recovery changes grouped by affected shift](docs/screenshots/recovery.png)
 
-The recorded reassignment chain keeps 50/50 positions filled and retains 47 assignments:
+Python 3.13, OR-Tools, FastAPI, PostgreSQL, SQLAlchemy/Alembic, React, TypeScript,
+Vite and Tailwind. The packaged frontend uses Nginx with a same-origin API proxy.
 
-![Approved weekly schedule](docs/screenshots/schedule.png)
-![Recovery comparison showing retained, removed and added assignments](docs/screenshots/recovery.png)
+## Run locally
 
-## Tech stack
-
-Python 3.13, OR-Tools, FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL, React, TypeScript, Vite, Tailwind CSS and Nginx.
-
-## Getting started
-
-Requires Python 3, rootless Podman and a Compose provider. Images install locked Python/npm dependencies and build the application; no host Python environment or Node installation is needed for this path.
+Requires Python 3, rootless Podman and Compose. First build downloads locked dependencies.
 
 ```bash
 python3 scripts/configure_local.py
@@ -31,56 +26,48 @@ mkdir -p .cache
 (umask 077; podman system service --time=0 "unix://$PWD/.cache/podman.sock")
 ```
 
-Keep that terminal open. From the repository in another terminal:
+Keep that terminal open. In another terminal, from this repository:
 
 ```bash
 export DOCKER_HOST="unix://$PWD/.cache/podman.sock"
 podman compose up --build -d --wait
-# Open http://127.0.0.1:8080; API docs: /api/docs
+# http://127.0.0.1:8080 · API docs: /api/docs
 ```
 
-Configuration creates private local credentials and refuses to overwrite `.env`. Existing users should preserve their credentials and add `CONTAINER_DATABASE_URL` with internal host `postgres` if absent; see [.env.example](.env.example). Keep the existing Compose project name and database volume. `podman compose down` stops the app and preserves data; stop the private socket with Ctrl+C afterwards. Startup does not insert demo records.
+Existing users should preserve `.env`, credentials and the database volume; the helper
+refuses overwrite. [Development setup](docs/development.md) covers configuration,
+source installation and CLI use. `podman compose down` retains the database.
 
-For Python 3.13/Node 24 source installation, native startup and configuration, see [development setup](docs/development.md).
+## Try recovery
 
-## Usage
+1. **New period → Fictional facilities · reassignment chain**. Inspect workers and shifts.
+2. Generate a schedule and explicitly approve it. The example fills 50 positions.
+3. Inspect Monday morning's spare worker. If the spare is cleaner 4–6, report cleaner 1
+   absent on 7 December 2026, 09:00–12:00 UTC; otherwise report cleaner 6 absent.
+4. Compare the recovery proposal with its source. Approve it, then inspect both in History.
 
-1. Create a **Fictional facilities · reassignment chain** period and inspect workers/shifts.
-2. Generate a schedule, review its coverage/status, then confirm approval.
-3. Inspect Monday morning's spare worker. If the spare is cleaner 4–6, report cleaner 1 absent on 7 December 2026, 09:00–12:00 UTC; otherwise report cleaner 6 absent for that interval.
-4. Generate recovery and compare assignments. The original stays active until the revised proposal is explicitly approved. Inspect both versions in **History**.
+Proposals never replace approved schedules automatically. All times are UTC. Both
+recovery stages share one time budget; feasible results need not be optimal.
 
-A feasible result does not prove maximum coverage. Coverage and retention have separate proof flags, and retention proof is conditional on the achieved coverage. Both recovery stages share one time budget; shortages are allowed.
+## Verify
 
-The engine also works without a database:
-
-```bash
-.venv/bin/shift-solver recover --request examples/recovery/reassignment_chain.json
-```
-
-## Testing
-
-After native dependency setup:
+After [native setup](docs/development.md):
 
 ```bash
-.venv/bin/python -m pytest
 .venv/bin/python scripts/test_postgres.py
-(cd frontend && npm run format:check && npm run typecheck && npm run lint && npm test && npm run build)
+(cd frontend && npm run typecheck && npm run lint && npm test && npm run build)
 SHIFT_SOLVER_BROWSER_EVIDENCE_DIR="$PWD/.cache/browser-evidence" .venv/bin/python scripts/test_frontend.py
 ```
 
-PostgreSQL and browser runners create disposable infrastructure. [Verification notes](docs/verification.md) distinguish recorded local results from remote CI; [development commands](docs/development.md) include packaging and container checks.
+The runners use disposable databases. [Verification notes](docs/verification.md) and
+[architecture](docs/architecture.md) describe the checks and approval guarantees.
 
-## Results
+Across **30 synthetic 30-worker/100-shift comparisons**, with equal coverage and
+five-second budgets, mean retention was **92.72% for recovery versus 32.69% for fresh
+CP-SAT**. [Evidence, checksums and reproduction](docs/benchmarks/README.md) retain all
+111 completed comparisons, including negative results. At 100/300, recovery lost
+coverage to greedy in 22/30 cases; stress recovery was blocked by execution limits.
 
-| Recorded synthetic workload | Mean assignment retention at equal coverage |
-| --- | --- |
-| 30 workers / 100 shifts; 30 comparisons; five-second budgets | Recovery 92.72%; fresh CP-SAT 32.69% |
-
-The standard benchmark covers 90 comparisons across five seeds per size. Recovery took more computation at small/medium sizes. See [methodology, raw results and checksums](docs/benchmarks/README.md).
-
-## Limitations
-
-At 100 workers/300 shifts, recovery lost coverage to greedy in 22/30 cases and fresh CP-SAT returned unknown in 28/30. Both 250/1,000 original-generation attempts exceeded their 20-second process limit; no stress recovery comparisons ran. Time-limited feasible results may be suboptimal, and model construction/validation can exceed soft solve budgets.
-
-This is a local, unauthenticated application with synchronous solver requests. API defaults cap inputs at 50 workers/100 shifts. There is no fairness objective, payroll or legal-compliance checking. Use fictional data and keep the service local. [Design notes](docs/architecture.md) explain constraints and approval. Code is [MIT-licensed](LICENSE).
+This is an unauthenticated local demonstration, with synchronous bounded solves.
+Large instances may return unknown or suboptimal results. No fairness, payroll or
+employment-law compliance claims. Keep the service local. [MIT licence](LICENSE).

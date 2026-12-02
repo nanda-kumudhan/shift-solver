@@ -9,7 +9,7 @@ import { makeQueryClient } from './queries'
 import { period, initial, source, recovered, problem } from './test/fixtures'
 import { AppRoutes } from './App'
 import { WorkerEditor, ShiftEditor } from './InputsPage'
-import { ApprovalDialog, AssignmentTable, RecoveryReview } from './SchedulePage'
+import { ApprovalDialog, AssignmentTable, RecoveryReview, WeekSchedule } from './SchedulePage'
 import { CoverageSummary, Empty, Loading, SolverBadge } from './ui'
 
 function show(children: ReactNode, path = '/') {
@@ -108,6 +108,7 @@ it('does not override stale approvals', async () => {
 })
 it('shows source snapshot and explicit assignment change labels', async () => {
   show(<RecoveryReview version={recovered} source={source} />)
+  await userEvent.click(screen.getByText('Detailed assignment changes', { exact: true }))
   const changes = screen.getByRole('table', { name: 'Assignment changes' })
   expect(within(changes).getByText('Removed')).toBeInTheDocument()
   expect(within(changes).getByText('Added')).toBeInTheDocument()
@@ -150,4 +151,91 @@ it('history exposes creation time, approval state and snapshot links', async () 
     'href',
     `/periods/${period.id}/schedule?version=${source.id}`,
   )
+})
+
+it('uses worker rows rather than mostly empty shift rows', () => {
+  show(<WeekSchedule version={initial} />)
+  const calendar = screen.getByRole('table', { name: /Weekly schedule/ })
+  const worker = within(calendar).getByRole('row', { name: /worker-a/ })
+  expect(within(worker).getByText('morning')).toBeInTheDocument()
+  expect(within(worker).queryByText('afternoon')).not.toBeInTheDocument()
+  expect(within(calendar).getAllByRole('row')).toHaveLength(4)
+})
+it('keeps multi-worker overnight assignments visible on both UTC days', () => {
+  const night = {
+    ...problem.shifts[0],
+    id: 'overnight',
+    start: '2026-12-07T23:00:00Z',
+    end: '2026-12-08T02:00:00Z',
+    required_workers: 2,
+  }
+  show(
+    <WeekSchedule
+      version={{
+        ...initial,
+        problem: {
+          ...problem,
+          workers: problem.workers.map((w) => ({
+            ...w,
+            availability: [{ start: '2026-12-07T00:00:00Z', end: '2026-12-09T00:00:00Z' }],
+          })),
+          shifts: [night],
+        },
+        result: {
+          ...initial.result,
+          assignments: ['worker-a', 'worker-b'].map((worker_id) => ({
+            worker_id,
+            shift_id: 'overnight',
+          })),
+        },
+      }}
+    />,
+  )
+  expect(screen.getAllByText('23:00–24:00')).toHaveLength(2)
+  expect(screen.getAllByText('00:00–02:00')).toHaveLength(2)
+  expect(screen.getAllByText('Continues next day')).toHaveLength(2)
+  expect(screen.getAllByText('Continues from previous day')).toHaveLength(2)
+})
+it('keeps uncovered shifts in a dedicated staffing row', () => {
+  show(
+    <WeekSchedule
+      version={{
+        ...initial,
+        result: {
+          ...initial.result,
+          status: 'feasible',
+          assignments: [],
+          coverage: { required_positions: 2, filled_positions: 0, uncovered_positions: 2 },
+          shortages: problem.shifts.map((s) => ({ shift_id: s.id, uncovered_positions: 1 })),
+        },
+      }}
+    />,
+  )
+  const shortages = screen.getByRole('row', { name: /Unfilled positions/ })
+  expect(within(shortages).getByText('morning')).toBeInTheDocument()
+  expect(within(shortages).getByText('afternoon')).toBeInTheDocument()
+  expect(within(shortages).getAllByText('1 unfilled / 1 required')).toHaveLength(2)
+})
+it('compares actual source and recovered workers for each changed shift', () => {
+  show(<RecoveryReview version={recovered} source={source} />)
+  const comparison = screen.getByRole('table', { name: 'Before and after by shift' })
+  expect(
+    within(comparison).getByRole('columnheader', { name: 'Before · version 1' }),
+  ).toBeInTheDocument()
+  expect(
+    within(comparison).getByRole('columnheader', { name: 'After · version 2' }),
+  ).toBeInTheDocument()
+  expect(within(comparison).getByText('worker-a')).toBeInTheDocument()
+  expect(within(comparison).getByText('worker-b')).toBeInTheDocument()
+  expect(within(comparison).getByText('Removed')).toBeInTheDocument()
+  expect(within(comparison).getByText('Added')).toBeInTheDocument()
+})
+
+it('navigates weeks without truncating or carrying assignments into an empty week', async () => {
+  show(<WeekSchedule version={initial} />)
+  await userEvent.click(screen.getByRole('button', { name: 'Next week' }))
+  expect(screen.getByText('No shifts overlap this week.')).toBeInTheDocument()
+  expect(screen.queryByRole('table')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Previous week' }))
+  expect(screen.getByRole('table', { name: /Weekly schedule/ })).toBeInTheDocument()
 })

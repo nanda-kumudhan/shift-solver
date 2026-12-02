@@ -7,6 +7,7 @@ import {
   type Assignment,
   type Disruption,
   type Period,
+  type Shift,
   type RecoveryVersion,
   type Version,
 } from './api/client'
@@ -60,16 +61,42 @@ export function AssignmentTable({ version }: { version: Version }) {
   )
 }
 
+function DutyBlock({ shift, day, shortage = 0 }: { shift: Shift; day: number; shortage?: number }) {
+  const part = segment(shift, day)
+  if (!part) return null
+  return (
+    <div className={`shift-block ${shortage ? 'short' : ''}`}>
+      {part.before && <span className="continuation">Continues from previous day</span>}
+      <strong>{part.label}</strong>
+      <span className="shift-name">{shift.id}</span>
+      <span className="block-skills">
+        {shift.required_skills.join(', ') || 'No required skills'}
+      </span>
+      {shortage > 0 && (
+        <span className="shortage">
+          {shortage} unfilled / {shift.required_workers} required
+        </span>
+      )}
+      {part.after && <span className="continuation">Continues next day</span>}
+    </div>
+  )
+}
+
 export function WeekSchedule({ version }: { version: Version }) {
   const first = version.problem.shifts.map((s) => s.start).sort()[0] ?? new Date().toISOString()
   const [week, setWeek] = useState(() => weekStart(first))
   const days = Array.from({ length: 7 }, (_, i) => week + i * DAY)
-  const shifts = version.problem.shifts.filter(
-    (s) => Date.parse(s.start) < week + 7 * DAY && Date.parse(s.end) > week,
+  const shifts = version.problem.shifts
+    .filter((s) => Date.parse(s.start) < week + 7 * DAY && Date.parse(s.end) > week)
+    .sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id))
+  const shortages = new Map(
+    version.result.shortages?.map((s) => [s.shift_id, s.uncovered_positions]),
   )
+  const unfilled = shifts.filter((s) => shortages.has(s.id))
+  if (version.result.assignments === null) return <Empty>No feasible schedule to display.</Empty>
   return (
     <>
-      <div className="section-heading">
+      <div className="section-heading calendar-toolbar">
         <div className="row-actions">
           <button
             className="icon-button"
@@ -79,8 +106,18 @@ export function WeekSchedule({ version }: { version: Version }) {
             <ChevronLeft size={18} />
           </button>
           <strong>
-            {new Date(week).toISOString().slice(0, 10)} —{' '}
-            {new Date(week + 6 * DAY).toISOString().slice(0, 10)} · UTC
+            {new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'UTC',
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            }).format(week)}{' '}
+            —{' '}
+            {new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'UTC',
+              day: 'numeric',
+              month: 'short',
+            }).format(week + 6 * DAY)}
           </strong>
           <button
             className="icon-button"
@@ -90,78 +127,100 @@ export function WeekSchedule({ version }: { version: Version }) {
             <ChevronRight size={18} />
           </button>
         </div>
+        <span className="metadata">UTC · worker rows · {shifts.length} shifts this week</span>
       </div>
       {!shifts.length ? (
         <Empty>No shifts overlap this week.</Empty>
       ) : (
-        <div className="table-wrap">
+        <div
+          className="table-wrap calendar-scroll"
+          role="region"
+          aria-label="Weekly schedule"
+          tabIndex={0}
+        >
           <table className="weekly">
             <caption className="sr-only">
               Weekly schedule, UTC. Continuing shifts are labelled across days.
             </caption>
             <thead>
               <tr>
-                <th>Shift / staffing</th>
+                <th>Worker / skills</th>
                 {days.map((day) => (
-                  <th key={day}>
-                    {new Intl.DateTimeFormat('en-GB', {
-                      timeZone: 'UTC',
-                      weekday: 'short',
-                      day: 'numeric',
-                      month: 'short',
-                    }).format(day)}
+                  <th
+                    key={day}
+                    className={
+                      new Date(day).getUTCDay() === 0 || new Date(day).getUTCDay() === 6
+                        ? 'weekend'
+                        : ''
+                    }
+                  >
+                    <span>
+                      {new Intl.DateTimeFormat('en-GB', {
+                        timeZone: 'UTC',
+                        weekday: 'short',
+                      }).format(day)}
+                    </span>
+                    <strong>{new Date(day).getUTCDate()}</strong>
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {shifts.map((shift) => {
-                const assigned =
-                  version.result.assignments?.filter((a) => a.shift_id === shift.id) ?? []
-                const shortage =
-                  version.result.shortages?.find((s) => s.shift_id === shift.id)
-                    ?.uncovered_positions ?? 0
+              {version.problem.workers.map((worker) => {
+                const duties = new Set(
+                  version.result
+                    .assignments!.filter((a) => a.worker_id === worker.id)
+                    .map((a) => a.shift_id),
+                )
+                const assigned = shifts.filter((s) => duties.has(s.id))
                 return (
-                  <tr key={shift.id}>
+                  <tr key={worker.id}>
                     <th scope="row">
-                      {shift.id}
-                      <p className="metadata">
-                        {shift.required_skills.join(', ') || 'No required skills'}
-                      </p>
-                      <p className="metadata">
-                        {assigned.length}/{shift.required_workers} staffed
-                      </p>
-                      <p className="metadata">
-                        {timestamp(shift.start)} — {timestamp(shift.end)}
-                      </p>
+                      <span className="worker-label">{worker.id}</span>
+                      <p className="metadata">{worker.skills.join(', ') || 'No recorded skills'}</p>
                     </th>
-                    {days.map((day) => {
-                      const part = segment(shift, day)
-                      return (
-                        <td key={day}>
-                          {part && (
-                            <div className={`shift-block ${shortage ? 'short' : ''}`}>
-                              {part.before && (
-                                <span className="continuation">Continues from previous day</span>
-                              )}
-                              <strong>{part.label}</strong>
-                              {assigned.map((a) => (
-                                <span key={a.worker_id}>{a.worker_id}</span>
-                              ))}
-                              {shortage > 0 && (
-                                <span className="shortage">{shortage} unfilled</span>
-                              )}
-                              {part.after && (
-                                <span className="continuation">Continues next day</span>
-                              )}
-                            </div>
-                          )}
-                        </td>
-                      )
-                    })}
+                    {days.map((day) => (
+                      <td
+                        key={day}
+                        className={
+                          new Date(day).getUTCDay() === 0 || new Date(day).getUTCDay() === 6
+                            ? 'weekend'
+                            : ''
+                        }
+                      >
+                        {assigned.some((s) => segment(s, day)) ? (
+                          assigned.map((shift) => (
+                            <DutyBlock key={shift.id} shift={shift} day={day} />
+                          ))
+                        ) : (
+                          <span className="off-duty" aria-label="No assignment">
+                            —
+                          </span>
+                        )}
+                      </td>
+                    ))}
                   </tr>
                 )
               })}
+              {unfilled.length > 0 && (
+                <tr className="unfilled-row">
+                  <th scope="row">
+                    Unfilled positions<p className="metadata">Staffing still required</p>
+                  </th>
+                  {days.map((day) => (
+                    <td key={day}>
+                      {unfilled.map((shift) => (
+                        <DutyBlock
+                          key={shift.id}
+                          shift={shift}
+                          day={day}
+                          shortage={shortages.get(shift.id)}
+                        />
+                      ))}
+                    </td>
+                  ))}
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -197,8 +256,10 @@ export function RecoveryReview({ version, source }: { version: RecoveryVersion; 
         }))
       : []),
   ]
+  const changedShifts = [...new Set([...changes.removed, ...changes.added].map((a) => a.shift_id))]
+  const retained = new Set(changes.retained.map(key))
   return (
-    <section className="panel">
+    <section className="panel recovery-panel">
       <div className="section-heading">
         <h2>Recovery comparison</h2>
         <span>Source version {source.number} · immutable snapshot</span>
@@ -266,57 +327,122 @@ export function RecoveryReview({ version, source }: { version: RecoveryVersion; 
           Include retained assignments
         </label>
       </div>
-      {rows.length ? (
-        <div className="table-wrap">
+      {changedShifts.length > 0 && (
+        <div className="table-wrap change-overview">
           <table>
-            <caption className="sr-only">Assignment changes</caption>
+            <caption className="sr-only">Before and after by shift</caption>
             <thead>
               <tr>
-                <th>Change</th>
-                <th>Worker</th>
-                <th>Shift</th>
-                <th>UTC interval</th>
-                <th>Reason</th>
+                <th>Affected shift · UTC</th>
+                <th>Before · version {source.number}</th>
+                <th>After · version {version.number}</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ a, status, problem, reason }) => {
-                const shift = problem.shifts.find((s) => s.id === a.shift_id)
+              {changedShifts.map((id) => {
+                const shift =
+                  source.problem.shifts.find((s) => s.id === id) ??
+                  version.problem.shifts.find((s) => s.id === id)!
                 return (
-                  <tr
-                    key={status + key(a)}
-                    className={
-                      status === 'Added'
-                        ? 'change-added'
-                        : status === 'Removed'
-                          ? 'change-removed'
-                          : ''
-                    }
-                  >
-                    <td>
-                      <Badge
-                        tone={status === 'Added' ? 'green' : status === 'Removed' ? 'red' : 'slate'}
-                      >
-                        {status}
-                      </Badge>
-                    </td>
-                    <th scope="row">{a.worker_id}</th>
-                    <td>{a.shift_id}</td>
-                    <td>
-                      {shift
-                        ? `${timestamp(shift.start)} — ${timestamp(shift.end)}`
-                        : 'Unknown shift'}
-                    </td>
-                    <td>{reason}</td>
+                  <tr key={id}>
+                    <th scope="row">
+                      {id}
+                      <p className="metadata">
+                        {timestamp(shift.start)} — {timestamp(shift.end)}
+                      </p>
+                    </th>
+                    {[source, version].map((snapshot, index) => (
+                      <td key={index}>
+                        {snapshot.result.assignments
+                          ?.filter((a) => a.shift_id === id)
+                          .map((a) => (
+                            <div
+                              key={a.worker_id}
+                              className={`assignment-change ${retained.has(key(a)) ? 'retained' : index === 0 ? 'removed' : 'added'}`}
+                            >
+                              <span aria-hidden="true">
+                                {retained.has(key(a)) ? '=' : index === 0 ? '−' : '+'}
+                              </span>
+                              <strong>{a.worker_id}</strong>
+                              <small>
+                                {retained.has(key(a))
+                                  ? 'Retained'
+                                  : index === 0
+                                    ? 'Removed'
+                                    : 'Added'}
+                              </small>
+                            </div>
+                          ))}
+                        <p className="metadata">
+                          {snapshot.result.assignments?.filter((a) => a.shift_id === id).length ??
+                            0}{' '}
+                          / {shift.required_workers} filled
+                        </p>
+                      </td>
+                    ))}
                   </tr>
                 )
               })}
             </tbody>
           </table>
         </div>
-      ) : (
-        <Empty>No changed assignments.</Empty>
       )}
+      <details className="change-details" open={showRetained}>
+        <summary>Detailed assignment changes</summary>
+        {rows.length ? (
+          <div className="table-wrap">
+            <table>
+              <caption className="sr-only">Assignment changes</caption>
+              <thead>
+                <tr>
+                  <th>Change</th>
+                  <th>Worker</th>
+                  <th>Shift</th>
+                  <th>UTC interval</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(({ a, status, problem, reason }) => {
+                  const shift = problem.shifts.find((s) => s.id === a.shift_id)
+                  return (
+                    <tr
+                      key={status + key(a)}
+                      className={
+                        status === 'Added'
+                          ? 'change-added'
+                          : status === 'Removed'
+                            ? 'change-removed'
+                            : ''
+                      }
+                    >
+                      <td>
+                        <Badge
+                          tone={
+                            status === 'Added' ? 'green' : status === 'Removed' ? 'red' : 'slate'
+                          }
+                        >
+                          {status}
+                        </Badge>
+                      </td>
+                      <th scope="row">{a.worker_id}</th>
+                      <td>{a.shift_id}</td>
+                      <td>
+                        {shift
+                          ? `${timestamp(shift.start)} — ${timestamp(shift.end)}`
+                          : 'Unknown shift'}
+                      </td>
+                      <td>{reason}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <Empty>No changed assignments.</Empty>
+        )}
+      </details>
       <details className="panel-body">
         <summary>Original assignments · source version {source.number}</summary>
         <AssignmentTable version={source} />
@@ -737,7 +863,7 @@ export function SchedulePage() {
           </button>
         </div>
       </header>
-      <section className="panel">
+      <section className="panel version-panel">
         <div className="section-heading">
           <label className="version-select">
             Viewing
@@ -758,7 +884,7 @@ export function SchedulePage() {
         </div>
         {version ? (
           <>
-            <div className="panel-body">
+            <div className="panel-body version-summary">
               <div className="row-actions">
                 <h2>Version {version.number}</h2>
                 <Badge tone={version.active ? 'green' : 'slate'}>
@@ -770,11 +896,14 @@ export function SchedulePage() {
                 </Badge>
                 <SolverBadge status={version.result.status} />
               </div>
-              <p className="version-id">{version.id}</p>
-              <p className="muted">
-                Created {timestamp(version.created_at)} · snapshot input revision{' '}
-                {version.input_revision}
-              </p>
+              <details className="version-audit">
+                <summary>Version details</summary>
+                <p className="version-id">{version.id}</p>
+                <p className="muted">
+                  Created {timestamp(version.created_at)} · snapshot input revision{' '}
+                  {version.input_revision}
+                </p>
+              </details>
               {version.result.coverage && <CoverageSummary coverage={version.result.coverage} />}
               {version.kind === 'initial' && (
                 <p className="muted">

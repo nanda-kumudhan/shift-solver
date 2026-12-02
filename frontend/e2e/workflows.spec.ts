@@ -112,6 +112,11 @@ async function screenshot(page: Page, name: string) {
       .locator('section')
       .filter({ has: page.getByRole('heading', { name: 'Recovery comparison' }) })
       .screenshot({ path: resolve(screenshots, name + '.png') })
+  } else if (name === 'schedule') {
+    const viewport = page.viewportSize()!
+    await page.setViewportSize({ width: 1440, height: 1400 })
+    await page.screenshot({ path: resolve(screenshots, name + '.png') })
+    await page.setViewportSize(viewport)
   } else {
     await page.screenshot({
       path: resolve(screenshots, name + '.png'),
@@ -240,6 +245,9 @@ test('facilities chain preserves coverage with several reassignments and renders
   const original = await generate(page)
   expect(original.result.coverage?.filled_positions).toBe(50)
   await approve(page)
+  const calendar = page.getByRole('region', { name: 'Weekly schedule', exact: true })
+  await expect(calendar.getByRole('row')).toHaveCount(7)
+  await expect(calendar.getByRole('row', { name: /cleaner-1/ })).toContainText('mon-am-floor')
   await screenshot(page, 'schedule')
   const occupied = new Set(
     original.result
@@ -273,6 +281,16 @@ test('facilities chain preserves coverage with several reassignments and renders
   await page.getByRole('link', { name: 'Schedule', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Schedule', exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  const mobileCalendar = page.getByRole('region', { name: 'Weekly schedule', exact: true })
+  const worker = mobileCalendar.getByRole('rowheader', { name: /cleaner-1/ })
+  const x = (await worker.boundingBox())!.x
+  await mobileCalendar.evaluate((element) => {
+    element.scrollLeft = element.scrollWidth
+  })
+  expect((await worker.boundingBox())!.x).toBeCloseTo(x, 0)
+  await mobileCalendar.evaluate((element) => {
+    element.scrollLeft = 0
+  })
   await screenshot(page, 'mobile')
   await page.reload()
   await expect(page.getByText('Active approved schedule', { exact: true })).toBeVisible()

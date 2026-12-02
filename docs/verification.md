@@ -43,7 +43,7 @@ The earlier source-stack suite used disposable PostgreSQL, migrations, Uvicorn, 
 
 Both optimisation stages were optimal for these small recovered schedules. They are functional demonstrations, not workload benchmarks. The zero-budget initial result was unknown with null assignments/coverage and no approval action. Snapshots were captured while still proposals; tests separately verified approved pointers and unchanged historical inputs after current inputs were edited.
 
-[Raw browser responses](ss005-browser-results.json) preserve complete original/revised assignments, proof flags and durations. Genuine screenshots remain under `screenshots/`: [schedule](screenshots/schedule.png), [recovery](screenshots/recovery.png), [overview](screenshots/overview.png), [workers](screenshots/workers.png), [history](screenshots/history.png), [mobile](screenshots/mobile.png). Desktop captures used 1440×1000; mobile used 390×844.
+[Raw browser responses](ss005-browser-results.json) preserve complete original/revised assignments, proof flags and durations. Current interface screenshots are [schedule](screenshots/schedule.png), [recovery](screenshots/recovery.png) and [mobile](screenshots/mobile.png), refreshed after the presentation changes. The original response evidence remains unchanged. Desktop calendar captures use 1440×1400; mobile uses 390×844.
 
 In the recorded chain, cleaner 6 was absent on Monday 09:00–12:00 UTC. Waste moved from cleaner 4 to 3, windows from 5 to 4 and secure from 6 to 5; the other 47 assignments stayed unchanged. The qualified-shortage case lost ten secure-area assignments and added none.
 
