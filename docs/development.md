@@ -70,12 +70,15 @@ development database. The ordinary browser runner launches PostgreSQL/Uvicorn/Vi
 its negative test deliberately stops only its owned API. Container verification
 builds an archive of **committed HEAD**, creates a unique Compose project, runs the
 production browser workflow, recreates containers, checks SQL and removes only
-that project's volume. Commit release changes before invoking it. Logs and raw
-release evidence remain ignored under `.cache/`.
+that project's volume. Commit release changes before invoking it. The runner prints
+recent Compose output on failure. Logs and raw release evidence remain ignored
+under `.cache/`.
 
-CI uses the same commands, plus Playwright's `--with-deps` on its ephemeral Ubuntu
-runner. The stress benchmark is not part of normal CI. Local dependency checks
-and audit tools are useful checks, not comprehensive application security testing.
+CI runs `python3 scripts/test_containers.py --engine docker` with the Ubuntu runner's
+Docker Compose plugin. The local release command defaults to rootless Podman.
+CI also runs Playwright's `--with-deps`. The stress benchmark is outside normal CI.
+Local dependency checks and audit tools are useful checks, not comprehensive
+application security testing.
 
 ## Standalone engine and benchmarks
 

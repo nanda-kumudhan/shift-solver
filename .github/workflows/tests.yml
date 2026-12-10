@@ -57,6 +57,7 @@ jobs:
         run: |
           npm ci
           PLAYWRIGHT_BROWSERS_PATH=../.cache/playwright npx playwright install --with-deps chromium
-      - run: |
-          SHIFT_SOLVER_BROWSER_EVIDENCE_DIR="$PWD/.cache/browser-evidence" uv run --frozen --extra dev python scripts/test_frontend.py
-          python3 scripts/test_containers.py
+      - name: Test browser workflows
+        run: SHIFT_SOLVER_BROWSER_EVIDENCE_DIR="$PWD/.cache/browser-evidence" uv run --frozen --extra dev python scripts/test_frontend.py
+      - name: Verify release containers
+        run: python3 scripts/test_containers.py --engine docker

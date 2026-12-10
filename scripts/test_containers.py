@@ -1,11 +1,14 @@
-"""Verify a tracked-file export with disposable rootless Compose resources and real browsers."""
+"""Verify a tracked-file export with disposable Compose resources and real browsers."""
 
+from argparse import ArgumentParser
+from collections import deque
 import json
 import os
 from pathlib import Path
 import secrets
 import socket
 import subprocess
+import sys
 import tarfile
 from tempfile import TemporaryDirectory
 import time
@@ -13,18 +16,21 @@ from urllib.request import urlopen
 from uuid import uuid4
 
 
-def main() -> None:
+def main(engine: str) -> None:
     root = Path(__file__).resolve().parents[1]
     cache = root / ".cache"
     cache.mkdir(exist_ok=True)
     node = root / ".tools/node/bin"
     if not (node / "node").is_file():
         raise RuntimeError("run python3 scripts/setup_node.py and npm ci in frontend first")
-    if subprocess.check_output(["podman", "info", "--format", "{{.Host.Security.Rootless}}"], text=True).strip() != "true":
+    if engine == "podman" and subprocess.check_output(
+        [engine, "info", "--format", "{{.Host.Security.Rootless}}"], text=True
+    ).strip() != "true":
         raise RuntimeError("rootless Podman is required")
     project = "ss007-" + uuid4().hex[:12]
     evidence = cache / "ss007-container-results.json"
-    with TemporaryDirectory(prefix="release-", dir=cache) as directory, (cache / "ss007-containers.log").open("w") as log:
+    log_path = cache / "ss007-containers.log"
+    with TemporaryDirectory(prefix="release-", dir=cache) as directory, log_path.open("w") as log:
         work = Path(directory)
         export = work / "source"
         export.mkdir()
@@ -44,30 +50,34 @@ def main() -> None:
                           + f"\nWEB_PORT={port}\nIMAGE_TAG={project}\n")
         config.chmod(0o600)
         endpoint = work / "podman.sock"
-        # The private socket is owned by this process and is never mounted into application containers.
-        previous_umask = os.umask(0o077)
-        try:
-            service = subprocess.Popen(["podman", "system", "service", "--time=0", "unix://" + str(endpoint)], stdout=log, stderr=log)
-        finally:
-            os.umask(previous_umask)
-        env = {**os.environ, "DOCKER_HOST": "unix://" + str(endpoint),
+        env = {**os.environ,
                "PATH": str(node) + os.pathsep + os.environ.get("PATH", ""),
                "PLAYWRIGHT_BROWSERS_PATH": str(cache / "playwright"),
                "SHIFT_SOLVER_WEB_URL": f"http://127.0.0.1:{port}",
                "SHIFT_SOLVER_RELEASE_EVIDENCE": str(evidence)}
-        compose = ["podman", "compose", "--project-name", project, "--env-file", str(config), "-f", str(export / "compose.yaml")]
+        compose = [engine, "compose", "--project-name", project, "--env-file", str(config), "-f", str(export / "compose.yaml")]
 
-        def run(args, **kwargs):
-            return subprocess.run(args, cwd=export, env=env, check=True, stdout=log, stderr=log, timeout=600, **kwargs)
+        def run(args: list[str], timeout: int = 600) -> None:
+            subprocess.run(args, cwd=export, env=env, check=True, stdout=log, stderr=log, timeout=timeout)
 
+        service = None
         started = False
         try:
-            deadline = time.monotonic() + 15
-            while not endpoint.exists():
-                if service.poll() is not None or time.monotonic() >= deadline:
-                    raise RuntimeError("private Podman socket did not start")
-                time.sleep(.1)
-            print(f"building clean tracked export {commit[:12]}", flush=True)
+            if engine == "podman":
+                # This socket is private to the test and is never mounted into application containers.
+                env["DOCKER_HOST"] = "unix://" + str(endpoint)
+                previous_umask = os.umask(0o077)
+                try:
+                    service = subprocess.Popen([engine, "system", "service", "--time=0", env["DOCKER_HOST"]], stdout=log, stderr=log)
+                finally:
+                    os.umask(previous_umask)
+                deadline = time.monotonic() + 15
+                while not endpoint.exists():
+                    if service.poll() is not None or time.monotonic() >= deadline:
+                        raise RuntimeError("private Podman socket did not start")
+                    time.sleep(.1)
+            print(f"building clean tracked export {commit[:12]} with {engine} compose", flush=True)
+            run(compose + ["version"], timeout=15)
             run(compose + ["config", "--quiet"])
             run(compose + ["build"])
             started = True
@@ -81,7 +91,7 @@ def main() -> None:
             runtime = {}
             for name in ("backend", "frontend", "postgres"):
                 container_id = subprocess.check_output(compose + ["ps", "-q", name], cwd=export, env=env, text=True).strip()
-                record = json.loads(subprocess.check_output(["podman", "inspect", container_id], text=True))[0]
+                record = json.loads(subprocess.check_output([engine, "inspect", container_id], text=True))[0]
                 assert record["State"]["Health"]["Status"] == "healthy"
                 if name != "postgres":
                     assert record["Config"]["User"] in ("10001:10001", "101:101")
@@ -112,21 +122,40 @@ def main() -> None:
             state = json.loads(evidence.read_text())
             state.update(source_commit=commit, database=json.loads(records), clean_tracked_export=True,
                          runtime=runtime, database_content_hashes=before_restart, database_content_unchanged_after_recreation=True,
-                         images={name: json.loads(subprocess.check_output(["podman", "image", "inspect", f"localhost/shift-solver-{name}:{project}"], text=True))[0]["Id"] for name in ("backend", "frontend")})
+                         images={name: json.loads(subprocess.check_output([engine, "image", "inspect", f"localhost/shift-solver-{name}:{project}"], text=True))[0]["Id"] for name in ("backend", "frontend")})
             assert state["database"] == {"periods": 1, "versions": 2, "approved_versions": 2, "active_versions": 1, "assignments": 100, "migration": "0002"}
             evidence.write_text(json.dumps(state, indent=2) + "\n")
-            run(compose + ["logs", "--no-color"])
-            print("verified clean images, browser workflow, container recreation and PostgreSQL records", flush=True)
         finally:
+            failure = sys.exception()
             try:
                 if started:
-                    subprocess.run(compose + ["logs", "--no-color"], cwd=export, env=env, stdout=log, stderr=log, timeout=30)
-                    subprocess.run(compose + ["down", "--volumes", "--remove-orphans"], cwd=export, env=env, stdout=log, stderr=log, check=True, timeout=60)
+                    try:
+                        run(compose + ["logs", "--no-color", "--tail", "20"], timeout=30)
+                    except (OSError, subprocess.SubprocessError) as log_error:
+                        print(f"could not collect container logs: {log_error}", file=sys.stderr)
+                    run(compose + ["down", "--volumes", "--remove-orphans"], timeout=60)
+            except (OSError, subprocess.SubprocessError) as cleanup_error:
+                if failure is None:
+                    raise
+                failure.add_note(f"could not remove the release project: {cleanup_error}")
             finally:
-                service.terminate()
-                service.wait(timeout=15)
-            print("removed only the owned release project, volume and private socket", flush=True)
+                if service is not None:
+                    service.terminate()
+                    try:
+                        service.wait(timeout=15)
+                    except subprocess.TimeoutExpired:
+                        service.kill()
+                        service.wait()
+                if failure is not None or sys.exception() is not None:
+                    log.flush()
+                    with log_path.open(errors="replace") as output:
+                        tail = "".join(deque(output, maxlen=150)).replace(password, "[redacted]")
+                    print(f"recent Compose output ({log_path}):\n{tail}", file=sys.stderr)
+        print("verified clean images, browser workflow, container recreation and PostgreSQL records", flush=True)
+        print("removed the disposable release project and its database volume", flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--engine", choices=("podman", "docker"), default="podman")
+    main(parser.parse_args().engine)
